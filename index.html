@@ -525,6 +525,63 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 .typebar{display:flex;height:18px;border-radius:6px;overflow:hidden;gap:2px}
 .typebar i{background:var(--c);display:block}
 
+
+/* ---- lecture content (lessons/<ID>.html, loaded on demand) ---- */
+.lx{--c1:#3a6fd8;--c1s:#e7eefc;--c2:#13998a;--c2s:#ddf3f0;--c3:#e08a1e;--c3s:#fcefdc;--c4:#d3486a;--c4s:#fbe3e9;--c5:#8656c9;--c5s:#efe6fa;--c6:#5f8a1f;--c6s:#ebf3dd;
+  background:var(--page);border:1px solid var(--line);border-radius:14px;padding:22px 24px 26px;font-size:15.5px;line-height:1.7;min-width:0;display:grid;gap:16px}
+.lx > *{margin:0}
+.lx h2{font-size:21px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-top:14px;border-top:1px dashed var(--line)}
+.lx h2:first-of-type{border-top:0;padding-top:0}
+.lx h3{font-size:16.5px;color:var(--navy-2)}
+.lx .sec-no{font-family:var(--f-mono);font-size:12px;font-weight:700;color:#fff;background:var(--sc,var(--c1));padding:3px 9px;border-radius:999px}
+.lx ul,.lx ol{padding-left:22px;margin:0}
+.lx li{margin:4px 0}
+.lx .en{font-style:italic;color:var(--muted);font-size:.92em}
+.lx .cite{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);background:var(--ground);border:1px solid var(--line-soft);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.lx .lead{font-size:16.5px;color:var(--ink)}
+.lx .banner{border-radius:14px;padding:18px 20px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--c1));display:grid;gap:10px}
+.lx .banner h2{border:0;padding:0;color:#fff;font-size:22px}
+.lx .banner .chips{display:flex;flex-wrap:wrap;gap:6px}
+.lx .banner .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 10px;border-radius:999px;font-size:13px}
+.lx .timeline{display:flex;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:600;color:#fff}
+.lx .timeline span{padding:7px 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lx .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.lx .card{border:1px solid var(--line);border-top:4px solid var(--k,var(--c1));border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--k,var(--c1)) 5%,var(--page));display:grid;gap:4px;align-content:start}
+.lx .card b{font-size:15px}
+.lx .card .en{font-size:12.5px}
+.lx .card p{margin:0;font-size:14px;line-height:1.55}
+.lx .def{border-left:5px solid var(--k,var(--c1));background:color-mix(in srgb,var(--k,var(--c1)) 8%,var(--page));border-radius:0 10px 10px 0;padding:12px 16px}
+.lx .def b:first-child{color:color-mix(in srgb,var(--k,var(--c1)) 80%,var(--ink))}
+.lx .note{border-radius:10px;padding:12px 16px 12px 48px;position:relative;background:var(--nb);border:1px solid color-mix(in srgb,var(--nc) 30%,transparent)}
+.lx .note::before{content:var(--ni);position:absolute;left:14px;top:11px;font-size:20px;line-height:1}
+.lx .note > b:first-child{display:block;color:var(--nc);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.lx .note.ex{--nb:var(--c2s);--nc:#0d6e63;--ni:"💼"}
+.lx .note.warn{--nb:var(--c4s);--nc:#a3304f;--ni:"⚠️"}
+.lx .note.exam{--nb:var(--c3s);--nc:#94560a;--ni:"🎯"}
+.lx .note.idea{--nb:var(--c5s);--nc:#6a3fa8;--ni:"💡"}
+.lx .note.read{--nb:var(--c1s);--nc:#2552a8;--ni:"📖"}
+.lx figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:14px;background:linear-gradient(180deg,var(--page),var(--ground));display:grid;gap:8px}
+.lx figure{overflow-x:auto}
+.lx figure svg{width:100%;height:auto;display:block;max-height:560px}
+.lx figcaption{font-size:12.5px;color:var(--muted);text-align:center}
+.lx .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.lx table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+.lx th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.lx td{padding:8px 10px;border-top:1px solid var(--line-soft);vertical-align:top}
+.lx tr:nth-child(even) td{background:var(--ground)}
+.lx .sum{border-radius:14px;padding:18px 20px;background:linear-gradient(135deg,#fff7ec,#eef6ff);border:2px solid var(--accent);display:grid;gap:10px}
+.lx .sum h2{border:0;padding:0}
+.lx .sum ol{counter-reset:k;list-style:none;padding:0;display:grid;gap:8px}
+.lx .sum ol li{counter-increment:k;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;margin:0}
+.lx .sum ol li::before{content:counter(k);width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.lx details.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--page)}
+.lx details.q summary{cursor:pointer;font-weight:600}
+.lx details.q[open] summary{margin-bottom:6px}
+.lx details.q .a{border-top:1px dashed var(--line);padding-top:8px;font-size:14.5px}
+.lx .ans{display:inline-block;font-weight:700;color:var(--ok);background:var(--ok-bg);padding:0 8px;border-radius:6px}
+.lx .src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.lx-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 2px -6px}
+@media (max-width:640px){.lx{padding:16px 14px 20px;font-size:15px}.lx .note{padding-left:42px}.lx .note::before{left:11px}.lx figure{padding:8px}.lx figure svg{min-width:520px}.lx figcaption,.lx figure::after{position:sticky;left:0;width:calc(100vw - 80px)}.lx figure:has(svg)::after{content:"← vuốt ngang để xem hết sơ đồ →";font-size:11.5px;color:var(--muted);text-align:center}}
 @media (max-width:980px){
   .sched-grid,.lgrid,.today-grid{grid-template-columns:minmax(0,1fr)}
   .months{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -622,6 +679,9 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
     <div class="lgrid">
       <div style="display:grid;gap:14px;min-width:0">
         <div class="lcard" id="lsObj"></div>
+        <div class="lx-title" id="lsLecT" hidden>📘 Bài giảng</div>
+        <article class="lx" id="lsLec" hidden></article>
+        <div class="lx-title" id="lsBodyT" hidden>🗓 Kế hoạch buổi học</div>
         <article class="lcontent" id="lsBody"></article>
         <div class="lnav" id="lsNav"></div>
       </div>
@@ -1349,6 +1409,19 @@ function renderRoadmap(){
 }
 
 /* ---- LESSON ---- */
+/* ---- lecture: lessons/<ID>.html next to the page (standalone site); silently absent elsewhere ---- */
+const LEC={};
+function showLecture(id){
+  if(lessonId!==id)return;const h=LEC[id];
+  $("lsLec").hidden=$("lsLecT").hidden=$("lsBodyT").hidden=!h;
+  $("lsLec").innerHTML=h||"";
+}
+function loadLecture(id){
+  if(id in LEC){showLecture(id);return}
+  showLecture(null);$("lsLec").hidden=$("lsLecT").hidden=$("lsBodyT").hidden=true;
+  if(!/^https?:/.test(location.protocol))return;
+  fetch("lessons/"+id+".html",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(t=>{LEC[id]=t&&t.includes('data-lx')?t:"";showLecture(id)}).catch(()=>{LEC[id]="";showLecture(id)});
+}
 let noteTimer=null;
 function renderLesson(){
   const s=BYID[lessonId],w=CUR.weeks[s.wk-1],m=CUR.months[s.mo-1],d=SCHED[s.id],stt=statusOf(s.id),rec=P.sessions[s.id]||{};
@@ -1361,7 +1434,7 @@ function renderLesson(){
   bindActs($("lsHeroIn"));
   if($("lsExam"))$("lsExam").onclick=()=>{const q=w.quiz[0];selected=s.type==="MOCK"?(q>=130?"full130":"half65"):q<=10?"quiz10":q<=20?"quiz20":"quiz30";location.hash="exam"};
   $("lsObj").innerHTML=`<h3>Mục tiêu buổi học</h3><ul>${s.objs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
-  $("lsBody").innerHTML=md(s.body,rec.ck);
+  $("lsBody").innerHTML=md(s.body,rec.ck);loadLecture(s.id);
   const total=$("lsBody").querySelectorAll("input[data-ck]").length;
   const ckInfo=()=>{const n=(P.sessions[s.id]||{}).ck||[];return total?`<span class="ckcount">${n.length}/${total} element đã đọc</span>`:""};
   if(total)$("lsBody").insertAdjacentHTML("afterbegin",`<p id="ckc">${ckInfo()}</p>`);
