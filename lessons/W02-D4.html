@@ -1,8 +1,8 @@
 <div data-lx="W02-D4" hidden></div>
 <section class="banner" style="background:linear-gradient(135deg,#0f2a44,#1f9a5a)">
-  <h2>Thực hành · Phân loại 20 yêu cầu</h2>
+  <h2>Thực hành: Phân loại 20 yêu cầu</h2>
   <div>Buổi 4: phân loại 20 phát biểu theo §2.3, đánh dấu cái nào thực ra là design (§2.5), và lập stakeholder list + matrix cho cùng tình huống (§10.43). Đáp án để tự chấm nằm ở buổi Chủ nhật.</div>
-  <div class="chips"><span>LAB 120'</span><span>§2.3 · §2.4 · §2.5 · §10.43</span><span>Không xem đáp án trước</span></div>
+  <div class="chips"><span>LAB 120'</span><span>§2.3, §2.4, §2.5, §10.43</span><span>Không xem đáp án trước</span></div>
   <div class="timeline" aria-label="Phân bổ thời gian">
     <span style="flex:15;background:#6b7785">Brief 15'</span><span style="flex:50;background:#1f9a5a">Phân loại 50'</span><span style="flex:40;background:#3a6fd8">Stakeholder map 40'</span><span style="flex:15;background:#e08a1e">Tự kiểm</span>
   </div>
@@ -12,8 +12,8 @@
 <p>Chuỗi 25 nhà hàng Sen Vàng muốn tự làm app đặt và giao món thay vì phụ thuộc vào ứng dụng giao đồ ăn bên ngoài (đang thu 25% phí mỗi đơn). Đơn đặt hiện ghi tay hoặc qua điện thoại, dữ liệu khách hàng để trong Excel ở từng nhà hàng. Sponsor là Giám đốc vận hành. Ngân hàng đối tác cung cấp cổng thanh toán. Sở Công Thương yêu cầu hóa đơn điện tử cho mọi đơn.</p>
 <p class="small">Tình huống do AI biên soạn cho bài tập.</p>
 
-<h2><span class="sec-no" style="--sc:#1f9a5a">2</span>Phần A · Phân loại 20 phát biểu</h2>
-<p>Với mỗi dòng, ghi: <b>B</b> (business) · <b>S</b> (stakeholder) · <b>F</b> (functional) · <b>NF</b> (non-functional) · <b>T</b> (transition) · <b>D</b> (thực ra là design). Viết 1 lý do ngắn.</p>
+<h2><span class="sec-no" style="--sc:#1f9a5a">2</span>Phần A: Phân loại 20 phát biểu</h2>
+<p>Với mỗi dòng, ghi một mã loại và 1 lý do ngắn:</p><ul><li><b>B</b>: business</li><li><b>S</b>: stakeholder</li><li><b>F</b>: functional</li><li><b>NF</b>: non-functional</li><li><b>T</b>: transition</li><li><b>D</b>: thực ra là design</li></ul>
 <div class="tbl"><table>
   <tr><th>#</th><th>Phát biểu</th><th>Loại</th><th>Lý do</th></tr>
   <tr><td>1</td><td>Giảm chi phí hoa hồng cho ứng dụng bên ngoài từ 25% xuống dưới 8% doanh thu giao hàng trong 12 tháng.</td><td></td><td></td></tr>
@@ -39,7 +39,7 @@
 </table></div>
 <div class="note warn"><b>Bẫy cần để ý</b>Có câu nghe như business requirement nhưng thực ra là của một nhóm stakeholder; có câu nghe như functional nhưng là điều kiện chất lượng; và có 3 câu không phải requirement mà là design.</div>
 
-<h2><span class="sec-no" style="--sc:#3a6fd8">3</span>Phần B · Stakeholder list và matrix</h2>
+<h2><span class="sec-no" style="--sc:#3a6fd8">3</span>Phần B: Stakeholder list và matrix</h2>
 <ol>
   <li>Lập danh sách ít nhất <b>10 stakeholder</b> cho tình huống, gắn mỗi người với 1 trong 11 vai trò của §2.4.</li>
   <li>Đặt họ lên ma trận <b>influence × impact</b> (4 ô) và ghi cách gắn kết cho mỗi ô.</li>
@@ -67,4 +67,35 @@
     <li><span>Stakeholder list đầy đủ (kể cả bên ngoài) là cách chống bỏ sót requirement.</span></li>
   </ol>
 </section>
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>End-of-session quiz</h2>
+<p class="small">AI-generated practice questions based on this lesson, not official IIBA exam items. Click an option to check your answer.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="C">
+  <p class="qs">Q1. "Migrate customer data from 25 Excel files into the new database and remove duplicates." What type of requirement is this?</p>
+  <ol class="qo"><li>Functional requirement</li><li>Business requirement</li><li>Transition requirement</li><li>Stakeholder requirement</li></ol>
+  <div class="qe"><b>Answer: C.</b> Data conversion is needed only to move from the current state to the future state.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q2. "The head chef needs to know which dishes are about to run out before peak hours." What type of requirement is this?</p>
+  <ol class="qo"><li>Business requirement</li><li>Stakeholder requirement</li><li>Non-functional requirement</li><li>Design</li></ol>
+  <div class="qe"><b>Answer: B.</b> It states the need of a specific stakeholder group without describing solution behaviour.</div>
+</div>
+<div class="qq" data-a="A">
+  <p class="qs">Q3. "A BPMN diagram from order receipt to delivery" is best classified as:</p>
+  <ol class="qo"><li>A design</li><li>A business requirement</li><li>A transition requirement</li><li>A stakeholder requirement</li></ol>
+  <div class="qe"><b>Answer: A.</b> Process models are listed in Table 2.5.1 as an example of design.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q4. The partner bank provides the payment gateway. Which generic stakeholder role does it play?</p>
+  <ol class="qo"><li>Customer</li><li>Supplier</li><li>Regulator</li><li>Domain Subject Matter Expert</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 2.4.10: a supplier is outside the organization and provides products or services.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q5. Why must the stakeholder list be as complete as possible?</p>
+  <ol class="qo"><li>Because the sponsor requires it</li><li>Because missing stakeholders can lead to missed requirements later</li><li>Because RACI needs at least ten names</li><li>Because personas require it</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.43.3: missing a stakeholder or stakeholder group creates the risk that requirements are overlooked.</div>
+</div>
+</section>
+
 <p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.3–2.5 (tr.28–32), §10.43 (tr.290–294). Tình huống và rubric do AI biên soạn.</p>

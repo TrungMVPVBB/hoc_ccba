@@ -1,6 +1,6 @@
 <div data-lx="W02-D3" hidden></div>
 <section class="banner" style="background:linear-gradient(135deg,#0f2a44,#e08a1e)">
-  <h2>Luyện đề tuần 2 · §2.3–2.5 và §10.43</h2>
+  <h2>Luyện đề tuần 2: §2.3–2.5 và §10.43</h2>
   <div>Buổi 3: quiz 20 câu trong 25 phút. Nội dung tuần này rất hay ra đề dạng “đây là loại yêu cầu nào” và “ai là stakeholder nào”, nên ôn bảng dưới trước khi làm.</div>
   <div class="chips"><span>Quiz 20 câu / 25'</span><span>Phạm vi: §2.3, 2.4, 2.5, 10.43 + tuần 1</span><span>Mục tiêu ≥ 70%</span></div>
   <div class="timeline" aria-label="Phân bổ thời gian">
@@ -22,16 +22,31 @@
   <tr><td>RACI: chỉ một người, ra quyết định</td><td><b>Accountable</b></td></tr>
 </table></div>
 
-<h2><span class="sec-no" style="--sc:#e08a1e">2</span>3 câu mẫu có lời giải</h2>
-<p class="small">Câu hỏi do AI biên soạn, không phải đề IIBA.</p>
-<details class="q"><summary>Mẫu 1. Một công ty bảo hiểm thay hệ thống quản lý hợp đồng. Yêu cầu: “Tất cả 1,2 triệu hợp đồng đang hiệu lực phải được chuyển sang hệ thống mới trước ngày cutover, kèm báo cáo đối soát số lượng.” Đây là loại yêu cầu nào?<br>A. Business · B. Stakeholder · C. Non-functional · D. Transition</summary><div class="a"><span class="ans">D</span> Data conversion chỉ cần trong lúc chuyển đổi, sau cutover không còn cần (§2.3, VI tr.28). Bẫy: C vì có “phải trước ngày…” nghe như điều kiện chất lượng.</div></details>
-<details class="q"><summary>Mẫu 2. BA làm stakeholder map. Trưởng phòng pháp chế có quyền chặn go-live nếu không tuân thủ, nhưng công việc hằng ngày của họ gần như không đổi. BA nên xử lý nhóm này thế nào?<br>A. Làm việc chặt chẽ hằng tuần · B. Đảm bảo họ luôn hài lòng, tham vấn ý kiến · C. Chỉ thông báo qua email chung · D. Không cần đưa vào danh sách</summary><div class="a"><span class="ans">B</span> Ảnh hưởng cao, tác động thấp → keep satisfied: tham vấn và thu hút sự quan tâm (Hình 10.43.1, VI tr.291).</div></details>
-<details class="q"><summary>Mẫu 3. Sponsor gửi BA một prototype màn hình và nói “làm đúng như thế này”. BA nên làm gì TRƯỚC?<br>A. Chuyển ngay cho dev · B. Hỏi tại sao các thành phần của prototype cần thiết để hiểu need phía sau · C. Từ chối vì sponsor không phải BA · D. Viết test case từ prototype</summary><div class="a"><span class="ans">B</span> Prototype là design. §2.5: BA luôn hỏi “Tại sao?” để chuyển đề xuất của stakeholder thành requirement/design gắn với giá trị (VI tr.31).</div></details>
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#8656c9">Examples</span>Worked examples</h2>
+<p class="small">AI-generated examples, not official IIBA items. Choose an answer first, then read the reasoning.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="D">
+  <p class="qs">Q1. An insurer is replacing its policy system: "All 1.2 million active policies must be moved to the new system before cutover, with a reconciliation report." What type of requirement is this?</p>
+  <ol class="qo"><li>Business requirement</li><li>Stakeholder requirement</li><li>Non-functional requirement</li><li>Transition requirement</li></ol>
+  <div class="qe"><b>Answer: D.</b> Data conversion is only needed during the transition. Trap: C, because "before cutover" sounds like a quality condition.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q2. The head of legal can block go-live for non-compliance, but their daily work hardly changes. How should the business analyst engage them?</p>
+  <ol class="qo"><li>Work closely with them every week</li><li>Keep them satisfied and consult them</li><li>Only inform them through a general email</li><li>Leave them off the stakeholder list</li></ol>
+  <div class="qe"><b>Answer: B.</b> High influence and low impact: ensure their needs are met and consult them (Figure 10.43.1).</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q3. The sponsor hands the business analyst a screen prototype and says "build exactly this". What should the business analyst do FIRST?</p>
+  <ol class="qo"><li>Pass it straight to the developers</li><li>Ask why each part of the prototype is needed, to understand the underlying need</li><li>Refuse, because sponsors are not business analysts</li><li>Write test cases from the prototype</li></ol>
+  <div class="qe"><b>Answer: B.</b> A prototype is a design. Section 2.5: the business analyst keeps asking why to connect the proposal to value.</div>
+</div>
+</section>
 
 <h2><span class="sec-no" style="--sc:#e08a1e">3</span>Làm quiz và error log</h2>
 <ol>
   <li>Bấm <b>“Mở phòng thi cho buổi này”</b>, chọn quiz 20 câu, 25 phút.</li>
-  <li>Với mỗi câu sai, ghi: câu · mình chọn / đúng · loại lỗi (K, R, T, J như tuần 1) · § BABOK · câu then chốt.</li>
+  <li>Với mỗi câu sai, ghi 5 thông tin:<ol><li>Số câu</li><li>Đáp án mình chọn và đáp án đúng</li><li>Loại lỗi (K, R, T, J như tuần 1)</li><li>§ BABOK</li><li>Câu then chốt chép từ sách</li></ol></li>
   <li>So sánh với tuần 1: loại lỗi nào giảm, loại nào tăng?</li>
 </ol>
 
@@ -43,4 +58,35 @@
     <li><span>Gặp giải pháp có sẵn (prototype, “làm như thế này”) → hỏi “Tại sao?” trước.</span></li>
   </ol>
 </section>
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>End-of-session quiz</h2>
+<p class="small">AI-generated practice questions based on this lesson, not official IIBA exam items. Click an option to check your answer.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="A">
+  <p class="qs">Q1. "Increase the online share of total sales from 10% to 25% within 18 months." What type of requirement is this?</p>
+  <ol class="qo"><li>Business requirement</li><li>Stakeholder requirement</li><li>Functional requirement</li><li>Non-functional requirement</li></ol>
+  <div class="qe"><b>Answer: A.</b> It is a measurable objective of the organization that explains why the change is undertaken.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q2. "The page must load in under two seconds for 95% of requests." What type of requirement is this?</p>
+  <ol class="qo"><li>Functional requirement</li><li>Non-functional requirement</li><li>Transition requirement</li><li>Business requirement</li></ol>
+  <div class="qe"><b>Answer: B.</b> It describes a performance condition (quality of service), not a behaviour.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q3. Which stakeholder is responsible for the day-to-day management and maintenance of a system or product?</p>
+  <ol class="qo"><li>Implementation Subject Matter Expert</li><li>Operational Support</li><li>End User</li><li>Project Manager</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 2.4.6: operational support manages and maintains the system, for example help desk and release managers.</div>
+</div>
+<div class="qq" data-a="D">
+  <p class="qs">Q4. A business analyst draws a stakeholder onion diagram. Which group sits in the innermost layer?</p>
+  <ol class="qo"><li>Customers, suppliers and regulators</li><li>Sponsors and executives</li><li>End users and help desk</li><li>The project team that delivers the solution</li></ol>
+  <div class="qe"><b>Answer: D.</b> Figure 10.43.2: the centre is the solution delivery team; outer layers are the affected organizational unit, the organization, and external stakeholders.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q5. Why does the business analyst keep asking "why?" when a stakeholder proposes a specific design?</p>
+  <ol class="qo"><li>To delay the project</li><li>To understand how the proposal delivers value and supports the goals of the enterprise</li><li>To reject all stakeholder ideas</li><li>Because designs are not part of business analysis</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 2.5: regardless of the stakeholder's focus, the business analyst asks why the requirement or design is necessary to deliver value.</div>
+</div>
+</section>
+
 <p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.3–2.5 (tr.28–32), §10.43 (tr.290–294). Câu hỏi mẫu do AI biên soạn, không phải đề IIBA.</p>
