@@ -1,0 +1,99 @@
+<div data-lx="W04-D5" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#8656c9)">
+  <h2>Hoàn thiện lab và tổng kết tháng 1</h2>
+  <div>Buổi 5: hoàn thiện bài review, đối chiếu với đáp án tham khảo, rồi tổng kết toàn bộ tháng 1 (Chương 1, 2, 9, 11 và 4 technique).</div>
+  <div class="chips"><span>LAB + REVIEW 120 phút</span><span>Đáp án tham khảo SRC-007</span><span>Weekly report tuần 4</span></div>
+  <div class="timeline" aria-label="Phân bổ thời gian"><span style="flex:25;background:#1f9a5a">Hoàn thiện 25'</span><span style="flex:20;background:#d3486a">Phản biện 20'</span><span style="flex:15;background:#6b7785">Nộp 15'</span><span style="flex:20;background:#8656c9">Ôn 20'</span><span style="flex:40;background:#3a6fd8">Sửa, log, plan 40'</span></div>
+</section>
+<h2><span class="sec-no" style="--sc:#d3486a">1</span>Hai câu hỏi phản biện</h2>
+<details class="q"><summary>Phản biện 1. Option 3 có ROI cao hơn nhiều nhưng payback lại dài hơn Option 2. Điều này có mâu thuẫn không? Bạn cần thêm thông tin gì?</summary><div class="a"><ul><li>Không nhất thiết mâu thuẫn: ROI so tổng benefit với chi phí đầu tư trong cả 10 năm, còn payback chỉ đo thời gian hoàn vốn ban đầu, không chiết khấu (§10.20.3.5).</li><li>Chi phí ban đầu thấp làm ROI cao, nhưng chi phí license và bảo trì tăng 25% mỗi năm có thể kéo dài payback.</li><li>Cần thêm: bảng cost-benefit theo năm, benefit được giả định là gì, discount rate.</li></ul></div></details>
+<details class="q"><summary>Phản biện 2. Khuyến nghị nói DTS “ít rủi ro hơn”. Hãy nêu 3 rủi ro của DTS mà tài liệu chưa phân tích.</summary><div class="a"><ol><li>Nhập liệu hai lần làm giảm hiệu quả và độ chính xác (chính tài liệu liệt kê ở CONS a).</li><li>Không gộp được báo cáo giữa hai hệ thống.</li><li>Phụ thuộc nhà cung cấp và một BA nội bộ (key-person risk); chi phí tăng khi thêm nhân viên.</li></ol><p>Theo §10.7.3.3, mỗi phương án phải được đánh giá về assumptions, risks và constraints.</p></div></details>
+
+<h2><span class="sec-no" style="--sc:#1f9a5a">2</span>Đáp án tham khảo: các vấn đề trong SRC-007</h2>
+<details class="q"><summary>Bấm để mở (chỉ mở sau khi đã nộp bài)</summary><div class="a">
+<div class="tbl"><table>
+<tr><th>ID</th><th>Vấn đề</th><th>Căn cứ</th><th>Mức độ</th></tr>
+<tr><td>R01</td><td>Executive Summary ghi dịch vụ bắt đầu tháng 6/2016, Problem Statement và Analysis ghi tháng 7/2016</td><td>Nhất quán</td><td>Medium</td></tr>
+<tr><td>R02</td><td>Executive Summary gọi là “NPV over $50,000”, mục 5 lại gọi $52,361 là “net monetary gain”; Option 2 vừa ghi NPV vừa ghi “net monetary gain”</td><td>§10.20.3.5</td><td>High</td></tr>
+<tr><td>R03</td><td>Không nêu discount rate và cách ước tính benefit; bảng cost-benefit không có trong văn bản nên không kiểm tra được payback, ROI</td><td>§10.20.3.4</td><td>High</td></tr>
+<tr><td>R04</td><td>Không có desired outcome đo lường được (CSAT mục tiêu, tỷ lệ giao trễ, doanh thu phục hồi)</td><td>§10.7.3.2, .4</td><td>High</td></tr>
+<tr><td>R05</td><td>Không có phần risk cho từng phương án; nhận định “less risk” chưa có phân tích</td><td>§10.7.3.3</td><td>High</td></tr>
+<tr><td>R06</td><td>Số giấy phép: cần 12, nhà cung cấp bán theo khối 10, năm 6 lại mua “khối 5”</td><td>Nhất quán, TCO</td><td>Medium</td></tr>
+<tr><td>R07</td><td>Thời gian triển khai không thống nhất: “less than two months”, “1–2 months”, “within a month or so”</td><td>Nhất quán</td><td>Low</td></tr>
+<tr><td>R08</td><td>Khảo sát không nêu cỡ mẫu, response rate; “over 75%” khó đánh giá độ tin cậy</td><td>§10.45.3.1</td><td>Medium</td></tr>
+<tr><td>R09</td><td>Tên nhà cung cấp không thống nhất: DeliveryTracking.com và ABC Technologies</td><td>Nhất quán</td><td>Low</td></tr>
+<tr><td>R10</td><td>Feasibility về năng lực BA nội bộ (học, cấu hình, vận hành) chưa đánh giá</td><td>§10.7.3.3</td><td>Medium</td></tr>
+<tr><td>R11</td><td>Kết luận “closing their doors” mạnh hơn số liệu ở phương án Do nothing (“not profitable within 7 years”), dấu hiệu thiên kiến của người viết</td><td>§10.7.4.2</td><td>Medium</td></tr>
+<tr><td>R12</td><td>Lỗi chữ: “lower than project revenue”, “within of 7 years”, “purchase the project initially”</td><td>Trình bày</td><td>Low</td></tr>
+</table></div>
+<p><b>Chấm nhanh:</b> tìm được từ 5 vấn đề, trong đó ít nhất 2 vấn đề mức High, là đạt yêu cầu buổi lab.</p>
+</div></details>
+
+<details class="q"><summary>Bản viết lại tham khảo: Problem Statement và Executive Summary</summary><div class="a">
+<p><b>Problem Statement</b></p>
+<p>Since Doughlicious Pastry launched its delivery service in July 2016, customers have reported late deliveries (38%), deliveries that never arrived (31%) and incorrect invoicing (27%). Customer satisfaction has fallen from 4.7 to 4.2 out of 5, and the business lost about $22,000 in revenue between July 2016 and January 2017. Losses are expected to exceed $40,000 per year if nothing changes.</p>
+<p><b>Executive Summary</b></p>
+<ol>
+<li>Delivery problems have reduced customer satisfaction and caused about $22,000 in lost revenue in six months.</li>
+<li>The root cause is a manual, paper-based delivery process that is not recorded in the order system.</li>
+<li>We recommend an off-the-shelf delivery tracking system (DTS), with an initial investment of $15,760 and implementation in 1 to 2 months.</li>
+<li>Over 10 years the DTS is expected to deliver an NPV of $52,361 at a discount rate of X% (to be confirmed by finance), with payback in 3.27 years.</li>
+<li>Target outcomes: customer satisfaction back to 4.6 or higher and late deliveries below 5% within six months of go-live.</li>
+<li>We request approval of the budget and the assignment of the in-house business analyst to start configuration.</li>
+</ol>
+<p class="small">Con số mục tiêu ở câu 5 và discount rate là ví dụ, cần xác nhận với stakeholder.</p>
+</div></details>
+
+<h2><span class="sec-no" style="--sc:#8656c9">3</span>Flashcard tuần 4</h2>
+<details class="q"><summary>4 element của Business Cases?</summary><div class="a">Need Assessment, Desired Outcomes, Assess Alternatives, Recommended Solution.</div></details>
+<details class="q"><summary>4 tiêu chí đánh giá mỗi alternative?</summary><div class="a">Scope; Feasibility; Assumptions, Risks and Constraints; Financial Analysis and Value Assessment.</div></details>
+<details class="q"><summary>5 element của Financial Analysis?</summary><div class="a">Cost of the Change, Total Cost of Ownership, Value Realization, Cost-Benefit Analysis, Financial Calculations.</div></details>
+<details class="q"><summary>Công thức ROI và NPV?</summary><div class="a">ROI = (Total Benefits − Cost of the Investment) / Cost of the Investment. NPV = Present Value − Cost of Investment.</div></details>
+<details class="q"><summary>IRR so với gì? Payback có xét discount rate không?</summary><div class="a">IRR so với hurdle rate; payback không xét discount rate.</div></details>
+<details class="q"><summary>2 element của Root Cause Analysis?</summary><div class="a">The Fishbone Diagram và The Five Whys.</div></details>
+<details class="q"><summary>3 element của Survey or Questionnaire?</summary><div class="a">Prepare, Distribute the Survey or Questionnaire, Document the Results.</div></details>
+
+<h2><span class="sec-no" style="--sc:#3a6fd8">4</span>Bản đồ tháng 1</h2>
+<div class="tbl"><table>
+<tr><th>Tuần</th><th>Nội dung BABOK</th><th>Bạn phải làm được</th></tr>
+<tr><td><b>1</b></td><td>Ch.1 Introduction, §2.1 BACCM, §2.2 Key Terms</td><td>Giải thích 6 khái niệm BACCM bằng ví dụ dự án</td></tr>
+<tr><td><b>2</b></td><td>§2.3 Requirements Classification, §2.4 Stakeholders, §2.5 Requirements and Designs, §10.43</td><td>Phân loại yêu cầu, lập stakeholder map</td></tr>
+<tr><td><b>3</b></td><td>Ch.9 Underlying Competencies, Ch.11 Perspectives</td><td>Nhận diện năng lực qua hành vi, nêu 5 perspective</td></tr>
+<tr><td><b>4</b></td><td>§10.7, §10.20, §10.40, §10.45</td><td>Review business case, tính ROI, NPV, payback</td></tr>
+</table></div>
+<div class="note read"><b>Việc cuối buổi</b><ol><li>Ghi 3 bài học từ đáp án tham khảo.</li><li>Cập nhật tiến độ tuần 4.</li><li>Xác nhận lịch tuần 5: bắt đầu Chương 3 Business Analysis Planning and Monitoring.</li></ol></div>
+<section class="sum">
+  <h2>🧭 Tổng kết buổi học</h2>
+  <ol><li><span>Bài review tốt luôn gắn mỗi vấn đề với một § BABOK và một đề xuất sửa.</span></li><li><span>Thiếu desired outcome đo lường được, thiếu risk và thiếu assumption tài chính là ba lỗi nặng nhất của business case.</span></li><li><span>Thuật ngữ tài chính phải dùng đúng: NPV khác “net gain”, ROI khác payback.</span></li><li><span>Tháng 1 hoàn thành nền tảng: Ch.1, 2, 9, 11 và 5 technique (10.7, 10.20, 10.40, 10.43, 10.45).</span></li></ol>
+</section>
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>End-of-session quiz</h2>
+<p class="small">AI-generated practice questions based on this lesson, not official IIBA exam items. Click an option to check your answer.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="B">
+  <p class="qs">Q1. Which BABOK technique provides a justification for a course of action based on benefits compared to costs?</p>
+  <ol class="qo"><li>Financial analysis</li><li>Business cases</li><li>Root cause analysis</li><li>Survey or questionnaire</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.7.1 states the purpose of business cases.</div>
+</div>
+<div class="qq" data-a="D">
+  <p class="qs">Q2. Which is NOT one of the four main activities of root cause analysis?</p>
+  <ol class="qo"><li>Problem statement definition</li><li>Data collection</li><li>Cause identification</li><li>Vendor assessment</li></ol>
+  <div class="qe"><b>Answer: D.</b> Section 10.40.2: the four activities are problem statement definition, data collection, cause identification and action identification.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q3. In the preparation of a survey, what is the purpose of testing the survey before distributing it?</p>
+  <ol class="qo"><li>To calculate the response rate</li><li>To identify errors and opportunities for improvement</li><li>To select the sample group</li><li>To encode the results</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.45.3.1: a usability test on the survey identifies errors and opportunities for improvement.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q4. During an initiative, new cost estimates show the solution will no longer deliver enough value. What may the business analyst recommend, according to financial analysis guidance?</p>
+  <ol class="qo"><li>Continue as planned because funding is approved</li><li>Adjust or stop the change initiative</li><li>Remove the do-nothing option</li><li>Hide the new estimates until go-live</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.20.2: a business analyst may recommend that a change initiative be adjusted or stopped if new information no longer supports the recommendation.</div>
+</div>
+<div class="qq" data-a="C">
+  <p class="qs">Q5. Which statement about present value is correct?</p>
+  <ol class="qo"><li>It includes the cost of the original investment</li><li>It is expressed as a percentage</li><li>It does not consider the cost of the original investment</li><li>It is the same as the payback period</li></ol>
+  <div class="qe"><b>Answer: C.</b> Section 10.20.3.5: present value is expressed in currency and does not consider the cost of the original investment; NPV subtracts it.</div>
+</div>
+</section>
+<p class="src">Nguồn: BABOK® Guide v3, §10.7 (VI tr.211–213), §10.20 (VI tr.244–248), §10.40 (VI tr.293–295), §10.45 (VI tr.306–308). Case Doughlicious lấy từ tài liệu học viên SRC-007. Câu hỏi, checklist và đáp án tham khảo do AI biên soạn, không phải đề IIBA.</p>

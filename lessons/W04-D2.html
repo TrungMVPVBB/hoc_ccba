@@ -1,0 +1,201 @@
+<div data-lx="W04-D2" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#d3486a)">
+  <h2>Root Cause Analysis và Survey or Questionnaire</h2>
+  <div>Buổi 2 tuần 4: hai technique giúp business case có <b>bằng chứng</b>. Survey thu dữ liệu từ nhiều người; root cause analysis tìm <b>nguyên nhân gốc</b> thay vì chữa triệu chứng.</div>
+  <div class="chips"><span>§10.40 Root Cause Analysis</span><span>§10.45 Survey or Questionnaire</span><span>VI tr.293–295, 306–308</span><span>120 phút</span></div>
+  <div class="timeline" aria-label="Phân bổ thời gian"><span style="flex:10;background:#6b7785">Ôn 10'</span><span style="flex:60;background:#3a6fd8">Techniques 60'</span><span style="flex:30;background:#13998a">Concept map 30'</span><span style="flex:20;background:#e08a1e">Teach-back + Quiz</span></div>
+</section>
+<div class="note read"><b>Ôn nhanh buổi 1</b><ol>
+<li>Kể 4 element của business case. <i>Đáp án: Need Assessment, Desired Outcomes, Assess Alternatives, Recommended Solution.</i></li>
+<li>NPV khác PV ở điểm nào? <i>Đáp án: NPV = PV trừ cost of investment.</i></li>
+<li>Payback period có xét discount rate không? <i>Đáp án: không.</i></li>
+</ol></div>
+
+<h2><span class="sec-no" style="--sc:#6b7785">0</span>Bốn technique của tuần nối với nhau thế nào</h2>
+<figure>
+<svg viewBox="0 0 640 180" role="img" aria-label="Chuỗi technique tuần 4">
+  <defs><marker id="a472" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <g fill="#fff" text-anchor="middle" font-size="12.5">
+    <rect x="6" y="30" width="140" height="84" rx="12" fill="#8656c9"/><text x="76" y="60" font-size="14.5" font-weight="800">10.45 Survey</text><text x="76" y="82">thu dữ liệu</text><text x="76" y="100">từ nhiều khách hàng</text>
+    <rect x="170" y="30" width="140" height="84" rx="12" fill="#d3486a"/><text x="240" y="60" font-size="14.5" font-weight="800">10.40 RCA</text><text x="240" y="82">tìm nguyên nhân</text><text x="240" y="100">gốc của vấn đề</text>
+    <rect x="334" y="30" width="140" height="84" rx="12" fill="#13998a"/><text x="404" y="60" font-size="14.5" font-weight="800">10.7 Business</text><text x="404" y="78" font-size="14.5" font-weight="800">Case</text><text x="404" y="100">so sánh phương án</text>
+    <rect x="498" y="30" width="136" height="84" rx="12" fill="#3a6fd8"/><text x="566" y="60" font-size="14.5" font-weight="800">10.20 Financial</text><text x="566" y="78" font-size="14.5" font-weight="800">Analysis</text><text x="566" y="100">định lượng giá trị</text>
+  </g>
+  <g stroke="#5a6676" stroke-width="2.5" marker-end="url(#a472)"><path d="M146 72H166"/><path d="M310 72H330"/><path d="M474 72H494"/></g>
+  <g font-size="12" fill="#5a6676" text-anchor="middle"><text x="76" y="140">CSAT 4.7 → 4.2</text><text x="240" y="140">quy trình giấy thủ công</text><text x="404" y="140">4 phương án</text><text x="566" y="140">payback, ROI, NPV</text></g>
+  <text x="320" y="170" font-size="12" fill="#5a6676" text-anchor="middle">Dòng dưới: cách tài liệu Doughlicious (SRC-007) dùng từng technique</text>
+</svg>
+<figcaption>Đây là cách các technique hỗ trợ nhau trong một business case. Sơ đồ học tập, không phải hình gốc BABOK.</figcaption>
+</figure>
+
+<h2><span class="sec-no" style="--sc:#d3486a">§10.40</span>Root Cause Analysis <span class="en">Phân tích nguyên nhân gốc rễ</span> <span class="cite">VI tr.293</span></h2>
+<h3>.1 Purpose</h3>
+<div class="def" style="--k:#d3486a"><b>Root cause analysis</b> dùng để <b>xác định và đánh giá các nguyên nhân nền tảng</b> của một vấn đề.</div>
+<h3>.2 Description</h3>
+<ul>
+<li>Xem xét có hệ thống, coi <b>gốc của vấn đề</b> là điểm cần sửa, không chỉ xử lý hậu quả.</li>
+<li>Làm theo vòng lặp, vì có thể có <b>nhiều hơn một</b> nguyên nhân gốc.</li>
+<li>Ba nhóm nguyên nhân chính:<ol><li><b>People</b>: lỗi con người, thiếu đào tạo.</li><li><b>Physical</b>: hỏng thiết bị, cơ sở vật chất kém.</li><li><b>Organizational</b>: thiết kế quy trình sai, cấu trúc kém.</li></ol></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Hai cách dùng</th><th>Mục đích</th></tr>
+<tr><td><b>Reactive Analysis</b></td><td>Tìm nguyên nhân của vấn đề <b>đang xảy ra</b> để có hành động khắc phục (corrective action)</td></tr>
+<tr><td><b>Proactive Analysis</b></td><td>Tìm vùng có thể <b>sẽ phát sinh</b> vấn đề để có hành động phòng ngừa (preventive action)</td></tr>
+</table></div>
+<p>Bốn hoạt động chính, theo thứ tự:</p>
+<ol>
+<li><b>Problem Statement Definition</b>: mô tả vấn đề cần giải quyết.</li>
+<li><b>Data Collection</b>: thu thập thông tin về bản chất, mức độ, vị trí và thời điểm của tác động.</li>
+<li><b>Cause Identification</b>: tìm quy luật của các tác động để phát hiện hành động góp phần gây ra vấn đề.</li>
+<li><b>Action Identification</b>: xác định hành động khắc phục để ngăn hoặc giảm tái diễn.</li>
+</ol>
+
+<h3>.3 Elements</h3>
+<h3>.3.1 The Fishbone Diagram <span class="en">Biểu đồ xương cá (Ishikawa, cause-and-effect)</span></h3>
+<figure>
+<svg viewBox="0 0 660 330" role="img" aria-label="Fishbone diagram cho vấn đề giao hàng Doughlicious">
+  <line x1="30" y1="165" x2="500" y2="165" stroke="#1d2733" stroke-width="4"/>
+  <rect x="500" y="120" width="152" height="90" rx="12" fill="#d3486a"/>
+  <g fill="#fff" font-size="13.5" font-weight="800" text-anchor="middle"><text x="576" y="150">Effect:</text><text x="576" y="170">khách không hài lòng</text><text x="576" y="190">với giao hàng</text></g>
+  <g stroke="#5a6676" stroke-width="3"><path d="M120 30L190 165"/><path d="M330 30L400 165"/><path d="M120 300L190 165"/><path d="M330 300L400 165"/></g>
+  <g font-size="14" font-weight="800">
+    <rect x="62" y="8" width="116" height="26" rx="6" fill="#3a6fd8"/><text x="120" y="26" fill="#fff" text-anchor="middle">People</text>
+    <rect x="272" y="8" width="116" height="26" rx="6" fill="#13998a"/><text x="330" y="26" fill="#fff" text-anchor="middle">Processes</text>
+    <rect x="62" y="296" width="116" height="26" rx="6" fill="#e08a1e"/><text x="120" y="314" fill="#fff" text-anchor="middle">Tools</text>
+    <rect x="272" y="296" width="116" height="26" rx="6" fill="#8656c9"/><text x="330" y="314" fill="#fff" text-anchor="middle">Policies</text>
+  </g>
+  <g font-size="12" fill="#1d2733">
+    <path d="M140 70H70M155 100H85M170 130H100" stroke="#3a6fd8" stroke-width="1.5"/>
+    <text x="8" y="66">quên in phiếu</text><text x="8" y="96">chữ viết khó đọc</text><text x="8" y="126">chưa được đào tạo?</text>
+    <path d="M350 70H270M365 100H285M380 130H300" stroke="#13998a" stroke-width="1.5"/>
+    <text x="206" y="66">phiếu ghim bảng</text><text x="214" y="96">xếp theo giờ hẹn</text><text x="222" y="126">không theo tuyến</text>
+    <path d="M140 260H70M155 230H85M170 200H100" stroke="#e08a1e" stroke-width="1.5"/>
+    <text x="8" y="256">không lưu dữ liệu</text><text x="8" y="226">không có báo cáo</text><text x="8" y="196">giấy dễ mất</text>
+    <path d="M350 260H270M365 230H285M380 200H300" stroke="#8656c9" stroke-width="1.5"/>
+    <text x="200" y="256">không kiểm giờ hứa</text><text x="206" y="226">phí giao cộng tay</text><text x="216" y="196">vào hôm sau</text>
+  </g>
+</svg>
+<figcaption>Fishbone theo cấu trúc Figure 10.40.1 (VI tr.294), nội dung lấy từ danh sách issue trong SRC-007. Đây mới là <b>nguyên nhân tiềm năng</b>, cần dữ liệu để xác nhận.</figcaption>
+</figure>
+<p>Bảy bước vẽ fishbone theo BABOK:</p>
+<ol>
+<li>Ghi vấn đề vào một ô ở đầu sơ đồ.</li>
+<li>Kẻ đường ngang từ ô đó (xương sống).</li>
+<li>Kẻ các đường chéo cho các <b>nhóm nguyên nhân</b>, ví dụ people, processes, tools, policies.</li>
+<li>Kẻ đường nhỏ hơn cho các nguyên nhân sâu hơn.</li>
+<li>Brainstorm nhóm và nguyên nhân tiềm năng, ghi vào đúng nhóm.</li>
+<li>Phân tích kết quả: đây chỉ là nguyên nhân <b>tiềm năng</b>; cần phân tích thêm, tốt nhất bằng dữ liệu.</li>
+<li>Sau khi xác định nguyên nhân thật, mới brainstorm giải pháp.</li>
+</ol>
+
+<h3>.3.2 The Five Whys <span class="en">Năm câu hỏi tại sao</span></h3>
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Five whys cho vấn đề giao hàng không tới">
+  <g font-size="13">
+    <rect x="10" y="8" width="580" height="40" rx="10" fill="#d3486a"/><text x="24" y="33" fill="#fff" font-weight="800">Vấn đề: 31% khách phàn nàn đơn giao hàng không bao giờ tới</text>
+    <rect x="40" y="60" width="550" height="40" rx="10" fill="#f9e3ea"/><text x="54" y="85"><tspan font-weight="800">Why 1?</tspan> Tài xế không cầm phiếu giao của đơn đó</text>
+    <rect x="70" y="112" width="520" height="40" rx="10" fill="#f9e3ea"/><text x="84" y="137"><tspan font-weight="800">Why 2?</tspan> Phiếu không có trên bảng hoặc trong khay buổi sáng</text>
+    <rect x="100" y="164" width="490" height="40" rx="10" fill="#f9e3ea"/><text x="114" y="189"><tspan font-weight="800">Why 3?</tspan> Nhân viên quên in và ghim phiếu sau khi nhập đơn</text>
+    <rect x="130" y="216" width="460" height="40" rx="10" fill="#f9e3ea"/><text x="144" y="241"><tspan font-weight="800">Why 4?</tspan> Hệ thống không đánh dấu được đơn cần giao</text>
+    <rect x="130" y="262" width="460" height="34" rx="10" fill="#13998a"/><text x="144" y="284" fill="#fff" font-weight="800">Root cause: việc giao hàng không được ghi trong hệ thống</text>
+  </g>
+</svg>
+<figcaption>Ví dụ five whys dựa trên SRC-007. Ở đây chỉ cần 4 lần hỏi. Sơ đồ học tập.</figcaption>
+</figure>
+<ul>
+<li>Hỏi lặp lại “Vì sao vấn đề này xảy ra?” và ghi mỗi ý dưới ý trước.</li>
+<li>Dừng khi tin chắc đã tới nguyên nhân gốc. Có thể <b>ít hơn hoặc nhiều hơn 5</b> lần hỏi.</li>
+<li>Là công cụ facilitation đơn giản nhất khi vấn đề có yếu tố <b>tương tác con người</b>.</li>
+<li>Dùng riêng hoặc kết hợp với fishbone để đào sâu từng nhánh.</li>
+</ul>
+
+<h3>.4 Usage Considerations</h3>
+<div class="tbl"><table>
+<tr><th>Strengths</th><th>Limitations</th></tr>
+<tr><td><ol><li>Giúp giữ góc nhìn khách quan khi phân tích nhân quả.</li><li>Giúp stakeholder chỉ ra giải pháp hiệu quả tại đúng điểm cần khắc phục.</li></ol></td><td><ol><li>Hiệu quả nhất khi BA được đào tạo bài bản, để tìm ra nguyên nhân gốc chứ không chỉ triệu chứng.</li><li>Khó với vấn đề phức tạp; có thể dẫn tới hướng sai hoặc ngõ cụt.</li></ol></td></tr>
+</table></div>
+
+<h2><span class="sec-no" style="--sc:#8656c9">§10.45</span>Survey or Questionnaire <span class="en">Khảo sát hoặc bảng câu hỏi</span> <span class="cite">VI tr.306</span></h2>
+<h3>.1 Purpose</h3>
+<div class="def" style="--k:#8656c9"><b>Survey or questionnaire</b> dùng để khơi gợi thông tin phân tích nghiệp vụ (về khách hàng, sản phẩm, cách làm việc, thái độ) từ <b>một nhóm người</b>, theo cách <b>có cấu trúc</b> và trong <b>thời gian tương đối ngắn</b>.</div>
+<h3>.2 Description</h3>
+<p>Câu hỏi có thể gửi dạng viết, hỏi trực tiếp, qua điện thoại hoặc qua công cụ ghi nhận câu trả lời. Có hai loại câu hỏi:</p>
+<div class="tbl"><table>
+<tr><th></th><th>Close-ended</th><th>Open-ended</th></tr>
+<tr><td><b>Cách trả lời</b></td><td>Chọn từ danh sách định sẵn: Yes/No, trắc nghiệm, xếp hạng, mức độ đồng ý</td><td>Trả lời tự do</td></tr>
+<tr><td><b>Dùng khi</b></td><td>Phạm vi câu trả lời đã khá rõ</td><td>Đã biết vấn đề, chưa biết phạm vi câu trả lời</td></tr>
+<tr><td><b>Phân tích</b></td><td>Dễ, gắn được với số liệu</td><td>Khó và tốn thời gian để phân loại, định lượng, tóm tắt</td></tr>
+<tr><td><b>Ví dụ</b></td><td>“Bạn hài lòng với giao hàng ở mức nào (1 đến 5)?”</td><td>“Hãy mô tả lần giao hàng gần nhất khiến bạn không hài lòng.”</td></tr>
+</table></div>
+<div class="note warn"><b>Câu hỏi phải trung lập</b>BABOK nhấn mạnh: câu hỏi không được dẫn dắt người trả lời.<ul><li>Không nên: “Bạn có đồng ý rằng dịch vụ giao hàng mới rất tiện lợi không?”</li><li>Nên: “Bạn đánh giá dịch vụ giao hàng như thế nào?”</li></ul></div>
+
+<h3>.3 Elements</h3>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Ba element của survey">
+  <defs><marker id="a473" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <g font-size="12">
+    <rect x="6" y="6" width="236" height="288" rx="12" fill="#efe7fa" stroke="#8656c9"/>
+    <rect x="6" y="6" width="236" height="36" rx="12" fill="#8656c9"/><text x="124" y="30" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">.1 Prepare</text>
+    <text x="18" y="64">1. Define the objective</text><text x="18" y="88">2. Define the target survey group</text><text x="18" y="112">3. Choose survey type</text><text x="18" y="136">4. Select the sample group</text><text x="18" y="160">5. Distribution, collection methods</text><text x="18" y="184">6. Target response level, timeline</text><text x="18" y="208">7. Support with interviews?</text><text x="18" y="232">8. Write the survey questions</text><text x="18" y="256">9. Test the survey</text>
+    <rect x="270" y="6" width="170" height="288" rx="12" fill="#eaf1fd" stroke="#3a6fd8"/>
+    <rect x="270" y="6" width="170" height="36" rx="12" fill="#3a6fd8"/><text x="355" y="30" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">.2 Distribute</text>
+    <text x="282" y="64">Thông báo:</text><text x="282" y="84">mục tiêu, cách dùng</text><text x="282" y="104">kết quả, bảo mật,</text><text x="282" y="124">ẩn danh</text>
+    <text x="282" y="158" font-weight="800">Chọn kênh dựa trên:</text><text x="282" y="182">độ khẩn của kết quả</text><text x="282" y="206">mức bảo mật cần có</text><text x="282" y="230">phân bố địa lý</text>
+    <rect x="468" y="6" width="166" height="288" rx="12" fill="#e4f5f2" stroke="#13998a"/>
+    <rect x="468" y="6" width="166" height="36" rx="12" fill="#13998a"/><text x="551" y="30" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">.3 Document</text>
+    <text x="480" y="64">1. Collate responses</text><text x="480" y="88">2. Summarize results</text><text x="480" y="112">3. Evaluate details,</text><text x="494" y="130">emerging themes</text><text x="480" y="154">4. Categories for</text><text x="494" y="172">encoding data</text><text x="480" y="196">5. Break down into</text><text x="494" y="214">measurable</text><text x="494" y="232">increments</text>
+  </g>
+  <g stroke="#5a6676" stroke-width="2.5" marker-end="url(#a473)"><path d="M244 150H266"/><path d="M442 150H464"/></g>
+</svg>
+<figcaption>Ba element của §10.45.3 (VI tr.307–308). Sơ đồ học tập, không phải hình gốc.</figcaption>
+</figure>
+<div class="note ex"><b>Liên hệ SRC-007</b>Doughlicious khảo sát khách hàng vào tháng 12/2016 và báo cáo “hơn 75% phiếu cho rằng giao hàng là nguyên nhân”. Theo §10.45, người đọc business case sẽ muốn biết thêm: <b>bao nhiêu người được hỏi</b>, <b>response rate</b> là bao nhiêu, mẫu có <b>đại diện</b> cho khách hàng không. Bạn sẽ dùng ý này trong bài lab Thứ 6.</div>
+
+<h3>.4 Usage Considerations</h3>
+<div class="tbl"><table>
+<tr><th>Strengths</th><th>Limitations</th></tr>
+<tr><td><ol><li>Nhanh và tương đối rẻ.</li><li>Thu thông tin từ nhóm lớn dễ hơn interview.</li><li>Không tốn nhiều thời gian của người trả lời.</li><li>Hiệu quả khi stakeholder ở nhiều nơi.</li><li>Close-ended: tốt cho dữ liệu định lượng, phân tích thống kê.</li><li>Open-ended: có thể cho insight khó thu bằng technique khác.</li></ol></td><td><ol><li>Khảo sát một phần đối tượng cần kỹ năng statistical sampling để không bị lệch.</li><li>Response rate có thể quá thấp để có ý nghĩa thống kê.</li><li>Open-ended cần phân tích nhiều hơn.</li><li>Câu hỏi mơ hồ có thể bị bỏ trống hoặc trả lời sai.</li><li>Có thể cần hỏi thêm hoặc khảo sát nhiều vòng.</li></ol></td></tr>
+</table></div>
+
+<h2><span class="sec-no" style="--sc:#13998a">✎</span>Teach-back 3 phút</h2>
+<p>Nói to bằng tiếng Việt, dùng đúng tên element tiếng Anh:</p>
+<ol>
+<li>Root cause analysis có 4 hoạt động nào và 2 element nào?</li>
+<li>Close-ended khác open-ended ở 3 điểm nào?</li>
+<li>Survey, RCA, business case và financial analysis nối với nhau thế nào trong case Doughlicious?</li>
+</ol>
+<section class="sum">
+  <h2>🧭 Tổng kết buổi học</h2>
+  <ol><li><span>RCA tìm <b>nguyên nhân gốc</b>, không chỉ xử lý hậu quả; dùng <b>reactive</b> (khắc phục) hoặc <b>proactive</b> (phòng ngừa).</span></li><li><span>4 hoạt động của RCA: Problem Statement Definition → Data Collection → Cause Identification → Action Identification.</span></li><li><span>2 element: <b>Fishbone</b> (nhóm nguyên nhân tiềm năng, cần dữ liệu xác nhận) và <b>Five Whys</b> (không bắt buộc đúng 5 lần).</span></li><li><span>Survey có 3 element: <b>Prepare</b> (9 việc), <b>Distribute</b>, <b>Document the Results</b>.</span></li><li><span>Close-ended dễ phân tích, định lượng; open-ended cho chi tiết nhưng khó phân tích; câu hỏi luôn phải <b>trung lập</b>.</span></li></ol>
+</section>
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>End-of-session quiz</h2>
+<p class="small">AI-generated practice questions based on this lesson, not official IIBA exam items. Click an option to check your answer.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="B">
+  <p class="qs">Q1. A team brainstorms possible causes of late deliveries and groups them under people, processes, tools and policies. Which technique are they using?</p>
+  <ol class="qo"><li>Five whys</li><li>Fishbone diagram</li><li>Survey or questionnaire</li><li>Cost-benefit analysis</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.40.3.1: a fishbone (Ishikawa) diagram organizes possible causes into categories such as people, processes, tools and policies.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q2. After completing a fishbone diagram, what should the business analyst do before brainstorming solutions?</p>
+  <ol class="qo"><li>Present the diagram to the sponsor for approval</li><li>Validate the actual cause, ideally with data</li><li>Send a survey to all customers</li><li>Calculate the net present value</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.40.3.1, step 6: the group has identified only potential causes; further analysis, ideally with data, is needed to validate the actual cause.</div>
+</div>
+<div class="qq" data-a="C">
+  <p class="qs">Q3. Which statement about the five whys is correct?</p>
+  <ol class="qo"><li>The question must be asked exactly five times</li><li>It can only be used on its own</li><li>It may take more or fewer than five questions to reach the root cause</li><li>It is mainly used to calculate the payback period</li></ol>
+  <div class="qe"><b>Answer: C.</b> Section 10.40.3.2: it is called the five whys because it often takes that many questions, not because the question must be asked five times.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q4. A business analyst needs input from 2,000 customers in several provinces within one week. Which technique fits best?</p>
+  <ol class="qo"><li>Interviews with each customer</li><li>Survey or questionnaire</li><li>Root cause analysis</li><li>Business case</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.45.4.1: surveys are quick, relatively inexpensive, reach a large audience and work well when stakeholders are geographically dispersed.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q5. Which survey question is written in neutral language?</p>
+  <ol class="qo"><li>Don't you agree that our new delivery service is very convenient?</li><li>How would you rate our delivery service?</li><li>Why do you like our fast delivery?</li><li>Our delivery is the best in town, isn't it?</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.45.2: questions should be neutral and should not condition respondents to give desirable answers.</div>
+</div>
+</section>
+<p class="src">Nguồn: BABOK® Guide v3, §10.40 Root Cause Analysis (EN p.335–337, VI tr.293–295) và §10.45 Survey or Questionnaire (EN p.350–353, VI tr.306–308). Ví dụ Doughlicious lấy từ tài liệu học viên SRC-007. Câu hỏi do AI biên soạn, không phải đề IIBA.</p>
