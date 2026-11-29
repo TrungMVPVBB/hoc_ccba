@@ -580,6 +580,24 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 .lx details.q .a{border-top:1px dashed var(--line);padding-top:8px;font-size:14.5px}
 .lx .ans{display:inline-block;font-weight:700;color:var(--ok);background:var(--ok-bg);padding:0 8px;border-radius:6px}
 .lx .src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.lx .quiz{display:grid;gap:12px;border-radius:14px;padding:18px 20px;background:linear-gradient(135deg,#eef3fb,#fff7ec);border:2px solid var(--c1)}
+.lx .quiz h2{border:0;padding:0}
+.lx .quiz .qscore{font-weight:700;color:var(--navy)}
+.lx .qq{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.lx .qq .qs{margin:0;font-weight:600;line-height:1.55}
+.lx .qq .qo{list-style:none;counter-reset:o;padding:0;margin:0;display:grid;gap:6px}
+.lx .qq .qo li{counter-increment:o;margin:0;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;background:var(--page);transition:border-color .15s,background .15s}
+.lx .qq .qo li::before{content:counter(o,upper-alpha);width:26px;height:26px;border-radius:50%;background:var(--ground);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.lx .qq .qo li:hover{border-color:var(--c1)}
+.lx .qq.done .qo li{cursor:default}
+.lx .qq .qo li.ok{border-color:var(--ok);background:var(--ok-bg)}
+.lx .qq .qo li.ok::before{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lx .qq .qo li.bad{border-color:var(--danger);background:var(--danger-bg)}
+.lx .qq .qo li.bad::before{background:var(--danger);color:#fff;border-color:var(--danger)}
+.lx .qq .qe{display:none;border-top:1px dashed var(--line);padding-top:8px;font-size:14.5px}
+.lx .qq.done .qe{display:block}
+.lx .qq .qrev{justify-self:start;font-size:13px;background:none;border:0;color:var(--link);padding:0;text-decoration:underline}
+.lx .qq.done .qrev{display:none}
 .lx-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 2px -6px}
 @media (max-width:640px){.lx{padding:16px 14px 20px;font-size:15px}.lx .note{padding-left:42px}.lx .note::before{left:11px}.lx figure{padding:8px}.lx figure svg{min-width:520px}.lx figcaption,.lx figure::after{position:sticky;left:0;width:calc(100vw - 80px)}.lx figure:has(svg)::after{content:"← vuốt ngang để xem hết sơ đồ →";font-size:11.5px;color:var(--muted);text-align:center}}
 @media (max-width:980px){
@@ -1414,7 +1432,19 @@ const LEC={};
 function showLecture(id){
   if(lessonId!==id)return;const h=LEC[id];
   $("lsLec").hidden=$("lsLecT").hidden=$("lsBodyT").hidden=!h;
-  $("lsLec").innerHTML=h||"";
+  $("lsLec").innerHTML=h||"";if(h)bindQuiz($("lsLec"));
+}
+function bindQuiz(root){
+  root.querySelectorAll(".quiz").forEach(qz=>{
+    const qs=[...qz.querySelectorAll(".qq")],sc=qz.querySelector(".qscore");
+    const upd=()=>{if(!sc)return;const d=qs.filter(q=>q.classList.contains("done")),c=d.filter(q=>q.dataset.right==="1").length;sc.textContent=d.length?`Score: ${c}/${d.length} answered (${qs.length} questions)`:`${qs.length} questions`};
+    qs.forEach(q=>{
+      const lis=[...q.querySelectorAll(".qo li")],ans=(q.dataset.a||"A").charCodeAt(0)-65;
+      const finish=pick=>{if(q.classList.contains("done"))return;q.classList.add("done");lis[ans]&&lis[ans].classList.add("ok");if(pick!=null&&pick!==ans)lis[pick].classList.add("bad");q.dataset.right=pick===ans?"1":"0";upd()};
+      lis.forEach((li,i)=>{li.tabIndex=0;li.setAttribute("role","button");li.onclick=()=>finish(i);li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();finish(i)}}});
+      if(!q.querySelector(".qrev")){const b=document.createElement("button");b.type="button";b.className="qrev";b.textContent="Show answer";b.onclick=()=>finish(null);q.querySelector(".qe").before(b)}
+    });upd();
+  });
 }
 function loadLecture(id){
   if(id in LEC){showLecture(id);return}

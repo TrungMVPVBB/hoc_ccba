@@ -1,0 +1,202 @@
+<div data-lx="W04-D2" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#d3486a)">
+  <h2>Root Cause Analysis and Survey or Questionnaire</h2>
+  <div>Week 4, session 2: two techniques that give a business case its <b>evidence</b>. A survey collects data from many people; root cause analysis finds the <b>underlying cause</b> instead of treating symptoms.</div>
+  <div class="chips"><span>§10.40 Root Cause Analysis</span><span>§10.45 Survey or Questionnaire</span><span>EN p.335–337, 350–353</span><span>120 min</span></div>
+  <div class="timeline" aria-label="Time plan"><span style="flex:10;background:#6b7785">Review 10'</span><span style="flex:60;background:#3a6fd8">Techniques 60'</span><span style="flex:30;background:#13998a">Concept map 30'</span><span style="flex:20;background:#e08a1e">Teach-back + Quiz</span></div>
+</section>
+<div class="note read"><b>Quick review of session 1</b><ol>
+<li>Name the 4 elements of a business case. <i>Answer: Need Assessment, Desired Outcomes, Assess Alternatives, Recommended Solution.</i></li>
+<li>How does NPV differ from PV? <i>Answer: NPV = PV minus the cost of investment.</i></li>
+<li>Does the payback period use the discount rate? <i>Answer: no.</i></li>
+</ol></div>
+
+<h2><span class="sec-no" style="--sc:#6b7785">0</span>How this week's four techniques connect</h2>
+<figure>
+<svg viewBox="0 0 640 180" role="img" aria-label="Week 4 technique chain">
+  <defs><marker id="a472" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <g fill="#fff" text-anchor="middle" font-size="12.5">
+    <rect x="6" y="30" width="140" height="84" rx="12" fill="#8656c9"/><text x="76" y="60" font-size="14.5" font-weight="800">10.45 Survey</text><text x="76" y="82">collect data from</text><text x="76" y="100">many customers</text>
+    <rect x="170" y="30" width="140" height="84" rx="12" fill="#d3486a"/><text x="240" y="60" font-size="14.5" font-weight="800">10.40 RCA</text><text x="240" y="82">find the root</text><text x="240" y="100">cause of the problem</text>
+    <rect x="334" y="30" width="140" height="84" rx="12" fill="#13998a"/><text x="404" y="60" font-size="14.5" font-weight="800">10.7 Business</text><text x="404" y="78" font-size="14.5" font-weight="800">Case</text><text x="404" y="100">compare options</text>
+    <rect x="498" y="30" width="136" height="84" rx="12" fill="#3a6fd8"/><text x="566" y="60" font-size="14.5" font-weight="800">10.20 Financial</text><text x="566" y="78" font-size="14.5" font-weight="800">Analysis</text><text x="566" y="100">quantify the value</text>
+  </g>
+  <g stroke="#5a6676" stroke-width="2.5" marker-end="url(#a472)"><path d="M146 72H166"/><path d="M310 72H330"/><path d="M474 72H494"/></g>
+  <g font-size="12" fill="#5a6676" text-anchor="middle"><text x="76" y="140">CSAT 4.7 → 4.2</text><text x="240" y="140">manual paper process</text><text x="404" y="140">4 options</text><text x="566" y="140">payback, ROI, NPV</text></g>
+  <text x="320" y="170" font-size="12" fill="#5a6676" text-anchor="middle">Bottom row: how the Doughlicious document (SRC-007) uses each technique</text>
+</svg>
+<figcaption>How the techniques support each other in one business case. Study diagram, not an original BABOK figure.</figcaption>
+</figure>
+
+<h2><span class="sec-no" style="--sc:#d3486a">§10.40</span>Root Cause Analysis <span class="en">(phân tích nguyên nhân gốc rễ)</span> <span class="cite">EN p.335</span></h2>
+<h3>.1 Purpose</h3>
+<div class="def" style="--k:#d3486a">"Root cause analysis is used to <b>identify and evaluate the underlying causes</b> of a problem."</div>
+<h3>.2 Description</h3>
+<ul>
+<li>A systematic examination that focuses on <b>the problem's origin</b> as the proper point of correction, rather than dealing only with its effects.</li>
+<li>Iterative, because there might be <b>more than one</b> root cause.</li>
+<li>Main types of causes:<ol><li><b>People</b>: human error, lack of training.</li><li><b>Physical</b>: equipment failure, poor facility.</li><li><b>Organizational</b>: faulty process design, poor structure.</li></ol></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Two uses</th><th>Purpose</th></tr>
+<tr><td><b>Reactive Analysis</b></td><td>Identify the root cause(s) of an <b>occurring</b> problem for <b>corrective</b> action</td></tr>
+<tr><td><b>Proactive Analysis</b></td><td>Identify <b>potential</b> problem areas for <b>preventive</b> action</td></tr>
+</table></div>
+<p>Four main activities, in order:</p>
+<ol>
+<li><b>Problem Statement Definition</b>: describes the issue to be addressed.</li>
+<li><b>Data Collection</b>: gathers information about the nature, magnitude, location and timing of the effect.</li>
+<li><b>Cause Identification</b>: investigates the patterns of effects to discover the specific actions that contribute to the problem.</li>
+<li><b>Action Identification</b>: defines the corrective action that will prevent or minimize recurrence.</li>
+</ol>
+
+<h3>.3 Elements <span class="cite">EN p.336–337</span></h3>
+<h3>.3.1 The Fishbone Diagram <span class="en">(biểu đồ xương cá)</span></h3>
+<p>Also known as an <b>Ishikawa</b> or <b>cause-and-effect</b> diagram. It identifies and organizes the <b>possible</b> causes of a problem and keeps the focus on the cause rather than the solution.</p>
+<figure>
+<svg viewBox="0 0 660 330" role="img" aria-label="Fishbone diagram for the Doughlicious delivery problem">
+  <line x1="30" y1="165" x2="500" y2="165" stroke="#1d2733" stroke-width="4"/>
+  <rect x="500" y="120" width="152" height="90" rx="12" fill="#d3486a"/>
+  <g fill="#fff" font-size="13.5" font-weight="800" text-anchor="middle"><text x="576" y="150">Effect:</text><text x="576" y="170">customers unhappy</text><text x="576" y="190">with delivery</text></g>
+  <g stroke="#5a6676" stroke-width="3"><path d="M120 30L190 165"/><path d="M330 30L400 165"/><path d="M120 300L190 165"/><path d="M330 300L400 165"/></g>
+  <g font-size="14" font-weight="800">
+    <rect x="62" y="8" width="116" height="26" rx="6" fill="#3a6fd8"/><text x="120" y="26" fill="#fff" text-anchor="middle">People</text>
+    <rect x="272" y="8" width="116" height="26" rx="6" fill="#13998a"/><text x="330" y="26" fill="#fff" text-anchor="middle">Processes</text>
+    <rect x="62" y="296" width="116" height="26" rx="6" fill="#e08a1e"/><text x="120" y="314" fill="#fff" text-anchor="middle">Tools</text>
+    <rect x="272" y="296" width="116" height="26" rx="6" fill="#8656c9"/><text x="330" y="314" fill="#fff" text-anchor="middle">Policies</text>
+  </g>
+  <g font-size="12" fill="#1d2733">
+    <path d="M140 70H70M155 100H85M170 130H100" stroke="#3a6fd8" stroke-width="1.5"/>
+    <text x="8" y="66">slip not printed</text><text x="8" y="96">hard-to-read notes</text><text x="8" y="126">no training?</text>
+    <path d="M350 70H270M365 100H285M380 130H300" stroke="#13998a" stroke-width="1.5"/>
+    <text x="206" y="66">slips on a board</text><text x="214" y="96">sorted by time</text><text x="222" y="126">not by route</text>
+    <path d="M140 260H70M155 230H85M170 200H100" stroke="#e08a1e" stroke-width="1.5"/>
+    <text x="8" y="256">no stored data</text><text x="8" y="226">no reports</text><text x="8" y="196">paper gets lost</text>
+    <path d="M350 260H270M365 230H285M380 200H300" stroke="#8656c9" stroke-width="1.5"/>
+    <text x="200" y="256">no time check</text><text x="190" y="226">fee added by hand</text><text x="198" y="196">invoiced next day</text>
+  </g>
+</svg>
+<figcaption>Fishbone following the structure of Figure 10.40.1 (EN p.336), with content from the issue list in SRC-007. These are only <b>potential causes</b> and need data to validate them.</figcaption>
+</figure>
+<p>The seven steps to develop a fishbone diagram:</p>
+<ol>
+<li>Capture the issue or problem in a box at the top of the diagram.</li>
+<li>Draw a line from the box across the paper or whiteboard (the spine).</li>
+<li>Draw diagonal lines from the spine for <b>categories</b> of potential causes, such as people, processes, tools and policies.</li>
+<li>Draw smaller lines to represent deeper causes.</li>
+<li>Brainstorm categories and potential causes, and capture them under the right category.</li>
+<li>Analyze the results: these are only <b>potential</b> causes. "Further analysis is needed to validate the actual cause, ideally with data."</li>
+<li>Brainstorm potential solutions once the actual cause has been identified.</li>
+</ol>
+
+<h3>.3.2 The Five Whys</h3>
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Five whys for deliveries that never arrive">
+  <g font-size="13">
+    <rect x="10" y="8" width="580" height="40" rx="10" fill="#d3486a"/><text x="24" y="33" fill="#fff" font-weight="800">Problem: 31% of complaints say the delivery never arrived</text>
+    <rect x="40" y="60" width="550" height="40" rx="10" fill="#f9e3ea"/><text x="54" y="85"><tspan font-weight="800">Why 1?</tspan> The driver did not have the delivery slip for that order</text>
+    <rect x="70" y="112" width="520" height="40" rx="10" fill="#f9e3ea"/><text x="84" y="137"><tspan font-weight="800">Why 2?</tspan> The slip was not on the board or in the morning tray</text>
+    <rect x="100" y="164" width="490" height="40" rx="10" fill="#f9e3ea"/><text x="114" y="189"><tspan font-weight="800">Why 3?</tspan> Staff forgot to print and pin the slip</text>
+    <rect x="130" y="216" width="460" height="40" rx="10" fill="#f9e3ea"/><text x="144" y="241"><tspan font-weight="800">Why 4?</tspan> The system cannot flag orders for delivery</text>
+    <rect x="130" y="262" width="460" height="34" rx="10" fill="#13998a"/><text x="144" y="284" fill="#fff" font-weight="800">Root cause: deliveries are not recorded in the system</text>
+  </g>
+</svg>
+<figcaption>Five whys example based on SRC-007. Here four questions are enough. Study diagram.</figcaption>
+</figure>
+<ul>
+<li>Write the problem down, ask "Why do you think this problem occurs?" and capture the idea below it. Ask "Why?" again and capture the next idea below.</li>
+<li>Stop when you are convinced the actual root cause is found. It "may take <b>more or less than five</b> questions".</li>
+<li>"One of the simplest facilitation tools to use when problems have a <b>human interaction component</b>."</li>
+<li>Can be used alone or as part of a fishbone diagram, to drill down into each branch.</li>
+</ul>
+
+<h3>.4 Usage Considerations <span class="cite">EN p.337</span></h3>
+<div class="tbl"><table>
+<tr><th>Strengths</th><th>Limitations</th></tr>
+<tr><td><ol><li>Helps maintain an objective perspective in cause-and-effect analysis.</li><li>Enables stakeholders to specify an effective solution at the appropriate points for corrective action.</li></ol></td><td><ol><li>Works best when the BA has formal training, to find root causes and not just symptoms.</li><li>May be difficult with complex problems; may lead to a false trail or a dead-end conclusion.</li></ol></td></tr>
+</table></div>
+
+<h2><span class="sec-no" style="--sc:#8656c9">§10.45</span>Survey or Questionnaire <span class="en">(khảo sát, bảng câu hỏi)</span> <span class="cite">EN p.350</span></h2>
+<h3>.1 Purpose</h3>
+<div class="def" style="--k:#8656c9">"A survey or questionnaire is used to elicit business analysis information (including information about customers, products, work practices, and attitudes) from <b>a group of people</b> in a <b>structured way</b> and in a <b>relatively short period of time</b>."</div>
+<h3>.2 Description <span class="cite">EN p.351</span></h3>
+<p>Questions can be submitted in writing, in person, over the telephone, or through technology that records responses. There are two types of questions:</p>
+<div class="tbl"><table>
+<tr><th></th><th>Close-ended</th><th>Open-ended</th></tr>
+<tr><td><b>How to answer</b></td><td>Select from predefined responses: Yes/No, multiple choice, rank/order, level of agreement</td><td>Free-form answer</td></tr>
+<tr><td><b>Use when</b></td><td>The range of responses is fairly well defined and understood</td><td>The issues are known but the range of responses is not</td></tr>
+<tr><td><b>Analysis</b></td><td>Easier; can be tied to numerical coefficients</td><td>More difficult and time-consuming to categorize, quantify and summarize</td></tr>
+<tr><td><b>Example</b></td><td>"How satisfied are you with delivery (1 to 5)?"</td><td>"Describe your last delivery that disappointed you."</td></tr>
+</table></div>
+<div class="note warn"><b>Questions must be neutral</b>BABOK: questions "should be expressed in neutral language and should not be structured or sequenced to condition the respondent to provide perceived desirable answers."<ul><li>Avoid: "Don't you agree that our new delivery service is very convenient?"</li><li>Better: "How would you rate our delivery service?"</li></ul></div>
+
+<h3>.3 Elements <span class="cite">EN p.351–353</span></h3>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="The three elements of a survey">
+  <defs><marker id="a473" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <g font-size="12">
+    <rect x="6" y="6" width="236" height="288" rx="12" fill="#efe7fa" stroke="#8656c9"/>
+    <rect x="6" y="6" width="236" height="36" rx="12" fill="#8656c9"/><text x="124" y="30" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">.1 Prepare</text>
+    <text x="18" y="64">1. Define the objective</text><text x="18" y="88">2. Define the target survey group</text><text x="18" y="112">3. Choose survey type</text><text x="18" y="136">4. Select the sample group</text><text x="18" y="160">5. Distribution, collection methods</text><text x="18" y="184">6. Target response level, timeline</text><text x="18" y="208">7. Support with interviews?</text><text x="18" y="232">8. Write the survey questions</text><text x="18" y="256">9. Test the survey</text>
+    <rect x="270" y="6" width="170" height="288" rx="12" fill="#eaf1fd" stroke="#3a6fd8"/>
+    <rect x="270" y="6" width="170" height="36" rx="12" fill="#3a6fd8"/><text x="355" y="30" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">.2 Distribute</text>
+    <text x="282" y="64">Communicate:</text><text x="282" y="84">objectives, how</text><text x="282" y="104">results are used,</text><text x="282" y="124">confidentiality</text>
+    <text x="282" y="158" font-weight="800">Choose method by:</text><text x="282" y="182">urgency of results</text><text x="282" y="206">level of security</text><text x="282" y="230">geographic spread</text>
+    <rect x="468" y="6" width="166" height="288" rx="12" fill="#e4f5f2" stroke="#13998a"/>
+    <rect x="468" y="6" width="166" height="36" rx="12" fill="#13998a"/><text x="551" y="30" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">.3 Document</text>
+    <text x="480" y="64">1. Collate responses</text><text x="480" y="88">2. Summarize results</text><text x="480" y="112">3. Evaluate details,</text><text x="494" y="130">emerging themes</text><text x="480" y="154">4. Categories for</text><text x="494" y="172">encoding data</text><text x="480" y="196">5. Break down into</text><text x="494" y="214">measurable</text><text x="494" y="232">increments</text>
+  </g>
+  <g stroke="#5a6676" stroke-width="2.5" marker-end="url(#a473)"><path d="M244 150H266"/><path d="M442 150H464"/></g>
+</svg>
+<figcaption>The three elements of §10.45.3 (EN p.351–353). Study diagram, not an original BABOK figure.</figcaption>
+</figure>
+<div class="note ex"><b>Link to SRC-007</b>Doughlicious surveyed customers in December 2016 and reported that "more than 75% of responses" blamed delivery. Following §10.45, a reader of the business case will want to know: <b>how many people</b> were asked, what the <b>response rate</b> was, and whether the sample was <b>representative</b> of customers. You will use this in Friday's lab.</div>
+
+<h3>.4 Usage Considerations <span class="cite">EN p.353</span></h3>
+<div class="tbl"><table>
+<tr><th>Strengths</th><th>Limitations</th></tr>
+<tr><td><ol><li>Quick and relatively inexpensive to administer.</li><li>Easier to collect information from a larger audience than interviews.</li><li>Does not typically require significant time from respondents.</li><li>Effective when stakeholders are geographically dispersed.</li><li>Close-ended: good for quantitative data and statistical analysis.</li><li>Open-ended: may yield insights not easily obtained through other techniques.</li></ol></td><td><ol><li>Surveying a subset needs statistical sampling skills to avoid bias.</li><li>Response rates may be too low for statistical significance.</li><li>Open-ended questions require more analysis.</li><li>Ambiguous questions may be left unanswered or answered incorrectly.</li><li>May need follow-up questions or more survey iterations.</li></ol></td></tr>
+</table></div>
+
+<h2><span class="sec-no" style="--sc:#13998a">✎</span>3-minute teach-back</h2>
+<p>Explain out loud in English, using the exact element names:</p>
+<ol>
+<li>What are the 4 activities and the 2 elements of root cause analysis?</li>
+<li>In which 3 ways do close-ended and open-ended questions differ?</li>
+<li>How do survey, RCA, business case and financial analysis connect in the Doughlicious case?</li>
+</ol>
+<section class="sum">
+  <h2>🧭 Session summary</h2>
+  <ol><li><span>RCA finds the <b>underlying cause</b>, not only the effects; it can be <b>reactive</b> (corrective) or <b>proactive</b> (preventive).</span></li><li><span>The 4 RCA activities: Problem Statement Definition, Data Collection, Cause Identification, Action Identification.</span></li><li><span>2 elements: <b>Fishbone</b> (potential causes by category, validate with data) and <b>Five Whys</b> (not necessarily exactly 5 questions).</span></li><li><span>A survey has 3 elements: <b>Prepare</b> (9 activities), <b>Distribute</b>, <b>Document the Results</b>.</span></li><li><span>Close-ended questions are easy to analyze and quantify; open-ended give more detail but are harder to analyze; questions must always be <b>neutral</b>.</span></li></ol>
+</section>
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>End-of-session quiz</h2>
+<p class="small">AI-generated practice questions based on this lesson, not official IIBA exam items. Click an option to check your answer.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="B">
+  <p class="qs">Q1. A team brainstorms possible causes of late deliveries and groups them under people, processes, tools and policies. Which technique are they using?</p>
+  <ol class="qo"><li>Five whys</li><li>Fishbone diagram</li><li>Survey or questionnaire</li><li>Cost-benefit analysis</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.40.3.1: a fishbone (Ishikawa) diagram organizes possible causes into categories such as people, processes, tools and policies.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q2. After completing a fishbone diagram, what should the business analyst do before brainstorming solutions?</p>
+  <ol class="qo"><li>Present the diagram to the sponsor for approval</li><li>Validate the actual cause, ideally with data</li><li>Send a survey to all customers</li><li>Calculate the net present value</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.40.3.1, step 6: the group has identified only potential causes; further analysis, ideally with data, is needed to validate the actual cause.</div>
+</div>
+<div class="qq" data-a="C">
+  <p class="qs">Q3. Which statement about the five whys is correct?</p>
+  <ol class="qo"><li>The question must be asked exactly five times</li><li>It can only be used on its own</li><li>It may take more or fewer than five questions to reach the root cause</li><li>It is mainly used to calculate the payback period</li></ol>
+  <div class="qe"><b>Answer: C.</b> Section 10.40.3.2: it is called the five whys because it often takes that many questions, not because the question must be asked five times.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q4. A business analyst needs input from 2,000 customers in several provinces within one week. Which technique fits best?</p>
+  <ol class="qo"><li>Interviews with each customer</li><li>Survey or questionnaire</li><li>Root cause analysis</li><li>Business case</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.45.4.1: surveys are quick, relatively inexpensive, reach a larger audience and are effective when stakeholders are geographically dispersed.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q5. Which survey question is written in neutral language?</p>
+  <ol class="qo"><li>Don't you agree that our new delivery service is very convenient?</li><li>How would you rate our delivery service?</li><li>Why do you like our fast delivery?</li><li>Our delivery is the best in town, isn't it?</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.45.2: questions should be expressed in neutral language and should not condition respondents to give perceived desirable answers.</div>
+</div>
+</section>
+<p class="src">Source: BABOK® Guide v3 (English), §10.40 Root Cause Analysis (p.335–337) and §10.45 Survey or Questionnaire (p.350–353). The Doughlicious example comes from learner material SRC-007. Quiz items are AI-generated, not IIBA exam items.</p>

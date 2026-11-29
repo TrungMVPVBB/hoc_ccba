@@ -1,0 +1,168 @@
+<div data-lx="W02-D2" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#8656c9)">
+  <h2>Requirements and Designs, and Stakeholder List, Map, or Personas</h2>
+  <div>Week 2, session 2: tell requirements apart from designs (§2.5), then learn your first Chapter 10 technique: stakeholder lists, maps and personas (§10.43).</div>
+  <div class="chips"><span>§2.5</span><span>§10.43 technique</span><span>BABOK EN p.19–21, 344–348</span><span>120 minutes</span></div>
+  <div class="timeline" aria-label="Time plan">
+    <span style="flex:10;background:#6b7785">Review 10'</span><span style="flex:60;background:#3a6fd8">Deep reading 60'</span><span style="flex:30;background:#13998a">Concept map 30'</span><span style="flex:10;background:#e08a1e">Teach-back</span>
+  </div>
+</section>
+
+<h2><span class="sec-no" style="--sc:#8656c9">§2.5</span>Requirements and Designs <span class="en">Yêu cầu và thiết kế</span> <span class="cite">EN p.19–21</span></h2>
+<ul>
+  <li>Eliciting, analyzing, validating and managing <b>requirements</b> are key business analysis activities. Business analysts are also responsible for the <b>definition of design</b> at some level; the level varies with the perspective.</li>
+  <li><b>Requirements are focused on the need</b>; <b>designs are focused on the solution</b>. The distinction is not always clear, and the same techniques are used to elicit, model and analyze both.</li>
+  <li>Business analysis can be complex and <b>recursive</b>: a requirement leads to a design, which may drive the discovery of more requirements and more detailed designs.</li>
+  <li>Whoever completes the designs, the business analyst often <b>reviews the final designs</b> to ensure they align with the requirements.</li>
+  <li>The importance of the role lies in <b>continuously asking “why?”</b>: why is this requirement or design necessary to provide value and realize the enterprise's goals?</li>
+</ul>
+<figure>
+<svg viewBox="0 0 600 340" role="img" aria-label="Requirements and design cycle">
+  <defs><marker id="a251" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <circle cx="300" cy="170" r="118" fill="none" stroke="#c3cad3" stroke-width="16"/>
+  <g stroke="#5a6676" stroke-width="3" fill="none" marker-end="url(#a251)">
+    <path d="M360 66A118 118 0 0 1 404 112"/><path d="M404 228A118 118 0 0 1 360 274"/><path d="M240 274A118 118 0 0 1 196 228"/><path d="M196 112A118 118 0 0 1 240 66"/>
+  </g>
+  <text x="300" y="162" text-anchor="middle" font-size="14" fill="#5a6676">cycle continues until</text>
+  <text x="300" y="182" text-anchor="middle" font-size="14" fill="#5a6676">requirements are met</text>
+  <g font-size="14.5" text-anchor="middle" font-weight="800" fill="#fff">
+    <rect x="215" y="14" width="170" height="64" rx="14" fill="#8656c9"/><text x="300" y="40">Business req.</text><text x="300" y="62" font-weight="500" font-size="13">Why do I want it?</text>
+    <rect x="410" y="138" width="180" height="64" rx="14" fill="#e08a1e"/><text x="500" y="164">Stakeholder req.</text><text x="500" y="186" font-weight="500" font-size="13">What are the needs?</text>
+    <rect x="215" y="262" width="170" height="64" rx="14" fill="#3a6fd8"/><text x="300" y="288">Solution req.</text><text x="300" y="310" font-weight="500" font-size="13">What do I want?</text>
+    <rect x="10" y="138" width="180" height="64" rx="14" fill="#13998a"/><text x="100" y="164">Transition req.</text><text x="100" y="186" font-weight="500" font-size="13">What are the conditions?</text>
+  </g>
+</svg>
+<figcaption>Redrawn from Figure 2.5.1 “Requirements and Design Cycle” (EN p.20). In the original, designs and “assess outcomes” sit between the requirement types.</figcaption>
+</figure>
+<h3>Table 2.5.1: the same idea, two representations <span class="cite">EN p.19–20</span></h3>
+<div class="tbl"><table>
+  <tr><th>Requirement (need)</th><th>Design (solution)</th></tr>
+  <tr><td>View six months sales data across multiple organizational units in a single view.</td><td>A sketch of a dashboard.</td></tr>
+  <tr><td>Reduce amount of time required to pick and pack a customer order.</td><td>Process model.</td></tr>
+  <tr><td>Record and access a medical patient's history.</td><td>Screen mock-up showing specific data fields.</td></tr>
+  <tr><td>Develop business strategy, goals, and objectives for a new business.</td><td>Business Capability Model.</td></tr>
+  <tr><td>Provide information in English and French.</td><td>Prototype with text displayed in English and French.</td></tr>
+</table></div>
+<div class="note idea"><b>Quick test</b>Read the statement and ask: does it say <b>what must be achieved</b> (requirement) or <b>what it looks like or how it is done</b> (design)? Mock-ups, wireframes, sketches, prototypes and process models are usually designs.</div>
+<div class="note exam"><b>CCBA exam tip</b>Stakeholders may present a need or a solution to an assumed need (EN p.20). When a stakeholder offers a solution (“add an Export button”), the correct answer is usually that the business analyst <b>asks why</b> to find the need behind it, then transforms it into a requirement or design.</div>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">§10.43</span>Stakeholder List, Map, or Personas <span class="en">Danh sách, bản đồ, chân dung bên liên quan</span> <span class="cite">EN p.344–348</span></h2>
+<p>This is your first technique. Remember the four-part technique format from week 1:</p><ol><li>Purpose</li><li>Description</li><li>Elements</li><li>Usage Considerations</li></ol>
+
+<h3>.1 Purpose and .2 Description</h3>
+<p>Stakeholder lists, maps and personas assist the business analyst in <b>analyzing stakeholders and their characteristics</b>, to ensure that <b>all possible sources of requirements</b> are identified and that decisions about engagement, collaboration and communication are the best choices. Characteristics worth analyzing:</p>
+<div class="cards">
+  <div class="card" style="--k:#3a6fd8"><b>Level of authority</b><p>within the domain of change and within the organization</p></div>
+  <div class="card" style="--k:#13998a"><b>Attitude toward the change</b><p>attitudes toward or interest in the change</p></div>
+  <div class="card" style="--k:#8656c9"><b>Attitude toward BA work</b><p>toward the business analysis work and role</p></div>
+  <div class="card" style="--k:#d3486a"><b>Decision-making authority</b><p>level of decision-making authority</p></div>
+</div>
+
+<h3>.3 Elements: four tools</h3>
+<p><b>.1 Stakeholder lists</b></p>
+<ul><li>Generated with techniques such as <b>brainstorming</b> and <b>interviews</b>.</li><li>The goal is a <b>thorough, exhaustive</b> list: an overlooked stakeholder opens the risk that requirements will be missed.</li><li>Long lists are categorized and structured as analysis proceeds.</li></ul>
+<p><b>.2 Stakeholder map</b>: diagrams that depict the relationship of stakeholders to the solution and to one another. Two common forms:</p>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-label="Stakeholder matrix">
+  <text x="22" y="180" font-size="14" font-weight="700" fill="#16202c" transform="rotate(-90 22 180)" text-anchor="middle">Influence of stakeholder ↑</text>
+  <text x="320" y="370" font-size="14" font-weight="700" fill="#16202c" text-anchor="middle">Impact on stakeholder →</text>
+  <g font-size="13.5">
+    <rect x="45" y="10" width="270" height="165" rx="10" fill="#fcefdc" stroke="#e08a1e" stroke-width="2"/>
+    <text x="180" y="40" text-anchor="middle" font-weight="800" fill="#94560a" font-size="15">High influence, low impact</text>
+    <text x="180" y="70" text-anchor="middle" fill="#16202c">Ensure stakeholder</text><text x="180" y="90" text-anchor="middle" fill="#16202c">remains satisfied</text>
+    <text x="180" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">engage and consult,</text><text x="180" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">raise their interest</text>
+    <rect x="325" y="10" width="270" height="165" rx="10" fill="#fbe3e9" stroke="#d3486a" stroke-width="2"/>
+    <text x="460" y="40" text-anchor="middle" font-weight="800" fill="#a3304f" font-size="15">High influence, high impact</text>
+    <text x="460" y="70" text-anchor="middle" fill="#16202c">Work closely so they agree</text><text x="460" y="90" text-anchor="middle" fill="#16202c">with and support the change</text>
+    <text x="460" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">key players: focus</text><text x="460" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">and engage regularly</text>
+    <rect x="45" y="185" width="270" height="160" rx="10" fill="#eef0f3" stroke="#6b7785" stroke-width="2"/>
+    <text x="180" y="215" text-anchor="middle" font-weight="800" fill="#4b5d73" font-size="15">Low influence, low impact</text>
+    <text x="180" y="245" text-anchor="middle" fill="#16202c">Monitor so their interest</text><text x="180" y="265" text-anchor="middle" fill="#16202c">or influence do not change</text>
+    <text x="180" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">keep informed with</text><text x="180" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">general communications</text>
+    <rect x="325" y="185" width="270" height="160" rx="10" fill="#ddf3f0" stroke="#13998a" stroke-width="2"/>
+    <text x="460" y="215" text-anchor="middle" font-weight="800" fill="#0d6e63" font-size="15">Low influence, high impact</text>
+    <text x="460" y="245" text-anchor="middle" fill="#16202c">Keep informed; may feel</text><text x="460" y="265" text-anchor="middle" fill="#16202c">anxious about lack of control</text>
+    <text x="460" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">supporters, goodwill</text><text x="460" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">ambassadors: get input</text>
+  </g>
+</svg>
+<figcaption>Redrawn from Figure 10.43.1 “Stakeholder Matrix” and its quadrant descriptions (EN p.345–346).</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-label="Stakeholder onion diagram">
+  <circle cx="200" cy="165" r="158" fill="#efe6fa"/>
+  <circle cx="200" cy="165" r="118" fill="#e7eefc"/>
+  <circle cx="200" cy="165" r="78" fill="#ddf3f0"/>
+  <circle cx="200" cy="165" r="40" fill="#0f2a44"/>
+  <text x="200" y="161" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Solution</text><text x="200" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Delivery</text>
+  <g font-size="13.5">
+    <rect x="370" y="12" width="225" height="66" rx="10" fill="#8656c9"/><text x="382" y="36" fill="#fff" font-weight="800">Affected External</text><text x="382" y="58" fill="#fff" font-size="12.5">customers, suppliers, regulators</text>
+    <rect x="370" y="88" width="225" height="66" rx="10" fill="#3a6fd8"/><text x="382" y="112" fill="#fff" font-weight="800">Organization or Enterprise</text><text x="382" y="134" fill="#fff" font-size="12.5">sponsors, executives, SMEs</text>
+    <rect x="370" y="164" width="225" height="66" rx="10" fill="#13998a"/><text x="382" y="188" fill="#fff" font-weight="800">Affected Org. Unit</text><text x="382" y="210" fill="#fff" font-size="12.5">end users, help desk</text>
+    <rect x="370" y="240" width="225" height="66" rx="10" fill="#0f2a44"/><text x="382" y="264" fill="#fff" font-weight="800">Solution Delivery</text><text x="382" y="286" fill="#fff" font-size="12.5">project team creating it</text>
+  </g>
+  <text x="200" y="28" text-anchor="middle" font-size="12" fill="#6a3fa8" font-weight="700">4</text>
+  <text x="200" y="68" text-anchor="middle" font-size="12" fill="#2552a8" font-weight="700">3</text>
+  <text x="200" y="108" text-anchor="middle" font-size="12" fill="#0d6e63" font-weight="700">2</text>
+</svg>
+<figcaption>Redrawn from Figure 10.43.2 “Stakeholder Onion Diagram” (EN p.346): the closer to the centre, the more directly involved with the solution.</figcaption>
+</figure>
+<p>Stakeholder analysis is <b>iterative and reviewed frequently</b>: a stakeholder's position on the matrix can change due to organizational, environmental, or requirement scope changes.</p>
+<p><b>.3 Responsibility (RACI) matrix</b>: four types of responsibility.</p>
+<div class="cards">
+  <div class="card" style="--k:#3a6fd8"><b>R: Responsible</b><p>The persons who will be performing the work on the task.</p></div>
+  <div class="card" style="--k:#d3486a"><b>A: Accountable</b><p>Ultimately held accountable for successful completion and is the decision maker. <b>Only one stakeholder.</b></p></div>
+  <div class="card" style="--k:#e08a1e"><b>C: Consulted</b><p>Asked to provide an opinion or information; <b>two-way</b> communication. Often the SMEs.</p></div>
+  <div class="card" style="--k:#13998a"><b>I: Informed</b><p>Kept up to date and notified of the outcome; <b>one-way</b> communication.</p></div>
+</div>
+<p><b>.4 Personas</b></p>
+<ul><li>A fictional character or archetype that exemplifies the way a typical user interacts with a product.</li><li>Built from <b>research</b> (interviews, surveys) and knowledge, <b>not opinion</b>.</li><li>Written in narrative form, focused on the goals of the group, so that the needs feel real to those who design and build solutions.</li></ul>
+
+<h3>.4 Usage Considerations <span class="cite">EN p.347–348</span></h3>
+<div class="tbl"><table>
+  <tr><th>Strengths</th><th>Limitations</th></tr>
+  <tr><td><ol><li>Identifies the specific people who must be engaged in requirements elicitation.</li><li>Helps plan collaboration, communication and facilitation activities for all stakeholder groups.</li><li>Useful to understand changes in impacted groups over time.</li></ol></td><td><ol><li>Business analysts who always work with the same teams may skip the technique because they perceive change as minimal.</li><li>Assessing a specific stakeholder's influence and interest can be complicated and may feel politically risky.</li></ol></td></tr>
+</table></div>
+<div class="note warn"><b>Common misconception</b>“Stakeholder analysis is done once at the start.” The guide says it is <b>iterative and reviewed frequently</b> (EN p.345).</div>
+
+<section class="sum">
+  <h2>🧭 Session summary</h2>
+  <ol>
+    <li><span>Requirements focus on the need, designs on the solution; the relationship is recursive and the line can blur. The business analyst keeps asking “why?”.</span></li>
+    <li><span>Sketches, mock-ups, prototypes, process models and capability models are usually <b>designs</b> for a requirement.</span></li>
+    <li><span>§10.43 has four elements:<ul><li><b>Lists</b>: exhaustive</li><li><b>Maps</b>: influence and impact matrix, onion diagram</li><li><b>RACI</b>: only one A; C is two-way, I is one-way</li><li><b>Personas</b>: based on research</li></ul></span></li>
+    <li><span>Stakeholder analysis is iterative, not a one-off.</span></li>
+  </ol>
+</section>
+
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>End-of-session quiz</h2>
+<p class="small">AI-generated practice questions based on this lesson, not official IIBA exam items. Click an option to check your answer.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="C">
+  <p class="qs">Q1. A wireframe of the sign-up screen showing six input fields is an example of:</p>
+  <ol class="qo"><li>A business requirement</li><li>A stakeholder requirement</li><li>A design</li><li>A transition requirement</li></ol>
+  <div class="qe"><b>Answer: C.</b> It is a representation of the solution, similar to the mock-up in Table 2.5.1.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q2. In a RACI matrix, which role is assigned to only one stakeholder?</p>
+  <ol class="qo"><li>Responsible</li><li>Accountable</li><li>Consulted</li><li>Informed</li></ol>
+  <div class="qe"><b>Answer: B.</b> The Accountable person is ultimately responsible for the work and is the decision maker. Only one stakeholder receives this assignment.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q3. A stakeholder has low influence but is highly impacted by the change. How should the business analyst engage this stakeholder?</p>
+  <ol class="qo"><li>Ignore the stakeholder until go-live</li><li>Keep the stakeholder informed and gather input, as they may become supporters</li><li>Only send the final report</li><li>Ask the stakeholder to become the sponsor</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.43.3.2: low influence, high impact stakeholders are supporters and potential goodwill ambassadors; the business analyst engages them for their input and keeps them informed, since they may feel anxious about lack of control.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q4. What should personas be based on?</p>
+  <ol class="qo"><li>The business analyst's opinion</li><li>Research about the user group, for example interviews or surveys</li><li>The sponsor's preferences</li><li>The development team's assumptions</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 10.43.3.4: personas are fictional, but research is conducted and they are created based upon knowledge rather than opinion.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q5. What is the difference between Consulted and Informed in a RACI matrix?</p>
+  <ol class="qo"><li>Consulted is one-way communication; Informed is two-way</li><li>Consulted is two-way communication; Informed is one-way</li><li>There is no difference</li><li>Consulted is only used for the sponsor</li></ol>
+  <div class="qe"><b>Answer: B.</b> Consulted stakeholders are asked for their opinion (two-way). Informed stakeholders only receive updates from the business analyst (one-way).</div>
+</div>
+</section>
+
+<p class="src">Source: BABOK® Guide v3 (English edition), §2.5 (p.19–21) and §10.43 (p.344–348). Table 2.5.1 entries quoted; other content paraphrased for study. Questions are AI-generated.</p>

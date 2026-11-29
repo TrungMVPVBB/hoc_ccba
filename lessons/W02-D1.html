@@ -1,0 +1,144 @@
+<div data-lx="W02-D1" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#d3486a)">
+  <h2>Chapter 2: requirements classification and stakeholders</h2>
+  <div>Week 2, session 1: the four types of requirements in the BABOK Guide and the eleven generic stakeholder roles. These are the two classification schemes you will use in every knowledge area.</div>
+  <div class="chips"><span>§2.3 Requirements Classification Schema</span><span>§2.4 Stakeholders</span><span>BABOK EN p.16–19</span><span>120 minutes</span></div>
+  <div class="timeline" aria-label="Time plan">
+    <span style="flex:10;background:#6b7785">Review 10'</span><span style="flex:50;background:#3a6fd8">Read BABOK 50'</span><span style="flex:45;background:#13998a">Lecture 45'</span><span style="flex:15;background:#e08a1e">Quiz 15'</span>
+  </div>
+</section>
+
+<div class="note read"><b>Quick review of week 1</b><ol><li>Name the six BACCM concepts. <i>Answer: Change, Need, Solution, Stakeholder, Value, Context.</i></li><li>A requirement is a usable representation of what? <i>Answer: a need.</i></li><li>How does the BACCM define a stakeholder? <i>Answer: a group or individual with a relationship to the change, the need, or the solution.</i></li></ol></div>
+
+<h2><span class="sec-no" style="--sc:#d3486a">§2.3</span>Requirements Classification Schema <span class="en">Lược đồ phân loại yêu cầu</span> <span class="cite">EN p.16</span></h2>
+<p>The guide classifies requirements into <b>four types</b>. Think of them as layers from “why” at the top to “what” at the bottom, with one temporary type on the side:</p>
+<figure>
+<svg viewBox="0 0 600 400" role="img" aria-label="The four types of requirements">
+  <defs><marker id="a231" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <g font-size="14" fill="#fff">
+    <rect x="10" y="10" width="400" height="82" rx="12" fill="#8656c9"/>
+    <text x="26" y="38" font-size="17" font-weight="800">Business Requirements</text>
+    <text x="26" y="60">goals, objectives and outcomes</text>
+    <text x="26" y="80">WHY the change has been initiated</text>
+    <rect x="10" y="112" width="400" height="82" rx="12" fill="#e08a1e"/>
+    <text x="26" y="140" font-size="17" font-weight="800">Stakeholder Requirements</text>
+    <text x="26" y="162">needs of stakeholders</text>
+    <text x="26" y="182">a BRIDGE between business and solution</text>
+    <rect x="10" y="214" width="400" height="176" rx="12" fill="#3a6fd8"/>
+    <text x="26" y="242" font-size="17" font-weight="800">Solution Requirements</text>
+    <text x="26" y="264">capabilities and qualities of a solution</text>
+    <rect x="26" y="278" width="176" height="96" rx="10" fill="#2552a8"/>
+    <text x="114" y="304" text-anchor="middle" font-weight="800">Functional</text>
+    <text x="114" y="326" text-anchor="middle" font-size="12.5">behaviour and</text>
+    <text x="114" y="344" text-anchor="middle" font-size="12.5">information managed</text>
+    <rect x="216" y="278" width="180" height="96" rx="10" fill="#2552a8"/>
+    <text x="306" y="304" text-anchor="middle" font-weight="800">Non-functional</text>
+    <text x="306" y="326" text-anchor="middle" font-size="12.5">quality of service:</text>
+    <text x="306" y="344" text-anchor="middle" font-size="12.5">conditions, qualities</text>
+    <rect x="430" y="112" width="160" height="278" rx="12" fill="#13998a"/>
+    <text x="510" y="146" text-anchor="middle" font-size="16.5" font-weight="800">Transition</text>
+    <text x="510" y="166" text-anchor="middle" font-size="16.5" font-weight="800">Requirements</text>
+    <text x="510" y="210" text-anchor="middle" font-size="13">⏳ TEMPORARY</text>
+    <text x="510" y="240" text-anchor="middle" font-size="12.5">needed only to move</text>
+    <text x="510" y="258" text-anchor="middle" font-size="12.5">from current to</text>
+    <text x="510" y="276" text-anchor="middle" font-size="12.5">future state</text>
+    <text x="510" y="320" text-anchor="middle" font-size="12.5">data conversion</text>
+    <text x="510" y="338" text-anchor="middle" font-size="12.5">training</text>
+    <text x="510" y="356" text-anchor="middle" font-size="12.5">business continuity</text>
+  </g>
+  <g stroke="#5a6676" stroke-width="2.5" marker-end="url(#a231)"><path d="M210 92V108"/><path d="M210 194V210"/></g>
+</svg>
+<figcaption>The four requirement types of §2.3 (EN p.16). Study diagram, not an original BABOK figure.</figcaption>
+</figure>
+
+<div class="tbl"><table>
+  <tr><th>Type</th><th>BABOK description (paraphrased)</th><th>Example (appointment booking app)</th></tr>
+  <tr><td><b style="color:#8656c9">Business</b></td><td>Statements of goals, objectives and outcomes that describe <b>why</b> a change has been initiated. They can apply to the whole enterprise, a business area, or a specific initiative.</td><td>Reduce average patient waiting time from 120 to 30 minutes within 6 months.</td></tr>
+  <tr><td><b style="color:#e08a1e">Stakeholder</b></td><td>Needs of stakeholders that must be met to achieve the business requirements; may serve as a <b>bridge</b> between business and solution requirements.</td><td>Receptionists need to know in advance how many patients are booked in each time slot.</td></tr>
+  <tr><td><b style="color:#3a6fd8">Solution: functional</b></td><td>Capabilities the solution must have in terms of the <b>behaviour and information</b> it will manage.</td><td>The system allows a patient to choose a doctor and an available time slot.</td></tr>
+  <tr><td><b style="color:#3a6fd8">Solution: non-functional</b></td><td>Also called quality of service requirements. Conditions under which the solution must remain effective, or qualities it must have; not the behaviour itself.</td><td>The booking page loads in 2 seconds or less with 500 concurrent users.</td></tr>
+  <tr><td><b style="color:#13998a">Transition</b></td><td>Capabilities and conditions needed to move from the current to the future state, <b>not needed once the change is complete</b>. Topics: data conversion, training, business continuity.</td><td>Migrate three years of appointments from Excel into the new system; train 40 receptionists.</td></tr>
+</table></div>
+<div class="note exam"><b>CCBA exam tip</b><ul><li>“Data migration or conversion”, “training”, “run the old system in parallel”: almost certainly a <b>transition requirement</b>.</li><li>“Goal”, “objective”, “increase revenue by x%”: a <b>business requirement</b>.</li></ul></div>
+<div class="note warn"><b>Common misconception</b>Thinking non-functional requirements are “less important” than functional ones. The schema classifies by <i>nature</i> (behaviour versus quality), not by importance. A health-data security requirement can be the most important requirement of the project.</div>
+
+<h2><span class="sec-no" style="--sc:#8656c9">§2.4</span>Stakeholders <span class="en">Các bên liên quan</span> <span class="cite">EN p.16–19</span></h2>
+<p>Every task lists the stakeholders likely to participate in it or be affected by it. Key points:</p>
+<ul>
+  <li>A stakeholder is an individual or group that a business analyst is likely to interact with <b>directly or indirectly</b>.</li>
+  <li>The guide does not mandate that these roles be filled for any given initiative. <b>Any stakeholder</b> can be a source of requirements, <b>assumptions</b>, or <b>constraints</b>.</li>
+  <li>The list is not exhaustive; a category often has multiple roles, and <b>a single individual may fill more than one role</b>.</li>
+</ul>
+<p>The guide uses <b>11 generic roles</b>:</p>
+<div class="cards">
+  <div class="card" style="--k:#0f2a44"><b>Business Analyst</b><p>Inherently a stakeholder in all business analysis activities; presumed responsible and accountable for executing them; may also perform activities of another role.</p></div>
+  <div class="card" style="--k:#e08a1e"><b>Customer</b><p>Uses or may use products or services produced by the enterprise; may have contractual or moral rights the enterprise is obliged to meet.</p></div>
+  <div class="card" style="--k:#13998a"><b>Domain SME</b><p>Anyone with in-depth knowledge of a topic relevant to the business need or solution scope: managers, process owners, legal staff, consultants.</p></div>
+  <div class="card" style="--k:#3a6fd8"><b>End User</b><p>Stakeholders who <b>directly interact</b> with the solution.</p></div>
+  <div class="card" style="--k:#8656c9"><b>Implementation SME</b><p>Specialized knowledge about implementing solution components: solution architect, developer, database administrator, trainer, change manager.</p></div>
+  <div class="card" style="--k:#6b7785"><b>Operational Support</b><p>Day-to-day management and maintenance of a system or product: help desk, operations analyst, release manager.</p></div>
+  <div class="card" style="--k:#d3486a"><b>Project Manager</b><p>Manages the work to deliver a solution, balancing scope, budget, schedule, resources, quality and risk.</p></div>
+  <div class="card" style="--k:#b23a3a"><b>Regulator</b><p>Defines and enforces standards: government, regulatory bodies, auditors.</p></div>
+  <div class="card" style="--k:#5f8a1f"><b>Sponsor</b><p>Initiates the effort to define a business need; authorizes the work and controls the budget and scope.</p></div>
+  <div class="card" style="--k:#a0703a"><b>Supplier</b><p>Outside the boundary of the organization; provides products or services: providers, vendors, consultants.</p></div>
+  <div class="card" style="--k:#1f5fb4"><b>Tester</b><p>Determines how to verify that the solution meets the requirements and conducts the verification; alternate role: quality assurance analyst.</p></div>
+</div>
+<figure>
+<svg viewBox="0 0 600 230" role="img" aria-label="Who is responsible for what">
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="10" y="10" width="180" height="96" rx="12" fill="#ebf3dd" stroke="#5f8a1f" stroke-width="2"/><text x="100" y="40" fill="#45661a">Sponsor</text><text x="100" y="64" font-weight="500" font-size="13" fill="#16202c">authorizes work,</text><text x="100" y="84" font-weight="500" font-size="13" fill="#16202c">budget and scope</text>
+    <rect x="210" y="10" width="180" height="96" rx="12" fill="#fbe3e9" stroke="#d3486a" stroke-width="2"/><text x="300" y="40" fill="#a3304f">Project Manager</text><text x="300" y="64" font-weight="500" font-size="13" fill="#16202c">balances the six</text><text x="300" y="84" font-weight="500" font-size="13" fill="#16202c">project factors</text>
+    <rect x="410" y="10" width="180" height="96" rx="12" fill="#f9e1e1" stroke="#b23a3a" stroke-width="2"/><text x="500" y="40" fill="#b23a3a">Regulator</text><text x="500" y="64" font-weight="500" font-size="13" fill="#16202c">defines and enforces</text><text x="500" y="84" font-weight="500" font-size="13" fill="#16202c">standards</text>
+    <rect x="10" y="124" width="180" height="96" rx="12" fill="#e7eefc" stroke="#3a6fd8" stroke-width="2"/><text x="100" y="154" fill="#2552a8">End User</text><text x="100" y="178" font-weight="500" font-size="13" fill="#16202c">interacts directly</text><text x="100" y="198" font-weight="500" font-size="13" fill="#16202c">with the solution</text>
+    <rect x="210" y="124" width="180" height="96" rx="12" fill="#ddf3f0" stroke="#13998a" stroke-width="2"/><text x="300" y="154" fill="#0d6e63">Domain SME</text><text x="300" y="178" font-weight="500" font-size="13" fill="#16202c">knows the business</text><text x="300" y="198" font-weight="500" font-size="13" fill="#16202c">topic (what, why)</text>
+    <rect x="410" y="124" width="180" height="96" rx="12" fill="#efe6fa" stroke="#8656c9" stroke-width="2"/><text x="500" y="154" fill="#6a3fa8">Implementation SME</text><text x="500" y="178" font-weight="500" font-size="13" fill="#16202c">knows how to build</text><text x="500" y="198" font-weight="500" font-size="13" fill="#16202c">solution components</text>
+  </g>
+</svg>
+<figcaption>Six roles that exam questions often contrast (summarized from §2.4.3 to §2.4.9).</figcaption>
+</figure>
+<div class="note ex"><b>Project example</b>In a banking app project, the head of the credit department is both a <b>Domain SME</b> (knows the loan approval process) and an <b>End User</b> (uses the approval screen). The State Bank is a <b>Regulator</b>; the outsourced eKYC company is a <b>Supplier</b>.</div>
+<div class="note warn"><b>Common misconception</b>“Customer” and “End User” are the same. They are not: a customer uses the enterprise's products or services and may have contractual rights; an end user <i>directly interacts with the solution</i> and can be an internal employee.</div>
+
+<section class="sum">
+  <h2>🧭 Session summary</h2>
+  <ol>
+    <li><span>Four requirement types: <b>Business</b> (why), <b>Stakeholder</b> (bridge), <b>Solution</b> (functional and non-functional) and <b>Transition</b> (temporary).</span></li>
+    <li><span>Functional = behaviour and information; non-functional = qualities and conditions (quality of service).</span></li>
+    <li><span>Transition requirements are no longer needed once the change is complete: data conversion, training, business continuity.</span></li>
+    <li><span>Eleven generic stakeholder roles; one person can hold several roles; any stakeholder can be a source of requirements, assumptions or constraints.</span></li>
+    <li><span>Five roles that are often confused:<ul><li>Sponsor: authorizes, budget and scope</li><li>Project manager: manages delivery</li><li>Domain SME: business knowledge</li><li>Implementation SME: technical knowledge</li><li>Regulator: standards and compliance</li></ul></span></li>
+  </ol>
+</section>
+
+<section class="quiz">
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>End-of-session quiz</h2>
+<p class="small">AI-generated practice questions based on this lesson, not official IIBA exam items. Click an option to check your answer.</p>
+<p class="qscore"></p>
+<div class="qq" data-a="C">
+  <p class="qs">Q1. "The system must export the regional sales report to Excel." What type of requirement is this?</p>
+  <ol class="qo"><li>Business requirement</li><li>Stakeholder requirement</li><li>Functional requirement</li><li>Transition requirement</li></ol>
+  <div class="qe"><b>Answer: C.</b> It describes a capability (behaviour) the solution must have, so it is a functional solution requirement.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q2. "For the first two weeks after go-live, the old system will keep running in read-only mode." What type of requirement is this?</p>
+  <ol class="qo"><li>Non-functional requirement</li><li>Transition requirement</li><li>Business requirement</li><li>Stakeholder requirement</li></ol>
+  <div class="qe"><b>Answer: B.</b> It is only needed during the transition from current to future state (business continuity) and is no longer needed once the change is complete.</div>
+</div>
+<div class="qq" data-a="A">
+  <p class="qs">Q3. Which type of requirement serves as a bridge between business requirements and solution requirements?</p>
+  <ol class="qo"><li>Stakeholder requirements</li><li>Transition requirements</li><li>Non-functional requirements</li><li>Functional requirements</li></ol>
+  <div class="qe"><b>Answer: A.</b> Section 2.3: stakeholder requirements describe the needs of stakeholders that must be met to achieve the business requirements, bridging the two levels.</div>
+</div>
+<div class="qq" data-a="B">
+  <p class="qs">Q4. Who authorizes the work to be performed and controls the budget and scope of the initiative?</p>
+  <ol class="qo"><li>Project Manager</li><li>Sponsor</li><li>Domain Subject Matter Expert</li><li>Regulator</li></ol>
+  <div class="qe"><b>Answer: B.</b> Section 2.4.9: sponsors initiate the effort to define a business need, authorize the work to be performed, and control the budget and scope.</div>
+</div>
+<div class="qq" data-a="C">
+  <p class="qs">Q5. An internal auditor requires that every transaction above 500 million VND is logged. Which generic stakeholder role does the auditor play?</p>
+  <ol class="qo"><li>Customer</li><li>Operational Support</li><li>Regulator</li><li>Tester</li></ol>
+  <div class="qe"><b>Answer: C.</b> Section 2.4.8 lists auditors as an alternative role of regulator: they define and enforce standards.</div>
+</div>
+</section>
+
+<p class="src">Source: BABOK® Guide v3 (English edition), §2.3–2.4, p.16–19. Definitions paraphrased for study. Examples and questions are AI-generated.</p>
