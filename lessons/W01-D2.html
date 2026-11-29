@@ -1,0 +1,153 @@
+<div data-lx="W01-D2" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#13998a)">
+  <h2>Chương 2 · BACCM và Key Terms</h2>
+  <div>Buổi 2: học “bộ khung tư duy” 6 khái niệm cốt lõi của BA và 8 thuật ngữ chính. Đây là phần được dùng lại trong mọi chương sau, và trong rất nhiều câu hỏi thi.</div>
+  <div class="chips"><span>§2.1 BACCM</span><span>§2.2 Key Terms</span><span>BABOK VI tr.24–27</span><span>120 phút</span></div>
+  <div class="timeline" aria-label="Phân bổ thời gian">
+    <span style="flex:10;background:#6b7785">Ôn 10'</span><span style="flex:60;background:#3a6fd8">Đọc sâu 60'</span><span style="flex:30;background:#13998a">Concept map 30'</span><span style="flex:10;background:#e08a1e">Teach-back</span>
+  </div>
+</section>
+
+<div class="note read"><b>Ôn nhanh buổi 1 (3 câu)</b>1) BA là ai theo §1.3? · 2) Task có phải làm theo thứ tự không? · 3) Technique được trình bày theo mấy phần? <i>(Đáp án: người làm task BA bất kể chức danh · không, chỉ cần đủ input · 4 phần)</i></div>
+
+<p class="lead">Chương 2 gồm 5 phần: BACCM, Key Terms, Requirements Classification Schema, Stakeholders, Requirements and Designs. Hôm nay học 2 phần đầu; 3 phần sau học ở tuần 2. <span class="cite">VI tr.24</span></p>
+
+<h2><span class="sec-no" style="--sc:#13998a">§2.1</span>Business Analysis Core Concept Model™ <span class="en">Mô hình khái niệm cốt lõi</span> <span class="cite">VI tr.24–26</span></h2>
+<p><b>BACCM</b> là bộ khung khái niệm cho công việc BA. Nó giải thích BA là gì, dùng được cho mọi perspective, ngành, phương pháp và cấp độ tổ chức. Mô hình có <b>6 khái niệm cốt lõi</b>:</p>
+<figure>
+<svg viewBox="0 0 600 420" role="img" aria-label="Sáu khái niệm BACCM nối với nhau">
+  <g stroke="#c3cad3" stroke-width="2">
+    <path d="M300 60L470 150L470 290L300 370L130 290L130 150Z" fill="#f7f9fc"/>
+    <path d="M300 60L300 370M130 150L470 290M470 150L130 290M300 60L470 290M300 60L130 290M130 150L300 370M470 150L300 370M130 150L470 150M130 290L470 290"/>
+  </g>
+  <circle cx="300" cy="215" r="58" fill="#fff" stroke="#d9661f" stroke-width="3"/>
+  <text x="300" y="210" text-anchor="middle" font-size="22" font-weight="800" fill="#d9661f">BACCM</text>
+  <text x="300" y="234" text-anchor="middle" font-size="13" fill="#5a6676">ngang hàng</text>
+  <g font-size="16" font-weight="800" text-anchor="middle" fill="#fff">
+    <circle cx="300" cy="60" r="50" fill="#e08a1e"/><text x="300" y="58">Change</text><text x="300" y="78" font-size="13" font-weight="500">Thay đổi</text>
+    <circle cx="470" cy="150" r="50" fill="#d3486a"/><text x="470" y="148">Need</text><text x="470" y="168" font-size="13" font-weight="500">Nhu cầu</text>
+    <circle cx="470" cy="290" r="50" fill="#3a6fd8"/><text x="470" y="288">Solution</text><text x="470" y="308" font-size="13" font-weight="500">Giải pháp</text>
+    <circle cx="300" cy="370" r="50" fill="#8656c9"/><text x="300" y="365" font-size="14">Stakeholder</text><text x="300" y="385" font-size="13" font-weight="500">Bên liên quan</text>
+    <circle cx="130" cy="290" r="50" fill="#5f8a1f"/><text x="130" y="288">Value</text><text x="130" y="308" font-size="13" font-weight="500">Giá trị</text>
+    <circle cx="130" cy="150" r="50" fill="#13998a"/><text x="130" y="148">Context</text><text x="130" y="168" font-size="13" font-weight="500">Bối cảnh</text>
+  </g>
+</svg>
+<figcaption>Phỏng theo Hình 2.1.1 BACCM (VI tr.26): mỗi khái niệm được định nghĩa qua 5 khái niệm còn lại, nên được vẽ nối với tất cả.</figcaption>
+</figure>
+<div class="note exam"><b>Điểm hay bị hỏi</b>Cả 6 khái niệm <b>quan trọng như nhau</b>, không có khái niệm nào “trung tâm” hay “quan trọng nhất”. Mỗi khái niệm chỉ hiểu đầy đủ khi đã hiểu 5 khái niệm còn lại. Nếu một khái niệm thay đổi, phải đánh giá lại các khái niệm kia.</div>
+
+<h3>Định nghĩa 6 khái niệm <span class="cite">Bảng 2.1.1 · VI tr.25</span></h3>
+<div class="cards">
+  <div class="card" style="--k:#e08a1e"><b>Change · Thay đổi</b><p><b>Hành động biến đổi để đáp ứng một nhu cầu.</b> Thay đổi nhằm cải thiện hiệu suất doanh nghiệp, được suy xét và kiểm soát qua hoạt động BA.</p></div>
+  <div class="card" style="--k:#d3486a"><b>Need · Nhu cầu</b><p><b>Một vấn đề hoặc cơ hội cần giải quyết.</b> Nhu cầu thúc đẩy thay đổi; thay đổi cũng có thể sinh ra nhu cầu mới.</p></div>
+  <div class="card" style="--k:#3a6fd8"><b>Solution · Giải pháp</b><p><b>Cách cụ thể để thỏa mãn một hoặc nhiều nhu cầu trong một bối cảnh.</b> Giải quyết vấn đề hoặc giúp tận dụng cơ hội.</p></div>
+  <div class="card" style="--k:#8656c9"><b>Stakeholder · Bên liên quan</b><p><b>Cá nhân hoặc nhóm có quan hệ với change, need hoặc solution.</b> Thường xác định theo lợi ích, tác động, ảnh hưởng.</p></div>
+  <div class="card" style="--k:#5f8a1f"><b>Value · Giá trị</b><p><b>Sự đáng giá, tầm quan trọng, hữu ích của một thứ với một stakeholder trong một bối cảnh.</b> Có thể là lợi ích, hoặc giảm sút (lỗ, rủi ro, chi phí).</p></div>
+  <div class="card" style="--k:#13998a"><b>Context · Bối cảnh</b><p><b>Hoàn cảnh ảnh hưởng đến, bị ảnh hưởng bởi, và giúp hiểu về thay đổi.</b> Ví dụ: văn hóa, đối thủ, công nghệ, quy định, thời tiết, ngôn ngữ…</p></div>
+</div>
+
+<h3>Value: hữu hình và vô hình</h3>
+<div class="tbl"><table>
+  <tr><th></th><th>Tangible (hữu hình)</th><th>Intangible (vô hình)</th></tr>
+  <tr><td><b>Đo lường</b></td><td>Đo trực tiếp</td><td>Đo gián tiếp</td></tr>
+  <tr><td><b>Thành phần chính</b></td><td>Thường có thành phần <b>tiền tệ</b> (monetary)</td><td>Thường có thành phần <b>động lực</b> (motivational)</td></tr>
+  <tr><td><b>Ví dụ</b></td><td>Giảm 20% chi phí vận hành</td><td>Danh tiếng công ty, tinh thần nhân viên</td></tr>
+</table></div>
+<p>Value có thể đánh giá theo <b>tuyệt đối</b> hoặc <b>tương đối</b> (phương án này giá trị hơn phương án kia, từ góc nhìn của một nhóm stakeholder).</p>
+
+<h3>6 câu hỏi BACCM: dùng ngay trong công việc <span class="cite">VI tr.26</span></h3>
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Sáu câu hỏi BACCM">
+  <g font-size="15" font-weight="600">
+    <rect x="10" y="10" width="580" height="40" rx="10" fill="#fcefdc"/><circle cx="38" cy="30" r="14" fill="#e08a1e"/><text x="38" y="35" text-anchor="middle" fill="#fff" font-size="13">C</text><text x="62" y="35" fill="#94560a">Chúng ta đang thực hiện loại thay đổi nào?</text>
+    <rect x="10" y="58" width="580" height="40" rx="10" fill="#fbe3e9"/><circle cx="38" cy="78" r="14" fill="#d3486a"/><text x="38" y="83" text-anchor="middle" fill="#fff" font-size="13">N</text><text x="62" y="83" fill="#a3304f">Chúng ta đang cố thỏa mãn những nhu cầu nào?</text>
+    <rect x="10" y="106" width="580" height="40" rx="10" fill="#e7eefc"/><circle cx="38" cy="126" r="14" fill="#3a6fd8"/><text x="38" y="131" text-anchor="middle" fill="#fff" font-size="13">So</text><text x="62" y="131" fill="#2552a8">Chúng ta đang tạo ra hoặc thay đổi giải pháp nào?</text>
+    <rect x="10" y="154" width="580" height="40" rx="10" fill="#efe6fa"/><circle cx="38" cy="174" r="14" fill="#8656c9"/><text x="38" y="179" text-anchor="middle" fill="#fff" font-size="13">St</text><text x="62" y="179" fill="#6a3fa8">Những bên liên quan nào sẽ tham gia?</text>
+    <rect x="10" y="202" width="580" height="40" rx="10" fill="#ebf3dd"/><circle cx="38" cy="222" r="14" fill="#5f8a1f"/><text x="38" y="227" text-anchor="middle" fill="#fff" font-size="13">V</text><text x="62" y="227" fill="#45661a">Các bên liên quan sẽ xem xét giá trị nào?</text>
+    <rect x="10" y="250" width="580" height="40" rx="10" fill="#ddf3f0"/><circle cx="38" cy="270" r="14" fill="#13998a"/><text x="38" y="275" text-anchor="middle" fill="#fff" font-size="13">Cx</text><text x="62" y="275" fill="#0d6e63">Bối cảnh triển khai giải pháp là như thế nào?</text>
+  </g>
+</svg>
+<figcaption>BA dùng 6 câu này khi lập kế hoạch hoặc làm một task/technique để kiểm tra chất lượng và độ đầy đủ của công việc (§2.1, VI tr.26).</figcaption>
+</figure>
+<p>BACCM được dùng để: (1) mô tả nghề BA, (2) giao tiếp về BA bằng thuật ngữ chung, (3) đánh giá quan hệ giữa các khái niệm, (4) làm BA tốt hơn nhờ nhìn tổng thể 6 khái niệm, (5) đánh giá tác động của các khái niệm này ở bất kỳ thời điểm nào để xác lập nền tảng và hướng đi tiếp. <span class="cite">VI tr.24</span></p>
+
+<div class="note ex"><b>Ví dụ: áp BACCM vào một dự án</b>Dự án “Ứng dụng đặt lịch khám online” của một bệnh viện:
+<div class="tbl" style="margin-top:8px;background:#fff"><table>
+  <tr><th>Khái niệm</th><th>Trong dự án này</th></tr>
+  <tr><td><b>Need</b></td><td>Bệnh nhân chờ trung bình 2 giờ; quầy tiếp đón quá tải (vấn đề).</td></tr>
+  <tr><td><b>Change</b></td><td>Chuyển từ lấy số tại quầy sang đặt lịch trước theo khung giờ.</td></tr>
+  <tr><td><b>Solution</b></td><td>App + web đặt lịch, tích hợp hệ thống HIS, nhắc lịch qua SMS.</td></tr>
+  <tr><td><b>Stakeholder</b></td><td>Bệnh nhân, lễ tân, bác sĩ, phòng IT, ban giám đốc, nhà cung cấp SMS.</td></tr>
+  <tr><td><b>Value</b></td><td>Giảm thời gian chờ (hữu hình); hài lòng của bệnh nhân, uy tín bệnh viện (vô hình).</td></tr>
+  <tr><td><b>Context</b></td><td>Nhiều bệnh nhân lớn tuổi ít dùng smartphone; quy định bảo mật dữ liệu y tế; mùa dịch cúm.</td></tr>
+</table></div></div>
+<div class="note warn"><b>Hiểu lầm hay gặp</b>Nhầm <b>need</b> với <b>solution</b>. “Khách hàng cần một app” là giải pháp, không phải nhu cầu. Nhu cầu là vấn đề/cơ hội phía sau: “khách hàng mất quá nhiều thời gian chờ”. Câu hỏi thi hay cài bẫy này.</div>
+
+<h2><span class="sec-no" style="--sc:#13998a">§2.2</span>Key Terms <span class="en">Thuật ngữ chính</span> <span class="cite">VI tr.26–27</span></h2>
+<p>BABOK định nghĩa riêng 8 thuật ngữ vì chúng được dùng xuyên suốt sách:</p>
+<div class="cards">
+  <div class="card" style="--k:#0f2a44"><b>Business Analysis</b><p>Thực hành tạo điều kiện cho thay đổi bằng cách xác định nhu cầu và đề xuất giải pháp mang lại giá trị cho stakeholder.</p></div>
+  <div class="card" style="--k:#3a6fd8"><b>Business Analysis Information</b><p>Mọi loại thông tin BA phân tích, chuyển đổi, báo cáo, ở mọi mức chi tiết: kết quả elicitation, yêu cầu, thiết kế, solution option, solution scope, change strategy…</p></div>
+  <div class="card" style="--k:#d3486a"><b>Requirement</b><p>Một <b>biểu diễn khả dụng của một nhu cầu</b> (usable representation of a need). Tập trung vào giá trị sẽ được chuyển giao khi đáp ứng.</p></div>
+  <div class="card" style="--k:#8656c9"><b>Design</b><p>Một <b>biểu diễn khả dụng của một giải pháp</b>. Tập trung vào cách giải pháp hiện thực hóa giá trị nếu được triển khai.</p></div>
+  <div class="card" style="--k:#13998a"><b>Enterprise</b><p>Hệ thống gồm một hoặc nhiều tổ chức và các giải pháp họ dùng để theo đuổi mục tiêu chung. Ranh giới không bị giới hạn bởi pháp nhân.</p></div>
+  <div class="card" style="--k:#5f8a1f"><b>Organization</b><p>Nhóm người tự chủ dưới một quản lý, theo đuổi mục tiêu chung, hoạt động liên tục (khác nhóm dự án sẽ giải tán khi xong).</p></div>
+  <div class="card" style="--k:#e08a1e"><b>Plan</b><p>Đề xuất để làm/đạt điều gì đó: sự kiện, phụ thuộc, trình tự, lịch, kết quả, tài liệu, nguồn lực, người tham gia.</p></div>
+  <div class="card" style="--k:#b23a3a"><b>Risk</b><p>Ảnh hưởng của sự <b>không chắc chắn</b> lên giá trị của một thay đổi, giải pháp hoặc doanh nghiệp.</p></div>
+</div>
+
+<h3>Ba cặp dễ nhầm</h3>
+<figure>
+<svg viewBox="0 0 600 250" role="img" aria-label="Requirement và Design">
+  <defs><marker id="a22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <rect x="20" y="20" width="160" height="56" rx="28" fill="#d3486a"/><text x="100" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Need</text>
+  <rect x="420" y="20" width="160" height="56" rx="28" fill="#3a6fd8"/><text x="500" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Solution</text>
+  <rect x="20" y="150" width="160" height="60" rx="10" fill="#fbe3e9" stroke="#d3486a" stroke-width="2"/><text x="100" y="178" text-anchor="middle" font-size="17" font-weight="800" fill="#a3304f">Requirement</text><text x="100" y="198" text-anchor="middle" font-size="13" fill="#a3304f">giá trị gì?</text>
+  <rect x="420" y="150" width="160" height="60" rx="10" fill="#e7eefc" stroke="#3a6fd8" stroke-width="2"/><text x="500" y="178" text-anchor="middle" font-size="17" font-weight="800" fill="#2552a8">Design</text><text x="500" y="198" text-anchor="middle" font-size="13" fill="#2552a8">hiện thực thế nào?</text>
+  <g stroke="#5a6676" stroke-width="2.5" fill="none" marker-end="url(#a22)"><path d="M100 80V146"/><path d="M500 80V146"/><path d="M184 180H416"/></g>
+  <text x="128" y="118" font-size="13.5" fill="#5a6676">biểu diễn của</text><text x="388" y="118" font-size="13.5" fill="#5a6676" text-anchor="end">biểu diễn của</text>
+  <text x="300" y="170" text-anchor="middle" font-size="13.5" fill="#5a6676">qua lại, lặp nhiều vòng</text>
+  <text x="300" y="240" text-anchor="middle" font-size="13.5" fill="#16202c">Chi tiết sẽ học ở §2.5 Requirements and Designs (tuần 2)</text>
+</svg>
+<figcaption>Requirement là “usable representation of a need”, Design là “usable representation of a solution” (§2.2, VI tr.27).</figcaption>
+</figure>
+<div class="tbl"><table>
+  <tr><th>Cặp</th><th>Khác nhau ở đâu</th></tr>
+  <tr><td><b>Requirement vs Design</b></td><td>Requirement gắn với <i>need</i> (giá trị gì), Design gắn với <i>solution</i> (cách hiện thực). Cả hai có thể là tài liệu hoặc bất kỳ hình thức nào khác.</td></tr>
+  <tr><td><b>Enterprise vs Organization</b></td><td>Enterprise có thể gồm <b>nhiều</b> tổ chức (cả chính phủ, đối tác) cùng giải pháp họ dùng; Organization là một nhóm người dưới một quản lý.</td></tr>
+  <tr><td><b>BA Information vs Requirement</b></td><td>BA information rộng hơn: gồm cả kết quả elicitation, solution option, change strategy… BABOK cố ý dùng “information” để không bỏ sót các đầu ra này.</td></tr>
+</table></div>
+
+<h3>Cách xử lý rủi ro theo §2.2</h3>
+<p>BA cùng stakeholder <b>xác định, đánh giá, ưu tiên</b> rủi ro rồi xử lý bằng một trong các cách:</p>
+<div class="cards">
+  <div class="card" style="--k:#3a6fd8"><b>Giảm khả năng xảy ra</b><p>Thay đổi điều kiện dẫn đến bất định.</p></div>
+  <div class="card" style="--k:#13998a"><b>Giảm hậu quả</b><p>Giảm thiểu tác động nếu xảy ra.</p></div>
+  <div class="card" style="--k:#8656c9"><b>Loại bỏ nguồn</b><p>Xóa gốc rễ của rủi ro.</p></div>
+  <div class="card" style="--k:#d3486a"><b>Né tránh</b><p>Quyết định không bắt đầu / không tiếp tục hoạt động.</p></div>
+  <div class="card" style="--k:#e08a1e"><b>Chia sẻ</b><p>Chia rủi ro với bên khác.</p></div>
+  <div class="card" style="--k:#5f8a1f"><b>Chấp nhận / tăng</b><p>Chấp nhận, thậm chí tăng rủi ro để nắm cơ hội.</p></div>
+</div>
+<div class="note idea"><b>Concept map (30')</b>Vẽ 6 vòng tròn BACCM, nối mỗi cặp bằng một động từ (ví dụ: Need <i>thúc đẩy</i> Change; Solution <i>thỏa mãn</i> Need; Stakeholder <i>đánh giá</i> Value). Sau đó gắn 8 key terms vào gần khái niệm liên quan nhất (Requirement cạnh Need, Design cạnh Solution, Risk cạnh Value…).</div>
+
+<section class="sum">
+  <h2>🧭 Tổng kết buổi học</h2>
+  <ol>
+    <li><span><b>BACCM</b> có 6 khái niệm: <b>Change, Need, Solution, Stakeholder, Value, Context</b>. Mẹo nhớ: <b>“CNS-SVC”</b>.</span></li>
+    <li><span>6 khái niệm <b>ngang hàng</b>, định nghĩa lẫn nhau; một khái niệm đổi thì phải đánh giá lại các khái niệm khác.</span></li>
+    <li><span><b>Need</b> = vấn đề hoặc cơ hội; <b>Solution</b> = cách cụ thể thỏa mãn need trong một context. Đừng gọi giải pháp là nhu cầu.</span></li>
+    <li><span><b>Value</b> hữu hình (đo trực tiếp, tiền tệ) hoặc vô hình (đo gián tiếp, động lực); có thể đánh giá tuyệt đối hoặc tương đối.</span></li>
+    <li><span><b>Requirement</b> biểu diễn need, <b>Design</b> biểu diễn solution. <b>BA information</b> rộng hơn requirement.</span></li>
+    <li><span><b>Enterprise</b> có thể vượt ra ngoài một tổ chức; <b>Risk</b> là ảnh hưởng của sự không chắc chắn lên giá trị.</span></li>
+  </ol>
+</section>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>Tự kiểm tra 5 câu</h2>
+<p class="small">Câu hỏi do AI biên soạn để ôn bài, không phải đề IIBA. Bấm vào câu để xem đáp án.</p>
+<details class="q"><summary>1. Giám đốc nói: “Chúng ta cần một hệ thống CRM mới.” Theo BACCM, câu này mô tả khái niệm nào?</summary><div class="a"><span class="ans">Solution</span> CRM là một cách cụ thể để thỏa mãn nhu cầu. BA nên hỏi tiếp để tìm need thực sự (ví dụ: mất khách vì không theo dõi được lịch sử liên hệ).</div></details>
+<details class="q"><summary>2. Khái niệm nào trong BACCM quan trọng nhất?<br>A. Need · B. Value · C. Change · D. Không có khái niệm nào quan trọng hơn</summary><div class="a"><span class="ans">D</span> §2.1: tất cả khái niệm cốt lõi quan trọng và cần thiết như nhau (VI tr.24).</div></details>
+<details class="q"><summary>3. “Tinh thần nhân viên được cải thiện sau khi bỏ quy trình duyệt giấy” là loại value nào?</summary><div class="a"><span class="ans">Intangible</span> Giá trị vô hình, đo gián tiếp, có thành phần động lực (VI tr.25).</div></details>
+<details class="q"><summary>4. Thuật ngữ nào là “usable representation of a solution”?<br>A. Requirement · B. Design · C. Plan · D. BA Information</summary><div class="a"><span class="ans">B</span> Design. Requirement là biểu diễn của need (§2.2, VI tr.27).</div></details>
+<details class="q"><summary>5. Ngân hàng hợp tác với 3 công ty fintech và một cơ quan nhà nước để làm hệ thống thanh toán chung. Theo BABOK, toàn bộ hệ thống này là gì?</summary><div class="a"><span class="ans">Enterprise</span> Enterprise là hệ thống của một hoặc nhiều tổ chức cùng giải pháp họ dùng để theo đuổi mục tiêu chung, không bị giới hạn bởi pháp nhân (VI tr.27).</div></details>
+
+<p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.1–2.2 (tr.24–27). Nội dung được diễn giải và tóm tắt để học, không chép nguyên văn. Ví dụ dự án và câu hỏi do AI biên soạn.</p>
