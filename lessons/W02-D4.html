@@ -1,70 +1,76 @@
 <div data-lx="W02-D4" hidden></div>
 <section class="banner" style="background:linear-gradient(135deg,#0f2a44,#1f9a5a)">
-  <h2>Thực hành: Phân loại 20 yêu cầu</h2>
-  <div>Buổi 4: phân loại 20 phát biểu theo §2.3, đánh dấu cái nào thực ra là design (§2.5), và lập stakeholder list + matrix cho cùng tình huống (§10.43). Đáp án để tự chấm nằm ở buổi Chủ nhật.</div>
-  <div class="chips"><span>LAB 120'</span><span>§2.3, §2.4, §2.5, §10.43</span><span>Không xem đáp án trước</span></div>
-  <div class="timeline" aria-label="Phân bổ thời gian">
-    <span style="flex:15;background:#6b7785">Brief 15'</span><span style="flex:50;background:#1f9a5a">Phân loại 50'</span><span style="flex:40;background:#3a6fd8">Stakeholder map 40'</span><span style="flex:15;background:#e08a1e">Tự kiểm</span>
+  <h2>Lab: classify 20 requirements</h2>
+  <div>Session 4: classify 20 statements using §2.3, flag the ones that are really designs (§2.5), and build a stakeholder list and matrix for the same case (§10.43). The answer key for self-scoring is in Sunday's session.</div>
+  <div class="chips"><span>LAB 120'</span><span>§2.3, §2.4, §2.5, §10.43</span><span>Do not look at the key first</span></div>
+  <div class="timeline" aria-label="Time plan">
+    <span style="flex:15;background:#6b7785">Brief 15'</span><span style="flex:50;background:#1f9a5a">Classify 50'</span><span style="flex:40;background:#3a6fd8">Stakeholder map 40'</span><span style="flex:15;background:#e08a1e">Self-check</span>
   </div>
 </section>
 
-<h2><span class="sec-no" style="--sc:#1f9a5a">1</span>Tình huống: “Giao đồ ăn nội bộ” của chuỗi nhà hàng Sen Vàng</h2>
-<p>Chuỗi 25 nhà hàng Sen Vàng muốn tự làm app đặt và giao món thay vì phụ thuộc vào ứng dụng giao đồ ăn bên ngoài (đang thu 25% phí mỗi đơn). Đơn đặt hiện ghi tay hoặc qua điện thoại, dữ liệu khách hàng để trong Excel ở từng nhà hàng. Sponsor là Giám đốc vận hành. Ngân hàng đối tác cung cấp cổng thanh toán. Sở Công Thương yêu cầu hóa đơn điện tử cho mọi đơn.</p>
-<p class="small">Tình huống do AI biên soạn cho bài tập.</p>
+<h2><span class="sec-no" style="--sc:#1f9a5a">1</span>Case: in-house food delivery at the Golden Lotus restaurant chain</h2>
+<ul>
+<li>Golden Lotus has 25 restaurants and wants its own ordering and delivery app instead of depending on external delivery apps, which charge a 25% fee per order.</li>
+<li>Orders are currently taken by hand or by phone; customer data sits in Excel files at each restaurant.</li>
+<li>The sponsor is the Chief Operating Officer.</li>
+<li>A partner bank provides the payment gateway.</li>
+<li>The provincial Department of Industry and Trade requires an e-invoice for every order.</li>
+</ul>
+<p class="small">Case written by AI for this exercise.</p>
 
-<h2><span class="sec-no" style="--sc:#1f9a5a">2</span>Phần A: Phân loại 20 phát biểu</h2>
-<p>Với mỗi dòng, ghi một mã loại và 1 lý do ngắn:</p><ul><li><b>B</b>: business</li><li><b>S</b>: stakeholder</li><li><b>F</b>: functional</li><li><b>NF</b>: non-functional</li><li><b>T</b>: transition</li><li><b>D</b>: thực ra là design</li></ul>
+<h2><span class="sec-no" style="--sc:#1f9a5a">2</span>Part A: classify 20 statements</h2>
+<p>For each row, write one code and a short reason:</p><ul><li><b>B</b>: business</li><li><b>S</b>: stakeholder</li><li><b>F</b>: functional</li><li><b>NF</b>: non-functional</li><li><b>T</b>: transition</li><li><b>D</b>: actually a design</li></ul>
 <div class="tbl"><table>
-  <tr><th>#</th><th>Phát biểu</th><th>Loại</th><th>Lý do</th></tr>
-  <tr><td>1</td><td>Giảm chi phí hoa hồng cho ứng dụng bên ngoài từ 25% xuống dưới 8% doanh thu giao hàng trong 12 tháng.</td><td></td><td></td></tr>
-  <tr><td>2</td><td>Khách hàng có thể lưu nhiều địa chỉ giao hàng và chọn địa chỉ mặc định.</td><td></td><td></td></tr>
-  <tr><td>3</td><td>Bếp trưởng cần biết món nào sắp hết nguyên liệu trước giờ cao điểm.</td><td></td><td></td></tr>
-  <tr><td>4</td><td>Trang thanh toán phản hồi trong ≤ 3 giây cho 95% giao dịch.</td><td></td><td></td></tr>
-  <tr><td>5</td><td>Chuyển toàn bộ danh sách khách hàng từ 25 file Excel vào cơ sở dữ liệu mới, loại bỏ trùng lặp.</td><td></td><td></td></tr>
-  <tr><td>6</td><td>Màn hình chủ app có banner khuyến mãi ở trên, lưới 2 cột món bán chạy bên dưới.</td><td></td><td></td></tr>
-  <tr><td>7</td><td>Tăng tỷ lệ khách quay lại đặt lần 2 trong 30 ngày lên 40%.</td><td></td><td></td></tr>
-  <tr><td>8</td><td>Hệ thống tự xuất hóa đơn điện tử cho mỗi đơn đã thanh toán.</td><td></td><td></td></tr>
-  <tr><td>9</td><td>Đào tạo 150 nhân viên thu ngân sử dụng màn hình nhận đơn mới trước ngày khai trương.</td><td></td><td></td></tr>
-  <tr><td>10</td><td>Shipper cần thấy đơn tiếp theo ngay khi giao xong đơn hiện tại.</td><td></td><td></td></tr>
-  <tr><td>11</td><td>Dữ liệu thẻ thanh toán không được lưu trên máy chủ của Sen Vàng.</td><td></td><td></td></tr>
-  <tr><td>12</td><td>Sơ đồ quy trình BPMN từ lúc nhận đơn đến lúc giao xong.</td><td></td><td></td></tr>
-  <tr><td>13</td><td>Trong 1 tháng đầu, vẫn nhận đơn qua điện thoại song song với app.</td><td></td><td></td></tr>
-  <tr><td>14</td><td>Khách hàng nhận thông báo khi đơn chuyển sang trạng thái “Đang giao”.</td><td></td><td></td></tr>
-  <tr><td>15</td><td>Quản lý nhà hàng cần so sánh doanh thu giao hàng giữa các chi nhánh mỗi tuần.</td><td></td><td></td></tr>
-  <tr><td>16</td><td>App hỗ trợ tiếng Việt và tiếng Anh.</td><td></td><td></td></tr>
-  <tr><td>17</td><td>Prototype bấm được (clickable) của luồng đặt món 4 bước.</td><td></td><td></td></tr>
-  <tr><td>18</td><td>Hệ thống tính phí giao hàng theo khoảng cách: 15.000đ cho 3 km đầu, 5.000đ mỗi km tiếp theo.</td><td></td><td></td></tr>
-  <tr><td>19</td><td>App hoạt động 99,5% thời gian trong khung 10:00–22:00.</td><td></td><td></td></tr>
-  <tr><td>20</td><td>Nâng điểm hài lòng khách hàng (CSAT) với dịch vụ giao hàng từ 3,6 lên 4,3/5.</td><td></td><td></td></tr>
+  <tr><th>#</th><th>Statement</th><th>Type</th><th>Reason</th></tr>
+  <tr><td>1</td><td>Reduce commission paid to external delivery apps from 25% to under 8% of delivery revenue within 12 months.</td><td></td><td></td></tr>
+  <tr><td>2</td><td>Customers can save several delivery addresses and choose a default address.</td><td></td><td></td></tr>
+  <tr><td>3</td><td>The head chef needs to know which dishes are about to run out of ingredients before peak hours.</td><td></td><td></td></tr>
+  <tr><td>4</td><td>The payment page responds within 3 seconds for 95% of transactions.</td><td></td><td></td></tr>
+  <tr><td>5</td><td>Migrate the full customer list from 25 Excel files into the new database, removing duplicates.</td><td></td><td></td></tr>
+  <tr><td>6</td><td>The app home screen has a promotion banner at the top and a two-column grid of best-selling dishes below.</td><td></td><td></td></tr>
+  <tr><td>7</td><td>Increase the share of customers who place a second order within 30 days to 40%.</td><td></td><td></td></tr>
+  <tr><td>8</td><td>The system automatically issues an e-invoice for every paid order.</td><td></td><td></td></tr>
+  <tr><td>9</td><td>Train 150 cashiers to use the new order-taking screen before launch day.</td><td></td><td></td></tr>
+  <tr><td>10</td><td>Riders need to see their next order as soon as they finish the current delivery.</td><td></td><td></td></tr>
+  <tr><td>11</td><td>Payment card data must not be stored on Golden Lotus servers.</td><td></td><td></td></tr>
+  <tr><td>12</td><td>A BPMN process diagram from order receipt to delivery completion.</td><td></td><td></td></tr>
+  <tr><td>13</td><td>For the first month, phone orders are still accepted in parallel with the app.</td><td></td><td></td></tr>
+  <tr><td>14</td><td>Customers receive a notification when their order changes to the status “Out for delivery”.</td><td></td><td></td></tr>
+  <tr><td>15</td><td>Restaurant managers need to compare delivery revenue across branches every week.</td><td></td><td></td></tr>
+  <tr><td>16</td><td>The app supports Vietnamese and English.</td><td></td><td></td></tr>
+  <tr><td>17</td><td>A clickable prototype of the four-step ordering flow.</td><td></td><td></td></tr>
+  <tr><td>18</td><td>The system calculates the delivery fee by distance: 15,000 VND for the first 3 km, 5,000 VND for each additional km.</td><td></td><td></td></tr>
+  <tr><td>19</td><td>The app is available 99.5% of the time between 10:00 and 22:00.</td><td></td><td></td></tr>
+  <tr><td>20</td><td>Raise customer satisfaction (CSAT) with the delivery service from 3.6 to 4.3 out of 5.</td><td></td><td></td></tr>
 </table></div>
-<div class="note warn"><b>Bẫy cần để ý</b>Có câu nghe như business requirement nhưng thực ra là của một nhóm stakeholder; có câu nghe như functional nhưng là điều kiện chất lượng; và có 3 câu không phải requirement mà là design.</div>
+<div class="note warn"><b>Traps to watch</b><ul><li>Some statements sound like business requirements but are the needs of one stakeholder group.</li><li>Some sound functional but are quality conditions.</li><li>Three statements are not requirements at all but designs.</li></ul></div>
 
-<h2><span class="sec-no" style="--sc:#3a6fd8">3</span>Phần B: Stakeholder list và matrix</h2>
+<h2><span class="sec-no" style="--sc:#3a6fd8">3</span>Part B: stakeholder list and matrix</h2>
 <ol>
-  <li>Lập danh sách ít nhất <b>10 stakeholder</b> cho tình huống, gắn mỗi người với 1 trong 11 vai trò của §2.4.</li>
-  <li>Đặt họ lên ma trận <b>influence × impact</b> (4 ô) và ghi cách gắn kết cho mỗi ô.</li>
-  <li>Lập RACI cho 1 hoạt động: “Phê duyệt danh sách yêu cầu phiên bản 1”. Nhớ: A chỉ một người.</li>
+  <li>List at least <b>10 stakeholders</b> for the case and link each to one of the 11 roles in §2.4.</li>
+  <li>Place them on the <b>influence and impact</b> matrix (4 quadrants) and write the engagement approach for each quadrant.</li>
+  <li>Build a RACI for one activity: “Approve requirements list version 1”. Remember: only one A.</li>
 </ol>
 <div class="tbl"><table>
-  <tr><th>Stakeholder</th><th>Vai trò §2.4</th><th>Influence</th><th>Impact</th><th>Cách gắn kết</th></tr>
-  <tr><td>vd: Giám đốc vận hành</td><td>Sponsor</td><td>Cao</td><td>Cao</td><td>Làm việc chặt chẽ, họp hằng tuần</td></tr>
+  <tr><th>Stakeholder</th><th>Role (§2.4)</th><th>Influence</th><th>Impact</th><th>Engagement</th></tr>
+  <tr><td>e.g. Chief Operating Officer</td><td>Sponsor</td><td>High</td><td>High</td><td>Work closely, weekly meeting</td></tr>
   <tr><td></td><td></td><td></td><td></td><td></td></tr>
 </table></div>
 
-<h2><span class="sec-no" style="--sc:#e08a1e">4</span>Rubric tự chấm</h2>
+<h2><span class="sec-no" style="--sc:#e08a1e">4</span>Self-assessment rubric</h2>
 <div class="tbl"><table>
-  <tr><th>Tiêu chí</th><th>Đạt khi</th><th>Điểm</th></tr>
-  <tr><td>Phân loại đúng</td><td>≥ 16/20 khớp đáp án (xem buổi Chủ nhật)</td><td>/4</td></tr>
-  <tr><td>Lý do</td><td>Mỗi lý do dẫn đúng định nghĩa §2.3 hoặc §2.5</td><td>/2</td></tr>
-  <tr><td>Stakeholder list</td><td>≥ 10 người, có cả bên ngoài (supplier, regulator, customer)</td><td>/2</td></tr>
-  <tr><td>Matrix + RACI</td><td>Cả 4 ô có người và cách gắn kết; RACI có đúng 1 A</td><td>/2</td></tr>
+  <tr><th>Criterion</th><th>Met when</th><th>Points</th></tr>
+  <tr><td>Correct classification</td><td>16 or more of 20 match the key (see Sunday)</td><td>/4</td></tr>
+  <tr><td>Reasons</td><td>Each reason cites the right definition in §2.3 or §2.5</td><td>/2</td></tr>
+  <tr><td>Stakeholder list</td><td>10 or more, including external roles (supplier, regulator, customer)</td><td>/2</td></tr>
+  <tr><td>Matrix and RACI</td><td>All 4 quadrants have stakeholders and an approach; RACI has exactly one A</td><td>/2</td></tr>
 </table></div>
 
 <section class="sum">
-  <h2>🧭 Tổng kết buổi học</h2>
+  <h2>🧭 Session summary</h2>
   <ol>
-    <li><span>Một bộ yêu cầu thật luôn lẫn đủ 4 loại và cả design: phân loại giúp biết cái nào cần hỏi “tại sao”, cái nào cần đo, cái nào chỉ tạm thời.</span></li>
-    <li><span>Stakeholder list đầy đủ (kể cả bên ngoài) là cách chống bỏ sót requirement.</span></li>
+    <li><span>A real requirements set always mixes all four types plus designs. Classifying tells you which items need “why?”, which need a measure, and which are temporary.</span></li>
+    <li><span>A complete stakeholder list, including external roles, protects you from missing requirements.</span></li>
   </ol>
 </section>
 <section class="quiz">
@@ -97,5 +103,4 @@
   <div class="qe"><b>Answer: B.</b> Section 10.43.3: missing a stakeholder or stakeholder group creates the risk that requirements are overlooked.</div>
 </div>
 </section>
-
-<p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.3–2.5 (tr.28–32), §10.43 (tr.300–304). Tình huống và rubric do AI biên soạn.</p>
+<p class="src">Source: BABOK® Guide v3 (English edition), §2.3–2.5 (p.16–21), §10.43 (p.344–348). Case, statements and rubric are AI-generated for this course.</p>

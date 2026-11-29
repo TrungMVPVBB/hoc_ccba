@@ -1,133 +1,136 @@
 <div data-lx="W02-D2" hidden></div>
 <section class="banner" style="background:linear-gradient(135deg,#0f2a44,#8656c9)">
-  <h2>Requirements vs Designs và Stakeholder List, Map, or Personas</h2>
-  <div>Buổi 2 tuần 2: phân biệt yêu cầu và thiết kế (§2.5), rồi học kỹ thuật đầu tiên của Chương 10: lập danh sách, bản đồ và chân dung stakeholder (§10.43).</div>
-  <div class="chips"><span>§2.5</span><span>§10.43 technique</span><span>BABOK VI tr.30–32, 290–294</span><span>120 phút</span></div>
-  <div class="timeline" aria-label="Phân bổ thời gian">
-    <span style="flex:10;background:#6b7785">Ôn 10'</span><span style="flex:60;background:#3a6fd8">Đọc sâu 60'</span><span style="flex:30;background:#13998a">Concept map 30'</span><span style="flex:10;background:#e08a1e">Teach-back</span>
+  <h2>Requirements and Designs, and Stakeholder List, Map, or Personas</h2>
+  <div>Week 2, session 2: tell requirements apart from designs (§2.5), then learn your first Chapter 10 technique: stakeholder lists, maps and personas (§10.43).</div>
+  <div class="chips"><span>§2.5</span><span>§10.43 technique</span><span>BABOK EN p.19–21, 344–348</span><span>120 minutes</span></div>
+  <div class="timeline" aria-label="Time plan">
+    <span style="flex:10;background:#6b7785">Review 10'</span><span style="flex:60;background:#3a6fd8">Deep reading 60'</span><span style="flex:30;background:#13998a">Concept map 30'</span><span style="flex:10;background:#e08a1e">Teach-back</span>
   </div>
 </section>
 
-<h2><span class="sec-no" style="--sc:#8656c9">§2.5</span>Requirements and Designs <span class="en">Yêu cầu và thiết kế</span> <span class="cite">VI tr.30–32</span></h2>
+<h2><span class="sec-no" style="--sc:#8656c9">§2.5</span>Requirements and Designs <span class="en">Yêu cầu và thiết kế</span> <span class="cite">EN p.19–21</span></h2>
 <ul>
-  <li>Elicit, analyze, validate và manage <b>requirements</b> luôn là việc chính của BA. Nhưng BA cũng chịu trách nhiệm <b>định nghĩa design</b> ở một mức độ nào đó; mức độ này tùy perspective.</li>
-  <li><b>Requirement tập trung vào need</b>; <b>design tập trung vào solution</b>. Ranh giới không phải lúc nào cũng rõ, và cùng một kỹ thuật có thể dùng cho cả hai.</li>
-  <li>Quan hệ mang tính <b>đệ quy</b> (recursive): requirement dẫn đến design, design lại giúp khám phá thêm requirement chi tiết hơn.</li>
-  <li>Dù ai hoàn thiện design, BA thường là người <b>review design cuối</b> để chắc chắn nó khớp với requirement.</li>
-  <li>Vai trò quan trọng nhất: luôn hỏi <b>“Tại sao?”</b>, tại sao yêu cầu/thiết kế này cần cho giá trị và mục tiêu của DN.</li>
+  <li>Eliciting, analyzing, validating and managing <b>requirements</b> are key business analysis activities. Business analysts are also responsible for the <b>definition of design</b> at some level; the level varies with the perspective.</li>
+  <li><b>Requirements are focused on the need</b>; <b>designs are focused on the solution</b>. The distinction is not always clear, and the same techniques are used to elicit, model and analyze both.</li>
+  <li>Business analysis can be complex and <b>recursive</b>: a requirement leads to a design, which may drive the discovery of more requirements and more detailed designs.</li>
+  <li>Whoever completes the designs, the business analyst often <b>reviews the final designs</b> to ensure they align with the requirements.</li>
+  <li>The importance of the role lies in <b>continuously asking “why?”</b>: why is this requirement or design necessary to provide value and realize the enterprise's goals?</li>
 </ul>
 <figure>
-<svg viewBox="0 0 600 340" role="img" aria-label="Vòng tuần hoàn của yêu cầu và thiết kế">
+<svg viewBox="0 0 600 340" role="img" aria-label="Requirements and design cycle">
   <defs><marker id="a251" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
   <circle cx="300" cy="170" r="118" fill="none" stroke="#c3cad3" stroke-width="16"/>
   <g stroke="#5a6676" stroke-width="3" fill="none" marker-end="url(#a251)">
     <path d="M360 66A118 118 0 0 1 404 112"/><path d="M404 228A118 118 0 0 1 360 274"/><path d="M240 274A118 118 0 0 1 196 228"/><path d="M196 112A118 118 0 0 1 240 66"/>
   </g>
-  <text x="300" y="162" text-anchor="middle" font-size="14" fill="#5a6676">lặp lại cho đến khi</text>
-  <text x="300" y="182" text-anchor="middle" font-size="14" fill="#5a6676">yêu cầu được đáp ứng</text>
+  <text x="300" y="162" text-anchor="middle" font-size="14" fill="#5a6676">cycle continues until</text>
+  <text x="300" y="182" text-anchor="middle" font-size="14" fill="#5a6676">requirements are met</text>
   <g font-size="14.5" text-anchor="middle" font-weight="800" fill="#fff">
-    <rect x="215" y="14" width="170" height="64" rx="14" fill="#8656c9"/><text x="300" y="40">Business req.</text><text x="300" y="62" font-weight="500" font-size="13">Tại sao tôi muốn nó?</text>
-    <rect x="410" y="138" width="180" height="64" rx="14" fill="#e08a1e"/><text x="500" y="164">Stakeholder req.</text><text x="500" y="186" font-weight="500" font-size="13">Nhu cầu là gì?</text>
-    <rect x="215" y="262" width="170" height="64" rx="14" fill="#3a6fd8"/><text x="300" y="288">Solution req.</text><text x="300" y="310" font-weight="500" font-size="13">Tôi muốn điều gì?</text>
-    <rect x="10" y="138" width="180" height="64" rx="14" fill="#13998a"/><text x="100" y="164">Transition req.</text><text x="100" y="186" font-weight="500" font-size="13">Điều kiện là gì?</text>
+    <rect x="215" y="14" width="170" height="64" rx="14" fill="#8656c9"/><text x="300" y="40">Business req.</text><text x="300" y="62" font-weight="500" font-size="13">Why do I want it?</text>
+    <rect x="410" y="138" width="180" height="64" rx="14" fill="#e08a1e"/><text x="500" y="164">Stakeholder req.</text><text x="500" y="186" font-weight="500" font-size="13">What are the needs?</text>
+    <rect x="215" y="262" width="170" height="64" rx="14" fill="#3a6fd8"/><text x="300" y="288">Solution req.</text><text x="300" y="310" font-weight="500" font-size="13">What do I want?</text>
+    <rect x="10" y="138" width="180" height="64" rx="14" fill="#13998a"/><text x="100" y="164">Transition req.</text><text x="100" y="186" font-weight="500" font-size="13">What are the conditions?</text>
   </g>
 </svg>
-<figcaption>Phỏng theo Hình 2.5.1 “Vòng tuần hoàn của yêu cầu và thiết kế” (VI tr.32).</figcaption>
+<figcaption>Redrawn from Figure 2.5.1 “Requirements and Design Cycle” (EN p.20). In the original, designs and “assess outcomes” sit between the requirement types.</figcaption>
 </figure>
-<h3>Bảng 2.5.1: cùng một ý, hai cách biểu diễn <span class="cite">VI tr.31</span></h3>
+<h3>Table 2.5.1: the same idea, two representations <span class="cite">EN p.19–20</span></h3>
 <div class="tbl"><table>
-  <tr><th>Requirement (gắn với need)</th><th>Design (gắn với solution)</th></tr>
-  <tr><td>Xem dữ liệu kinh doanh 6 tháng của nhiều đơn vị trên một màn hình (single view).</td><td>Bản phác họa (sketch) của dashboard.</td></tr>
-  <tr><td>Giảm thời gian chuẩn bị và đóng gói một đơn hàng.</td><td>Mô hình quy trình (process model).</td></tr>
-  <tr><td>Lưu trữ và truy cập tiền sử bệnh án của bệnh nhân.</td><td>Mock-up màn hình với các trường thông tin cụ thể.</td></tr>
-  <tr><td>Xây dựng chiến lược, mục tiêu cho một doanh nghiệp mới.</td><td>Business capability model.</td></tr>
-  <tr><td>Cung cấp thông tin bằng tiếng Anh và tiếng Pháp.</td><td>Prototype hiển thị hai ngôn ngữ.</td></tr>
+  <tr><th>Requirement (need)</th><th>Design (solution)</th></tr>
+  <tr><td>View six months sales data across multiple organizational units in a single view.</td><td>A sketch of a dashboard.</td></tr>
+  <tr><td>Reduce amount of time required to pick and pack a customer order.</td><td>Process model.</td></tr>
+  <tr><td>Record and access a medical patient's history.</td><td>Screen mock-up showing specific data fields.</td></tr>
+  <tr><td>Develop business strategy, goals, and objectives for a new business.</td><td>Business Capability Model.</td></tr>
+  <tr><td>Provide information in English and French.</td><td>Prototype with text displayed in English and French.</td></tr>
 </table></div>
-<div class="note idea"><b>Mẹo phân biệt nhanh</b>Đọc phát biểu và hỏi: “Nó nói <b>cần đạt điều gì</b> (requirement) hay <b>trông như thế nào / làm bằng cách nào</b> (design)?” Mock-up, wireframe, sketch, prototype, process model thường là design.</div>
-<div class="note exam"><b>Mẹo thi CCBA</b>Khi stakeholder đưa ra một giải pháp (“thêm nút Export”), đáp án đúng thường là BA <b>hỏi tại sao</b> để tìm need phía sau, rồi mới chuyển hóa thành requirement hoặc design.</div>
+<div class="note idea"><b>Quick test</b>Read the statement and ask: does it say <b>what must be achieved</b> (requirement) or <b>what it looks like or how it is done</b> (design)? Mock-ups, wireframes, sketches, prototypes and process models are usually designs.</div>
+<div class="note exam"><b>CCBA exam tip</b>Stakeholders may present a need or a solution to an assumed need (EN p.20). When a stakeholder offers a solution (“add an Export button”), the correct answer is usually that the business analyst <b>asks why</b> to find the need behind it, then transforms it into a requirement or design.</div>
 
-<h2><span class="sec-no" style="--sc:#e08a1e">§10.43</span>Stakeholder List, Map, or Personas <span class="en">Danh sách, bản đồ, chân dung bên liên quan</span> <span class="cite">VI tr.300–304</span></h2>
-<p>Đây là technique đầu tiên bạn học. Nhớ cấu trúc technique 4 phần từ tuần 1:</p><ol><li>Purpose</li><li>Description</li><li>Elements</li><li>Usage Considerations</li></ol><p>Dưới đây đi lần lượt từng phần.</p>
+<h2><span class="sec-no" style="--sc:#e08a1e">§10.43</span>Stakeholder List, Map, or Personas <span class="en">Danh sách, bản đồ, chân dung bên liên quan</span> <span class="cite">EN p.344–348</span></h2>
+<p>This is your first technique. Remember the four-part technique format from week 1:</p><ol><li>Purpose</li><li>Description</li><li>Elements</li><li>Usage Considerations</li></ol>
 
-<h3>.1 Purpose và .2 Description</h3>
-<p>Giúp BA phân tích stakeholder và đặc điểm của họ, để <b>không bỏ sót nguồn requirement</b> và để quyết định cách gắn kết, hợp tác, giao tiếp phù hợp nhất. Các đặc điểm thường phân tích:</p>
+<h3>.1 Purpose and .2 Description</h3>
+<p>Stakeholder lists, maps and personas assist the business analyst in <b>analyzing stakeholders and their characteristics</b>, to ensure that <b>all possible sources of requirements</b> are identified and that decisions about engagement, collaboration and communication are the best choices. Characteristics worth analyzing:</p>
 <div class="cards">
-  <div class="card" style="--k:#3a6fd8"><b>Mức độ quyền hạn</b><p>trong phạm vi thay đổi và trong tổ chức</p></div>
-  <div class="card" style="--k:#13998a"><b>Thái độ với thay đổi</b><p>quan tâm, ủng hộ hay chống đối</p></div>
-  <div class="card" style="--k:#8656c9"><b>Thái độ với công việc BA</b><p>và vai trò của BA</p></div>
-  <div class="card" style="--k:#d3486a"><b>Quyền ra quyết định</b><p>mức độ quyết định của họ</p></div>
+  <div class="card" style="--k:#3a6fd8"><b>Level of authority</b><p>within the domain of change and within the organization</p></div>
+  <div class="card" style="--k:#13998a"><b>Attitude toward the change</b><p>attitudes toward or interest in the change</p></div>
+  <div class="card" style="--k:#8656c9"><b>Attitude toward BA work</b><p>toward the business analysis work and role</p></div>
+  <div class="card" style="--k:#d3486a"><b>Decision-making authority</b><p>level of decision-making authority</p></div>
 </div>
 
-<h3>.3 Elements: 4 công cụ</h3>
-<p><b>1. Stakeholder list</b>: tạo bằng brainstorming, interview… Mục tiêu là danh sách <b>đầy đủ</b>, vì bỏ sót stakeholder dẫn đến bỏ sót requirement. Danh sách dài thì phân loại, cấu trúc lại.</p>
-<p><b>2. Stakeholder map</b>: sơ đồ quan hệ của stakeholder với giải pháp và với nhau. Hai dạng phổ biến:</p>
+<h3>.3 Elements: four tools</h3>
+<p><b>.1 Stakeholder lists</b></p>
+<ul><li>Generated with techniques such as <b>brainstorming</b> and <b>interviews</b>.</li><li>The goal is a <b>thorough, exhaustive</b> list: an overlooked stakeholder opens the risk that requirements will be missed.</li><li>Long lists are categorized and structured as analysis proceeds.</li></ul>
+<p><b>.2 Stakeholder map</b>: diagrams that depict the relationship of stakeholders to the solution and to one another. Two common forms:</p>
 <figure>
-<svg viewBox="0 0 600 380" role="img" aria-label="Ma trận bên liên quan">
-  <text x="22" y="180" font-size="14" font-weight="700" fill="#16202c" transform="rotate(-90 22 180)" text-anchor="middle">Ảnh hưởng (influence) ↑</text>
-  <text x="320" y="370" font-size="14" font-weight="700" fill="#16202c" text-anchor="middle">Tác động lên stakeholder (impact) →</text>
+<svg viewBox="0 0 600 380" role="img" aria-label="Stakeholder matrix">
+  <text x="22" y="180" font-size="14" font-weight="700" fill="#16202c" transform="rotate(-90 22 180)" text-anchor="middle">Influence of stakeholder ↑</text>
+  <text x="320" y="370" font-size="14" font-weight="700" fill="#16202c" text-anchor="middle">Impact on stakeholder →</text>
   <g font-size="13.5">
     <rect x="45" y="10" width="270" height="165" rx="10" fill="#fcefdc" stroke="#e08a1e" stroke-width="2"/>
-    <text x="180" y="40" text-anchor="middle" font-weight="800" fill="#94560a" font-size="15">Ảnh hưởng cao, tác động thấp</text>
-    <text x="180" y="70" text-anchor="middle" fill="#16202c">Đảm bảo duy trì</text><text x="180" y="90" text-anchor="middle" fill="#16202c">sự thỏa mãn</text>
-    <text x="180" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">Tham vấn, thu hút</text><text x="180" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">sự quan tâm</text>
+    <text x="180" y="40" text-anchor="middle" font-weight="800" fill="#94560a" font-size="15">High influence, low impact</text>
+    <text x="180" y="70" text-anchor="middle" fill="#16202c">Ensure stakeholder</text><text x="180" y="90" text-anchor="middle" fill="#16202c">remains satisfied</text>
+    <text x="180" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">engage and consult,</text><text x="180" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">raise their interest</text>
     <rect x="325" y="10" width="270" height="165" rx="10" fill="#fbe3e9" stroke="#d3486a" stroke-width="2"/>
-    <text x="460" y="40" text-anchor="middle" font-weight="800" fill="#a3304f" font-size="15">Ảnh hưởng cao, tác động cao</text>
-    <text x="460" y="70" text-anchor="middle" fill="#16202c">Làm việc chặt chẽ để</text><text x="460" y="90" text-anchor="middle" fill="#16202c">họ đồng ý, ủng hộ</text>
-    <text x="460" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">Nhân vật chính:</text><text x="460" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">tập trung, gặp thường xuyên</text>
+    <text x="460" y="40" text-anchor="middle" font-weight="800" fill="#a3304f" font-size="15">High influence, high impact</text>
+    <text x="460" y="70" text-anchor="middle" fill="#16202c">Work closely so they agree</text><text x="460" y="90" text-anchor="middle" fill="#16202c">with and support the change</text>
+    <text x="460" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">key players: focus</text><text x="460" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">and engage regularly</text>
     <rect x="45" y="185" width="270" height="160" rx="10" fill="#eef0f3" stroke="#6b7785" stroke-width="2"/>
-    <text x="180" y="215" text-anchor="middle" font-weight="800" fill="#4b5d73" font-size="15">Ảnh hưởng thấp, tác động thấp</text>
-    <text x="180" y="245" text-anchor="middle" fill="#16202c">Giám sát xem lợi ích /</text><text x="180" y="265" text-anchor="middle" fill="#16202c">ảnh hưởng có thay đổi</text>
-    <text x="180" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">Thông báo qua</text><text x="180" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">kênh chung</text>
+    <text x="180" y="215" text-anchor="middle" font-weight="800" fill="#4b5d73" font-size="15">Low influence, low impact</text>
+    <text x="180" y="245" text-anchor="middle" fill="#16202c">Monitor so their interest</text><text x="180" y="265" text-anchor="middle" fill="#16202c">or influence do not change</text>
+    <text x="180" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">keep informed with</text><text x="180" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">general communications</text>
     <rect x="325" y="185" width="270" height="160" rx="10" fill="#ddf3f0" stroke="#13998a" stroke-width="2"/>
-    <text x="460" y="215" text-anchor="middle" font-weight="800" fill="#0d6e63" font-size="15">Ảnh hưởng thấp, tác động cao</text>
-    <text x="460" y="245" text-anchor="middle" fill="#16202c">Cập nhật tình hình; họ hay</text><text x="460" y="265" text-anchor="middle" fill="#16202c">lo vì thiếu kiểm soát</text>
-    <text x="460" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">Người ủng hộ, “đại sứ”</text><text x="460" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">tiềm năng: lấy input</text>
+    <text x="460" y="215" text-anchor="middle" font-weight="800" fill="#0d6e63" font-size="15">Low influence, high impact</text>
+    <text x="460" y="245" text-anchor="middle" fill="#16202c">Keep informed; may feel</text><text x="460" y="265" text-anchor="middle" fill="#16202c">anxious about lack of control</text>
+    <text x="460" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">supporters, goodwill</text><text x="460" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">ambassadors: get input</text>
   </g>
 </svg>
-<figcaption>Phỏng theo Hình 10.43.1 “Ma trận bên liên quan” (VI tr.301–302).</figcaption>
+<figcaption>Redrawn from Figure 10.43.1 “Stakeholder Matrix” and its quadrant descriptions (EN p.345–346).</figcaption>
 </figure>
 <figure>
-<svg viewBox="0 0 600 330" role="img" aria-label="Sơ đồ củ hành bên liên quan">
+<svg viewBox="0 0 600 330" role="img" aria-label="Stakeholder onion diagram">
   <circle cx="200" cy="165" r="158" fill="#efe6fa"/>
   <circle cx="200" cy="165" r="118" fill="#e7eefc"/>
   <circle cx="200" cy="165" r="78" fill="#ddf3f0"/>
   <circle cx="200" cy="165" r="40" fill="#0f2a44"/>
-  <text x="200" y="161" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Đội</text><text x="200" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">dự án</text>
+  <text x="200" y="161" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Solution</text><text x="200" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Delivery</text>
   <g font-size="13.5">
-    <rect x="370" y="12" width="225" height="66" rx="10" fill="#8656c9"/><text x="382" y="36" fill="#fff" font-weight="800">Lớp 4: Bên ngoài</text><text x="382" y="58" fill="#fff" font-size="12.5">customer, supplier, regulator</text>
-    <rect x="370" y="88" width="225" height="66" rx="10" fill="#3a6fd8"/><text x="382" y="112" fill="#fff" font-weight="800">Lớp 3: Tổ chức / DN</text><text x="382" y="134" fill="#fff" font-size="12.5">sponsor, điều hành, SME</text>
-    <rect x="370" y="164" width="225" height="66" rx="10" fill="#13998a"/><text x="382" y="188" fill="#fff" font-weight="800">Lớp 2: Đơn vị ảnh hưởng</text><text x="382" y="210" fill="#fff" font-size="12.5">end user, helpdesk…</text>
-    <rect x="370" y="240" width="225" height="66" rx="10" fill="#0f2a44"/><text x="382" y="264" fill="#fff" font-weight="800">Lớp 1: Chuyển giao</text><text x="382" y="286" fill="#fff" font-size="12.5">đội dự án tạo ra giải pháp</text>
+    <rect x="370" y="12" width="225" height="66" rx="10" fill="#8656c9"/><text x="382" y="36" fill="#fff" font-weight="800">Affected External</text><text x="382" y="58" fill="#fff" font-size="12.5">customers, suppliers, regulators</text>
+    <rect x="370" y="88" width="225" height="66" rx="10" fill="#3a6fd8"/><text x="382" y="112" fill="#fff" font-weight="800">Organization or Enterprise</text><text x="382" y="134" fill="#fff" font-size="12.5">sponsors, executives, SMEs</text>
+    <rect x="370" y="164" width="225" height="66" rx="10" fill="#13998a"/><text x="382" y="188" fill="#fff" font-weight="800">Affected Org. Unit</text><text x="382" y="210" fill="#fff" font-size="12.5">end users, help desk</text>
+    <rect x="370" y="240" width="225" height="66" rx="10" fill="#0f2a44"/><text x="382" y="264" fill="#fff" font-weight="800">Solution Delivery</text><text x="382" y="286" fill="#fff" font-size="12.5">project team creating it</text>
   </g>
   <text x="200" y="28" text-anchor="middle" font-size="12" fill="#6a3fa8" font-weight="700">4</text>
   <text x="200" y="68" text-anchor="middle" font-size="12" fill="#2552a8" font-weight="700">3</text>
   <text x="200" y="108" text-anchor="middle" font-size="12" fill="#0d6e63" font-weight="700">2</text>
 </svg>
-<figcaption>Phỏng theo Hình 10.43.2 “Sơ đồ củ hành bên liên quan” (VI tr.302): càng vào trong càng tham gia trực tiếp vào giải pháp.</figcaption>
+<figcaption>Redrawn from Figure 10.43.2 “Stakeholder Onion Diagram” (EN p.346): the closer to the centre, the more directly involved with the solution.</figcaption>
 </figure>
-<p><b>3. Responsibility matrix (RACI)</b>: 4 loại trách nhiệm.</p>
+<p>Stakeholder analysis is <b>iterative and reviewed frequently</b>: a stakeholder's position on the matrix can change due to organizational, environmental, or requirement scope changes.</p>
+<p><b>.3 Responsibility (RACI) matrix</b>: four types of responsibility.</p>
 <div class="cards">
-  <div class="card" style="--k:#3a6fd8"><b>R: Responsible</b><p>Người thực hiện công việc của task.</p></div>
-  <div class="card" style="--k:#d3486a"><b>A: Accountable</b><p>Chịu trách nhiệm cuối cùng, ra quyết định. <b>Chỉ một người.</b></p></div>
-  <div class="card" style="--k:#e08a1e"><b>C: Consulted</b><p>Được hỏi ý kiến: giao tiếp <b>hai chiều</b>. Thường là SME.</p></div>
-  <div class="card" style="--k:#13998a"><b>I: Informed</b><p>Được thông báo kết quả: giao tiếp <b>một chiều</b>.</p></div>
+  <div class="card" style="--k:#3a6fd8"><b>R: Responsible</b><p>The persons who will be performing the work on the task.</p></div>
+  <div class="card" style="--k:#d3486a"><b>A: Accountable</b><p>Ultimately held accountable for successful completion and is the decision maker. <b>Only one stakeholder.</b></p></div>
+  <div class="card" style="--k:#e08a1e"><b>C: Consulted</b><p>Asked to provide an opinion or information; <b>two-way</b> communication. Often the SMEs.</p></div>
+  <div class="card" style="--k:#13998a"><b>I: Informed</b><p>Kept up to date and notified of the outcome; <b>one-way</b> communication.</p></div>
 </div>
-<p><b>4. Personas</b>: nhân vật hư cấu đại diện cho một nhóm người dùng điển hình, <b>dựa trên nghiên cứu</b> (interview, survey) chứ không dựa trên ý kiến chủ quan. Viết dạng tường thuật, tập trung vào mục tiêu của nhóm, giúp người thiết kế “thấy” người dùng thật.</p>
+<p><b>.4 Personas</b></p>
+<ul><li>A fictional character or archetype that exemplifies the way a typical user interacts with a product.</li><li>Built from <b>research</b> (interviews, surveys) and knowledge, <b>not opinion</b>.</li><li>Written in narrative form, focused on the goals of the group, so that the needs feel real to those who design and build solutions.</li></ul>
 
-<h3>.4 Usage Considerations</h3>
+<h3>.4 Usage Considerations <span class="cite">EN p.347–348</span></h3>
 <div class="tbl"><table>
-  <tr><th>Strengths (điểm mạnh)</th><th>Limitations (hạn chế)</th></tr>
-  <tr><td>Xác định đúng người cần tham gia elicitation.<br>Giúp lập kế hoạch hợp tác, giao tiếp, gắn kết mọi nhóm.<br>Hiểu sự thay đổi của các nhóm theo thời gian.</td><td>BA làm mãi với cùng nhóm có thể bỏ qua kỹ thuật vì nghĩ không có gì thay đổi.<br>Đánh giá ảnh hưởng, lợi ích của một người cụ thể có thể phức tạp và gây rủi ro cho quan hệ.</td></tr>
+  <tr><th>Strengths</th><th>Limitations</th></tr>
+  <tr><td><ol><li>Identifies the specific people who must be engaged in requirements elicitation.</li><li>Helps plan collaboration, communication and facilitation activities for all stakeholder groups.</li><li>Useful to understand changes in impacted groups over time.</li></ol></td><td><ol><li>Business analysts who always work with the same teams may skip the technique because they perceive change as minimal.</li><li>Assessing a specific stakeholder's influence and interest can be complicated and may feel politically risky.</li></ol></td></tr>
 </table></div>
-<div class="note warn"><b>Hiểu lầm hay gặp</b>Phân tích stakeholder làm một lần đầu dự án là xong. BABOK nói vị trí stakeholder trên ma trận có thể đổi theo tổ chức, môi trường, phạm vi, nên phân tích này <b>lặp lại và được xem xét thường xuyên</b> (VI tr.301).</div>
+<div class="note warn"><b>Common misconception</b>“Stakeholder analysis is done once at the start.” The guide says it is <b>iterative and reviewed frequently</b> (EN p.345).</div>
 
 <section class="sum">
-  <h2>🧭 Tổng kết buổi học</h2>
+  <h2>🧭 Session summary</h2>
   <ol>
-    <li><span>Requirement ↔ need, Design ↔ solution; quan hệ đệ quy, ranh giới có lúc mờ. BA luôn hỏi “Tại sao?”.</span></li>
-    <li><span>Mock-up, sketch, prototype, process model, capability model thường là <b>design</b> của một requirement.</span></li>
-    <li><span>§10.43 có 4 công cụ: <b>list</b> (đầy đủ), <b>map</b> (matrix influence × impact, onion), <b>RACI</b> (A chỉ 1 người; C hai chiều, I một chiều), <b>personas</b> (dựa trên nghiên cứu).</span></li>
-    <li><span>Phân tích stakeholder là việc lặp lại, không làm một lần.</span></li>
+    <li><span>Requirements focus on the need, designs on the solution; the relationship is recursive and the line can blur. The business analyst keeps asking “why?”.</span></li>
+    <li><span>Sketches, mock-ups, prototypes, process models and capability models are usually <b>designs</b> for a requirement.</span></li>
+    <li><span>§10.43 has four elements:<ul><li><b>Lists</b>: exhaustive</li><li><b>Maps</b>: influence and impact matrix, onion diagram</li><li><b>RACI</b>: only one A; C is two-way, I is one-way</li><li><b>Personas</b>: based on research</li></ul></span></li>
+    <li><span>Stakeholder analysis is iterative, not a one-off.</span></li>
   </ol>
 </section>
 
@@ -148,12 +151,12 @@
 <div class="qq" data-a="B">
   <p class="qs">Q3. A stakeholder has low influence but is highly impacted by the change. How should the business analyst engage this stakeholder?</p>
   <ol class="qo"><li>Ignore the stakeholder until go-live</li><li>Keep the stakeholder informed and gather input, as they may become supporters</li><li>Only send the final report</li><li>Ask the stakeholder to become the sponsor</li></ol>
-  <div class="qe"><b>Answer: B.</b> Low influence and high impact stakeholders often worry about their lack of control; the business analyst keeps them updated and collects their input.</div>
+  <div class="qe"><b>Answer: B.</b> Section 10.43.3.2: low influence, high impact stakeholders are supporters and potential goodwill ambassadors; the business analyst engages them for their input and keeps them informed, since they may feel anxious about lack of control.</div>
 </div>
 <div class="qq" data-a="B">
   <p class="qs">Q4. What should personas be based on?</p>
   <ol class="qo"><li>The business analyst's opinion</li><li>Research about the user group, for example interviews or surveys</li><li>The sponsor's preferences</li><li>The development team's assumptions</li></ol>
-  <div class="qe"><b>Answer: B.</b> Section 10.43.3: personas are fictional but built from research knowledge rather than opinion.</div>
+  <div class="qe"><b>Answer: B.</b> Section 10.43.3.4: personas are fictional, but research is conducted and they are created based upon knowledge rather than opinion.</div>
 </div>
 <div class="qq" data-a="B">
   <p class="qs">Q5. What is the difference between Consulted and Informed in a RACI matrix?</p>
@@ -162,4 +165,4 @@
 </div>
 </section>
 
-<p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.5 (tr.30–32) và §10.43 (tr.300–304). Nội dung được diễn giải và tóm tắt để học, không chép nguyên văn. Câu hỏi do AI biên soạn.</p>
+<p class="src">Source: BABOK® Guide v3 (English edition), §2.5 (p.19–21) and §10.43 (p.344–348). Table 2.5.1 entries quoted; other content paraphrased for study. Questions are AI-generated.</p>
