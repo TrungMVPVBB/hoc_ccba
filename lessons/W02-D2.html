@@ -1,0 +1,142 @@
+<div data-lx="W02-D2" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#8656c9)">
+  <h2>Requirements vs Designs · Stakeholder List, Map, or Personas</h2>
+  <div>Buổi 2 tuần 2: phân biệt yêu cầu và thiết kế (§2.5), rồi học kỹ thuật đầu tiên của Chương 10: lập danh sách, bản đồ và chân dung stakeholder (§10.43).</div>
+  <div class="chips"><span>§2.5</span><span>§10.43 technique</span><span>BABOK VI tr.30–32, 290–294</span><span>120 phút</span></div>
+  <div class="timeline" aria-label="Phân bổ thời gian">
+    <span style="flex:10;background:#6b7785">Ôn 10'</span><span style="flex:60;background:#3a6fd8">Đọc sâu 60'</span><span style="flex:30;background:#13998a">Concept map 30'</span><span style="flex:10;background:#e08a1e">Teach-back</span>
+  </div>
+</section>
+
+<h2><span class="sec-no" style="--sc:#8656c9">§2.5</span>Requirements and Designs <span class="en">Yêu cầu và thiết kế</span> <span class="cite">VI tr.30–32</span></h2>
+<ul>
+  <li>Elicit, analyze, validate và manage <b>requirements</b> luôn là việc chính của BA. Nhưng BA cũng chịu trách nhiệm <b>định nghĩa design</b> ở một mức độ nào đó; mức độ này tùy perspective.</li>
+  <li><b>Requirement tập trung vào need</b>; <b>design tập trung vào solution</b>. Ranh giới không phải lúc nào cũng rõ, và cùng một kỹ thuật có thể dùng cho cả hai.</li>
+  <li>Quan hệ mang tính <b>đệ quy</b> (recursive): requirement dẫn đến design, design lại giúp khám phá thêm requirement chi tiết hơn.</li>
+  <li>Dù ai hoàn thiện design, BA thường là người <b>review design cuối</b> để chắc chắn nó khớp với requirement.</li>
+  <li>Vai trò quan trọng nhất: luôn hỏi <b>“Tại sao?”</b>, tại sao yêu cầu/thiết kế này cần cho giá trị và mục tiêu của DN.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 600 340" role="img" aria-label="Vòng tuần hoàn của yêu cầu và thiết kế">
+  <defs><marker id="a251" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <circle cx="300" cy="170" r="118" fill="none" stroke="#c3cad3" stroke-width="16"/>
+  <g stroke="#5a6676" stroke-width="3" fill="none" marker-end="url(#a251)">
+    <path d="M360 66A118 118 0 0 1 404 112"/><path d="M404 228A118 118 0 0 1 360 274"/><path d="M240 274A118 118 0 0 1 196 228"/><path d="M196 112A118 118 0 0 1 240 66"/>
+  </g>
+  <text x="300" y="162" text-anchor="middle" font-size="14" fill="#5a6676">lặp lại cho đến khi</text>
+  <text x="300" y="182" text-anchor="middle" font-size="14" fill="#5a6676">yêu cầu được đáp ứng</text>
+  <g font-size="14.5" text-anchor="middle" font-weight="800" fill="#fff">
+    <rect x="215" y="14" width="170" height="64" rx="14" fill="#8656c9"/><text x="300" y="40">Business req.</text><text x="300" y="62" font-weight="500" font-size="13">Tại sao tôi muốn nó?</text>
+    <rect x="410" y="138" width="180" height="64" rx="14" fill="#e08a1e"/><text x="500" y="164">Stakeholder req.</text><text x="500" y="186" font-weight="500" font-size="13">Nhu cầu là gì?</text>
+    <rect x="215" y="262" width="170" height="64" rx="14" fill="#3a6fd8"/><text x="300" y="288">Solution req.</text><text x="300" y="310" font-weight="500" font-size="13">Tôi muốn điều gì?</text>
+    <rect x="10" y="138" width="180" height="64" rx="14" fill="#13998a"/><text x="100" y="164">Transition req.</text><text x="100" y="186" font-weight="500" font-size="13">Điều kiện là gì?</text>
+  </g>
+</svg>
+<figcaption>Phỏng theo Hình 2.5.1 “Vòng tuần hoàn của yêu cầu và thiết kế” (VI tr.32).</figcaption>
+</figure>
+<h3>Bảng 2.5.1: cùng một ý, hai cách biểu diễn <span class="cite">VI tr.31</span></h3>
+<div class="tbl"><table>
+  <tr><th>Requirement (gắn với need)</th><th>Design (gắn với solution)</th></tr>
+  <tr><td>Xem dữ liệu kinh doanh 6 tháng của nhiều đơn vị trên một màn hình (single view).</td><td>Bản phác họa (sketch) của dashboard.</td></tr>
+  <tr><td>Giảm thời gian chuẩn bị và đóng gói một đơn hàng.</td><td>Mô hình quy trình (process model).</td></tr>
+  <tr><td>Lưu trữ và truy cập tiền sử bệnh án của bệnh nhân.</td><td>Mock-up màn hình với các trường thông tin cụ thể.</td></tr>
+  <tr><td>Xây dựng chiến lược, mục tiêu cho một doanh nghiệp mới.</td><td>Business capability model.</td></tr>
+  <tr><td>Cung cấp thông tin bằng tiếng Anh và tiếng Pháp.</td><td>Prototype hiển thị hai ngôn ngữ.</td></tr>
+</table></div>
+<div class="note idea"><b>Mẹo phân biệt nhanh</b>Đọc phát biểu và hỏi: “Nó nói <b>cần đạt điều gì</b> (requirement) hay <b>trông như thế nào / làm bằng cách nào</b> (design)?” Mock-up, wireframe, sketch, prototype, process model thường là design.</div>
+<div class="note exam"><b>Mẹo thi CCBA</b>Khi stakeholder đưa ra một giải pháp (“thêm nút Export”), đáp án đúng thường là BA <b>hỏi tại sao</b> để tìm need phía sau, rồi mới chuyển hóa thành requirement hoặc design.</div>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">§10.43</span>Stakeholder List, Map, or Personas <span class="en">Danh sách, bản đồ, chân dung bên liên quan</span> <span class="cite">VI tr.290–294</span></h2>
+<p>Đây là technique đầu tiên bạn học. Nhớ cấu trúc technique 4 phần từ tuần 1: Purpose · Description · Elements · Usage Considerations.</p>
+
+<h3>.1 Purpose · .2 Description</h3>
+<p>Giúp BA phân tích stakeholder và đặc điểm của họ, để <b>không bỏ sót nguồn requirement</b> và để quyết định cách gắn kết, hợp tác, giao tiếp phù hợp nhất. Các đặc điểm thường phân tích:</p>
+<div class="cards">
+  <div class="card" style="--k:#3a6fd8"><b>Mức độ quyền hạn</b><p>trong phạm vi thay đổi và trong tổ chức</p></div>
+  <div class="card" style="--k:#13998a"><b>Thái độ với thay đổi</b><p>quan tâm, ủng hộ hay chống đối</p></div>
+  <div class="card" style="--k:#8656c9"><b>Thái độ với công việc BA</b><p>và vai trò của BA</p></div>
+  <div class="card" style="--k:#d3486a"><b>Quyền ra quyết định</b><p>mức độ quyết định của họ</p></div>
+</div>
+
+<h3>.3 Elements: 4 công cụ</h3>
+<p><b>1. Stakeholder list</b>: tạo bằng brainstorming, interview… Mục tiêu là danh sách <b>đầy đủ</b>, vì bỏ sót stakeholder dẫn đến bỏ sót requirement. Danh sách dài thì phân loại, cấu trúc lại.</p>
+<p><b>2. Stakeholder map</b>: sơ đồ quan hệ của stakeholder với giải pháp và với nhau. Hai dạng phổ biến:</p>
+<figure>
+<svg viewBox="0 0 600 380" role="img" aria-label="Ma trận bên liên quan">
+  <text x="22" y="180" font-size="14" font-weight="700" fill="#16202c" transform="rotate(-90 22 180)" text-anchor="middle">Ảnh hưởng (influence) ↑</text>
+  <text x="320" y="370" font-size="14" font-weight="700" fill="#16202c" text-anchor="middle">Tác động lên stakeholder (impact) →</text>
+  <g font-size="13.5">
+    <rect x="45" y="10" width="270" height="165" rx="10" fill="#fcefdc" stroke="#e08a1e" stroke-width="2"/>
+    <text x="180" y="40" text-anchor="middle" font-weight="800" fill="#94560a" font-size="15">Cao · Thấp</text>
+    <text x="180" y="70" text-anchor="middle" fill="#16202c">Đảm bảo duy trì</text><text x="180" y="90" text-anchor="middle" fill="#16202c">sự thỏa mãn</text>
+    <text x="180" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">Tham vấn, thu hút</text><text x="180" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">sự quan tâm</text>
+    <rect x="325" y="10" width="270" height="165" rx="10" fill="#fbe3e9" stroke="#d3486a" stroke-width="2"/>
+    <text x="460" y="40" text-anchor="middle" font-weight="800" fill="#a3304f" font-size="15">Cao · Cao</text>
+    <text x="460" y="70" text-anchor="middle" fill="#16202c">Làm việc chặt chẽ để</text><text x="460" y="90" text-anchor="middle" fill="#16202c">họ đồng ý, ủng hộ</text>
+    <text x="460" y="125" text-anchor="middle" fill="#5a6676" font-size="12.5">Nhân vật chính:</text><text x="460" y="143" text-anchor="middle" fill="#5a6676" font-size="12.5">tập trung, gặp thường xuyên</text>
+    <rect x="45" y="185" width="270" height="160" rx="10" fill="#eef0f3" stroke="#6b7785" stroke-width="2"/>
+    <text x="180" y="215" text-anchor="middle" font-weight="800" fill="#4b5d73" font-size="15">Thấp · Thấp</text>
+    <text x="180" y="245" text-anchor="middle" fill="#16202c">Giám sát xem lợi ích /</text><text x="180" y="265" text-anchor="middle" fill="#16202c">ảnh hưởng có thay đổi</text>
+    <text x="180" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">Thông báo qua</text><text x="180" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">kênh chung</text>
+    <rect x="325" y="185" width="270" height="160" rx="10" fill="#ddf3f0" stroke="#13998a" stroke-width="2"/>
+    <text x="460" y="215" text-anchor="middle" font-weight="800" fill="#0d6e63" font-size="15">Thấp · Cao</text>
+    <text x="460" y="245" text-anchor="middle" fill="#16202c">Cập nhật tình hình; họ hay</text><text x="460" y="265" text-anchor="middle" fill="#16202c">lo vì thiếu kiểm soát</text>
+    <text x="460" y="300" text-anchor="middle" fill="#5a6676" font-size="12.5">Người ủng hộ, “đại sứ”</text><text x="460" y="318" text-anchor="middle" fill="#5a6676" font-size="12.5">tiềm năng: lấy input</text>
+  </g>
+</svg>
+<figcaption>Phỏng theo Hình 10.43.1 “Ma trận bên liên quan” (VI tr.291–292). Nhãn ô ghi “Ảnh hưởng · Tác động”.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-label="Sơ đồ củ hành bên liên quan">
+  <circle cx="200" cy="165" r="158" fill="#efe6fa"/>
+  <circle cx="200" cy="165" r="118" fill="#e7eefc"/>
+  <circle cx="200" cy="165" r="78" fill="#ddf3f0"/>
+  <circle cx="200" cy="165" r="40" fill="#0f2a44"/>
+  <text x="200" y="161" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Đội</text><text x="200" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">dự án</text>
+  <g font-size="13.5">
+    <rect x="370" y="12" width="225" height="66" rx="10" fill="#8656c9"/><text x="382" y="36" fill="#fff" font-weight="800">4 · Bên ngoài</text><text x="382" y="58" fill="#fff" font-size="12.5">customer, supplier, regulator</text>
+    <rect x="370" y="88" width="225" height="66" rx="10" fill="#3a6fd8"/><text x="382" y="112" fill="#fff" font-weight="800">3 · Tổ chức / DN</text><text x="382" y="134" fill="#fff" font-size="12.5">sponsor, điều hành, SME</text>
+    <rect x="370" y="164" width="225" height="66" rx="10" fill="#13998a"/><text x="382" y="188" fill="#fff" font-weight="800">2 · Đơn vị bị ảnh hưởng</text><text x="382" y="210" fill="#fff" font-size="12.5">end user, helpdesk…</text>
+    <rect x="370" y="240" width="225" height="66" rx="10" fill="#0f2a44"/><text x="382" y="264" fill="#fff" font-weight="800">1 · Chuyển giao giải pháp</text><text x="382" y="286" fill="#fff" font-size="12.5">đội dự án tạo ra giải pháp</text>
+  </g>
+  <text x="200" y="28" text-anchor="middle" font-size="12" fill="#6a3fa8" font-weight="700">4</text>
+  <text x="200" y="68" text-anchor="middle" font-size="12" fill="#2552a8" font-weight="700">3</text>
+  <text x="200" y="108" text-anchor="middle" font-size="12" fill="#0d6e63" font-weight="700">2</text>
+</svg>
+<figcaption>Phỏng theo Hình 10.43.2 “Sơ đồ củ hành bên liên quan” (VI tr.292): càng vào trong càng tham gia trực tiếp vào giải pháp.</figcaption>
+</figure>
+<p><b>3. Responsibility matrix (RACI)</b>: 4 loại trách nhiệm.</p>
+<div class="cards">
+  <div class="card" style="--k:#3a6fd8"><b>R · Responsible</b><p>Người thực hiện công việc của task.</p></div>
+  <div class="card" style="--k:#d3486a"><b>A · Accountable</b><p>Chịu trách nhiệm cuối cùng, ra quyết định. <b>Chỉ một người.</b></p></div>
+  <div class="card" style="--k:#e08a1e"><b>C · Consulted</b><p>Được hỏi ý kiến: giao tiếp <b>hai chiều</b>. Thường là SME.</p></div>
+  <div class="card" style="--k:#13998a"><b>I · Informed</b><p>Được thông báo kết quả: giao tiếp <b>một chiều</b>.</p></div>
+</div>
+<p><b>4. Personas</b>: nhân vật hư cấu đại diện cho một nhóm người dùng điển hình, <b>dựa trên nghiên cứu</b> (interview, survey) chứ không dựa trên ý kiến chủ quan. Viết dạng tường thuật, tập trung vào mục tiêu của nhóm, giúp người thiết kế “thấy” người dùng thật.</p>
+
+<h3>.4 Usage Considerations</h3>
+<div class="tbl"><table>
+  <tr><th>Strengths (điểm mạnh)</th><th>Limitations (hạn chế)</th></tr>
+  <tr><td>Xác định đúng người cần tham gia elicitation.<br>Giúp lập kế hoạch hợp tác, giao tiếp, gắn kết mọi nhóm.<br>Hiểu sự thay đổi của các nhóm theo thời gian.</td><td>BA làm mãi với cùng nhóm có thể bỏ qua kỹ thuật vì nghĩ không có gì thay đổi.<br>Đánh giá ảnh hưởng, lợi ích của một người cụ thể có thể phức tạp và gây rủi ro cho quan hệ.</td></tr>
+</table></div>
+<div class="note warn"><b>Hiểu lầm hay gặp</b>Phân tích stakeholder làm một lần đầu dự án là xong. BABOK nói vị trí stakeholder trên ma trận có thể đổi theo tổ chức, môi trường, phạm vi, nên phân tích này <b>lặp lại và được xem xét thường xuyên</b> (VI tr.291).</div>
+
+<section class="sum">
+  <h2>🧭 Tổng kết buổi học</h2>
+  <ol>
+    <li><span>Requirement ↔ need, Design ↔ solution; quan hệ đệ quy, ranh giới có lúc mờ. BA luôn hỏi “Tại sao?”.</span></li>
+    <li><span>Mock-up, sketch, prototype, process model, capability model thường là <b>design</b> của một requirement.</span></li>
+    <li><span>§10.43 có 4 công cụ: <b>list</b> (đầy đủ), <b>map</b> (matrix influence × impact, onion), <b>RACI</b> (A chỉ 1 người; C hai chiều, I một chiều), <b>personas</b> (dựa trên nghiên cứu).</span></li>
+    <li><span>Phân tích stakeholder là việc lặp lại, không làm một lần.</span></li>
+  </ol>
+</section>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>Tự kiểm tra 5 câu</h2>
+<p class="small">Câu hỏi do AI biên soạn để ôn bài, không phải đề IIBA. Bấm vào câu để xem đáp án.</p>
+<details class="q"><summary>1. “Wireframe màn hình đăng ký với 6 trường thông tin” là requirement hay design?</summary><div class="a"><span class="ans">Design</span> Đây là cách biểu diễn giải pháp (giống mock-up trong Bảng 2.5.1).</div></details>
+<details class="q"><summary>2. Trong RACI, vai trò nào chỉ được giao cho đúng một stakeholder?</summary><div class="a"><span class="ans">Accountable</span> Người chịu trách nhiệm cuối cùng và ra quyết định (VI tr.292).</div></details>
+<details class="q"><summary>3. Stakeholder có ảnh hưởng thấp nhưng chịu tác động cao của thay đổi. BA nên làm gì?<br>A. Bỏ qua · B. Cập nhật tình hình và lấy input từ họ · C. Chỉ báo cáo khi dự án xong · D. Mời làm sponsor</summary><div class="a"><span class="ans">B</span> Nhóm này là người ủng hộ tiềm năng; họ hay lo vì thiếu kiểm soát, nên BA cập nhật và thu thập input (VI tr.291–292).</div></details>
+<details class="q"><summary>4. Persona được xây dựng dựa trên điều gì?</summary><div class="a"><span class="ans">Nghiên cứu</span> Dựa trên kiến thức thu được từ nghiên cứu (interview, survey) về nhóm người dùng, không dựa trên ý kiến chủ quan (VI tr.293).</div></details>
+<details class="q"><summary>5. Sự khác nhau giữa Consulted và Informed?</summary><div class="a"><span class="ans">Hai chiều vs một chiều</span> Consulted được hỏi ý kiến (hai chiều); Informed chỉ nhận thông tin từ BA (một chiều).</div></details>
+
+<p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.5 (tr.30–32) và §10.43 (tr.290–294). Nội dung được diễn giải và tóm tắt để học, không chép nguyên văn. Câu hỏi do AI biên soạn.</p>

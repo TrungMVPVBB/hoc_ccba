@@ -1,0 +1,122 @@
+<div data-lx="W02-D1" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#d3486a)">
+  <h2>Chương 2 · Phân loại yêu cầu và các bên liên quan</h2>
+  <div>Buổi 1 tuần 2: học 4 loại yêu cầu của BABOK và 11 vai trò stakeholder chung. Đây là hai “bộ phân loại” bạn sẽ dùng trong mọi KA.</div>
+  <div class="chips"><span>§2.3 Requirements Classification Schema</span><span>§2.4 Stakeholders</span><span>BABOK VI tr.28–30</span><span>120 phút</span></div>
+  <div class="timeline" aria-label="Phân bổ thời gian">
+    <span style="flex:10;background:#6b7785">Ôn 10'</span><span style="flex:50;background:#3a6fd8">Đọc BABOK 50'</span><span style="flex:45;background:#13998a">Bài giảng 45'</span><span style="flex:15;background:#e08a1e">Quiz 15'</span>
+  </div>
+</section>
+
+<div class="note read"><b>Ôn nhanh tuần 1</b>1) Kể 6 khái niệm BACCM. · 2) Requirement là biểu diễn của cái gì? · 3) Stakeholder trong BACCM được định nghĩa thế nào? <i>(Đáp án: Change, Need, Solution, Stakeholder, Value, Context · của need · cá nhân hoặc nhóm có quan hệ với change, need hoặc solution)</i></div>
+
+<h2><span class="sec-no" style="--sc:#d3486a">§2.3</span>Requirements Classification Schema <span class="en">Lược đồ phân loại yêu cầu</span> <span class="cite">VI tr.28</span></h2>
+<p>BABOK chia yêu cầu thành <b>4 loại</b>. Hãy nhìn chúng như các tầng, từ “vì sao” ở trên xuống “cái gì” ở dưới, và một loại “tạm thời” đứng riêng:</p>
+<figure>
+<svg viewBox="0 0 600 400" role="img" aria-label="Bốn loại yêu cầu">
+  <defs><marker id="a231" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5a6676"/></marker></defs>
+  <g font-size="14" fill="#fff">
+    <rect x="10" y="10" width="400" height="82" rx="12" fill="#8656c9"/>
+    <text x="26" y="38" font-size="17" font-weight="800">Business Requirements</text>
+    <text x="26" y="60">Yêu cầu nghiệp vụ · goal, objective, outcome</text>
+    <text x="26" y="80">→ VÌ SAO cần thay đổi? (cả DN, bộ phận, sáng kiến)</text>
+    <rect x="10" y="112" width="400" height="82" rx="12" fill="#e08a1e"/>
+    <text x="26" y="140" font-size="17" font-weight="800">Stakeholder Requirements</text>
+    <text x="26" y="162">Yêu cầu của bên liên quan · nhu cầu của stakeholder</text>
+    <text x="26" y="182">→ CẦU NỐI giữa business và solution requirements</text>
+    <rect x="10" y="214" width="400" height="176" rx="12" fill="#3a6fd8"/>
+    <text x="26" y="242" font-size="17" font-weight="800">Solution Requirements</text>
+    <text x="26" y="264">Yêu cầu giải pháp · khả năng &amp; chất lượng của giải pháp</text>
+    <rect x="26" y="278" width="176" height="96" rx="10" fill="#2552a8"/>
+    <text x="114" y="304" text-anchor="middle" font-weight="800">Functional</text>
+    <text x="114" y="326" text-anchor="middle" font-size="12.5">hành vi &amp; thông tin</text>
+    <text x="114" y="344" text-anchor="middle" font-size="12.5">giải pháp quản lý</text>
+    <rect x="216" y="278" width="180" height="96" rx="10" fill="#2552a8"/>
+    <text x="306" y="304" text-anchor="middle" font-weight="800">Non-functional</text>
+    <text x="306" y="326" text-anchor="middle" font-size="12.5">quality of service:</text>
+    <text x="306" y="344" text-anchor="middle" font-size="12.5">điều kiện, chất lượng</text>
+    <rect x="430" y="112" width="160" height="278" rx="12" fill="#13998a"/>
+    <text x="510" y="146" text-anchor="middle" font-size="16.5" font-weight="800">Transition</text>
+    <text x="510" y="166" text-anchor="middle" font-size="16.5" font-weight="800">Requirements</text>
+    <text x="510" y="194" text-anchor="middle" font-size="13">Yêu cầu chuyển đổi</text>
+    <text x="510" y="230" text-anchor="middle" font-size="13">⏳ TẠM THỜI</text>
+    <text x="510" y="258" text-anchor="middle" font-size="12.5">chỉ cần trong lúc</text>
+    <text x="510" y="276" text-anchor="middle" font-size="12.5">chuyển current →</text>
+    <text x="510" y="294" text-anchor="middle" font-size="12.5">future state</text>
+    <text x="510" y="330" text-anchor="middle" font-size="12.5">data conversion</text>
+    <text x="510" y="348" text-anchor="middle" font-size="12.5">training</text>
+    <text x="510" y="366" text-anchor="middle" font-size="12.5">business continuity</text>
+  </g>
+  <g stroke="#5a6676" stroke-width="2.5" marker-end="url(#a231)"><path d="M210 92V108"/><path d="M210 194V210"/></g>
+</svg>
+<figcaption>4 loại yêu cầu theo §2.3 (VI tr.28). Sơ đồ học tập, không phải hình gốc.</figcaption>
+</figure>
+
+<div class="tbl"><table>
+  <tr><th>Loại</th><th>BABOK mô tả (diễn giải)</th><th>Ví dụ (app đặt lịch khám)</th></tr>
+  <tr><td><b style="color:#8656c9">Business</b></td><td>Phát biểu về goal, objective, outcome; giải thích <b>vì sao</b> khởi xướng thay đổi.</td><td>Giảm thời gian chờ trung bình của bệnh nhân từ 120 xuống 30 phút trong 6 tháng.</td></tr>
+  <tr><td><b style="color:#e08a1e">Stakeholder</b></td><td>Nhu cầu của stakeholder phải được đáp ứng để đạt business requirement; là cầu nối.</td><td>Lễ tân cần biết trước số bệnh nhân của từng khung giờ.</td></tr>
+  <tr><td><b style="color:#3a6fd8">Solution · Functional</b></td><td>Khả năng giải pháp phải có: hành vi và thông tin nó quản lý.</td><td>Hệ thống cho phép bệnh nhân chọn bác sĩ và khung giờ còn trống.</td></tr>
+  <tr><td><b style="color:#3a6fd8">Solution · Non-functional</b></td><td>Điều kiện về hiệu quả hoặc chất lượng giải pháp phải duy trì, không phải hành vi.</td><td>Trang đặt lịch tải trong ≤ 2 giây với 500 người dùng đồng thời.</td></tr>
+  <tr><td><b style="color:#13998a">Transition</b></td><td>Khả năng và điều kiện để chuyển từ hiện tại sang tương lai, <b>hết cần khi chuyển xong</b>.</td><td>Chuyển 3 năm lịch hẹn cũ từ Excel sang hệ thống mới; đào tạo 40 lễ tân.</td></tr>
+</table></div>
+<div class="note exam"><b>Mẹo thi CCBA</b>Gặp câu có “data migration / conversion”, “training”, “chạy song song hệ thống cũ” → gần như chắc chắn là <b>transition requirement</b>. Gặp “goal, objective, tăng doanh thu x%” → <b>business requirement</b>.</div>
+<div class="note warn"><b>Hiểu lầm hay gặp</b>Nghĩ non-functional “ít quan trọng hơn” functional. BABOK chỉ phân loại theo <i>bản chất</i> (hành vi vs chất lượng), không theo mức độ quan trọng. Một yêu cầu bảo mật dữ liệu y tế có thể quan trọng nhất dự án.</div>
+
+<h2><span class="sec-no" style="--sc:#8656c9">§2.4</span>Stakeholders <span class="en">Các bên liên quan</span> <span class="cite">VI tr.28–30</span></h2>
+<p>Mỗi task trong BABOK đều có danh sách stakeholder. Vài điều quan trọng:</p>
+<ul>
+  <li>Stakeholder là cá nhân hoặc nhóm BA có thể tiếp xúc <b>trực tiếp hoặc gián tiếp</b>.</li>
+  <li>Không bắt buộc dự án nào cũng có đủ các vai trò. <b>Bất kỳ stakeholder nào</b> cũng có thể là nguồn của requirement, <b>assumption</b> (giả định) hoặc <b>constraint</b> (ràng buộc).</li>
+  <li>Danh sách chưa đầy đủ; một vai trò có thể có nhiều người, và <b>một người có thể giữ nhiều vai trò</b>.</li>
+</ul>
+<p>BABOK dùng <b>11 vai trò chung</b>:</p>
+<div class="cards">
+  <div class="card" style="--k:#0f2a44"><b>Business Analyst</b><p>Có mặt trong mọi hoạt động BA, chịu trách nhiệm và giải trình việc thực hiện; đôi khi làm cả việc của vai trò khác.</p></div>
+  <div class="card" style="--k:#e08a1e"><b>Customer</b><p>Dùng hoặc có thể dùng sản phẩm/dịch vụ; có thể có quyền hợp đồng hoặc đạo đức mà DN phải đáp ứng.</p></div>
+  <div class="card" style="--k:#13998a"><b>Domain SME</b><p>Có kiến thức sâu về chủ đề liên quan đến business need hoặc solution scope (quản lý, chuyên viên pháp lý, tư vấn…).</p></div>
+  <div class="card" style="--k:#3a6fd8"><b>End User</b><p>Tương tác <b>trực tiếp</b> với giải pháp.</p></div>
+  <div class="card" style="--k:#8656c9"><b>Implementation SME</b><p>Có chuyên môn triển khai thành phần giải pháp: solution architect, developer, DBA, trainer, change manager…</p></div>
+  <div class="card" style="--k:#6b7785"><b>Operational Support</b><p>Quản lý, duy trì hoạt động thường ngày của hệ thống: helpdesk, operations analyst, release manager.</p></div>
+  <div class="card" style="--k:#d3486a"><b>Project Manager</b><p>Quản lý công việc để chuyển giao giải pháp, cân bằng scope, budget, schedule, resources, quality, risk.</p></div>
+  <div class="card" style="--k:#b23a3a"><b>Regulator</b><p>Định nghĩa và giám sát việc tuân thủ tiêu chuẩn: chính phủ, cơ quan quản lý, auditor.</p></div>
+  <div class="card" style="--k:#5f8a1f"><b>Sponsor</b><p>Khởi động nỗ lực định nghĩa business need; cấp phép làm việc, kiểm soát ngân sách và phạm vi.</p></div>
+  <div class="card" style="--k:#a0703a"><b>Supplier</b><p>Bên ngoài tổ chức, cung cấp sản phẩm/dịch vụ: vendor, consultant.</p></div>
+  <div class="card" style="--k:#1f5fb4"><b>Tester</b><p>Xác định cách verify giải pháp đáp ứng yêu cầu và thực hiện verify; vai trò thay thế: QA analyst.</p></div>
+</div>
+<figure>
+<svg viewBox="0 0 600 230" role="img" aria-label="Ai quyết định gì">
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="10" y="10" width="180" height="96" rx="12" fill="#ebf3dd" stroke="#5f8a1f" stroke-width="2"/><text x="100" y="40" fill="#45661a">Sponsor</text><text x="100" y="64" font-weight="500" font-size="13" fill="#16202c">cấp phép, ngân sách,</text><text x="100" y="84" font-weight="500" font-size="13" fill="#16202c">phạm vi sáng kiến</text>
+    <rect x="210" y="10" width="180" height="96" rx="12" fill="#fbe3e9" stroke="#d3486a" stroke-width="2"/><text x="300" y="40" fill="#a3304f">Project Manager</text><text x="300" y="64" font-weight="500" font-size="13" fill="#16202c">cân bằng 6 yếu tố</text><text x="300" y="84" font-weight="500" font-size="13" fill="#16202c">của dự án</text>
+    <rect x="410" y="10" width="180" height="96" rx="12" fill="#f9e1e1" stroke="#b23a3a" stroke-width="2"/><text x="500" y="40" fill="#b23a3a">Regulator</text><text x="500" y="64" font-weight="500" font-size="13" fill="#16202c">áp đặt tiêu chuẩn,</text><text x="500" y="84" font-weight="500" font-size="13" fill="#16202c">giám sát tuân thủ</text>
+    <rect x="10" y="124" width="180" height="96" rx="12" fill="#e7eefc" stroke="#3a6fd8" stroke-width="2"/><text x="100" y="154" fill="#2552a8">End User</text><text x="100" y="178" font-weight="500" font-size="13" fill="#16202c">dùng trực tiếp</text><text x="100" y="198" font-weight="500" font-size="13" fill="#16202c">giải pháp</text>
+    <rect x="210" y="124" width="180" height="96" rx="12" fill="#ddf3f0" stroke="#13998a" stroke-width="2"/><text x="300" y="154" fill="#0d6e63">Domain SME</text><text x="300" y="178" font-weight="500" font-size="13" fill="#16202c">hiểu sâu nghiệp vụ</text><text x="300" y="198" font-weight="500" font-size="13" fill="#16202c">(cái gì, vì sao)</text>
+    <rect x="410" y="124" width="180" height="96" rx="12" fill="#efe6fa" stroke="#8656c9" stroke-width="2"/><text x="500" y="154" fill="#6a3fa8">Implementation SME</text><text x="500" y="178" font-weight="500" font-size="13" fill="#16202c">hiểu sâu cách làm</text><text x="500" y="198" font-weight="500" font-size="13" fill="#16202c">(xây thế nào)</text>
+  </g>
+</svg>
+<figcaption>6 cặp vai trò hay bị hỏi lẫn nhau trong đề (tổng hợp từ §2.4.3–2.4.9).</figcaption>
+</figure>
+<div class="note ex"><b>Ví dụ dự án</b>Trong dự án app ngân hàng, một chị trưởng phòng tín dụng vừa là <b>Domain SME</b> (hiểu quy trình duyệt vay) vừa là <b>End User</b> (dùng màn hình duyệt). Ngân hàng Nhà nước là <b>Regulator</b>; công ty eKYC thuê ngoài là <b>Supplier</b>.</div>
+<div class="note warn"><b>Hiểu lầm hay gặp</b>“Customer” và “End User” là một. Không phải: Customer dùng sản phẩm/dịch vụ của DN và có quyền hợp đồng; End User là người <i>tương tác trực tiếp với giải pháp</i>, có thể là nhân viên nội bộ.</div>
+
+<section class="sum">
+  <h2>🧭 Tổng kết buổi học</h2>
+  <ol>
+    <li><span>4 loại yêu cầu: <b>Business</b> (vì sao) → <b>Stakeholder</b> (cầu nối) → <b>Solution</b> (functional + non-functional) và <b>Transition</b> (tạm thời).</span></li>
+    <li><span>Functional = hành vi, thông tin; Non-functional = chất lượng, điều kiện (quality of service).</span></li>
+    <li><span>Transition requirement hết cần khi chuyển đổi xong: data conversion, training, business continuity.</span></li>
+    <li><span>11 vai trò stakeholder chung; một người có thể giữ nhiều vai trò; ai cũng có thể là nguồn requirement, assumption, constraint.</span></li>
+    <li><span>Phân biệt: Sponsor (cấp phép, ngân sách) · PM (quản lý chuyển giao) · Domain SME (nghiệp vụ) · Implementation SME (kỹ thuật) · Regulator (tuân thủ).</span></li>
+  </ol>
+</section>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">Quiz</span>Tự kiểm tra 5 câu</h2>
+<p class="small">Câu hỏi do AI biên soạn để ôn bài, không phải đề IIBA. Bấm vào câu để xem đáp án.</p>
+<details class="q"><summary>1. “Hệ thống phải xuất được báo cáo doanh số theo vùng dưới dạng Excel.” Đây là loại yêu cầu nào?</summary><div class="a"><span class="ans">Solution · Functional</span> Mô tả một khả năng/hành vi giải pháp phải có.</div></details>
+<details class="q"><summary>2. “Trong 2 tuần đầu sau go-live, hệ thống cũ vẫn chạy song song ở chế độ chỉ đọc.” Đây là loại nào?</summary><div class="a"><span class="ans">Transition</span> Chỉ cần trong giai đoạn chuyển đổi, không còn cần khi thay đổi hoàn tất (business continuity).</div></details>
+<details class="q"><summary>3. Loại yêu cầu nào đóng vai trò cầu nối giữa business requirements và solution requirements?</summary><div class="a"><span class="ans">Stakeholder requirements</span> §2.3, VI tr.28.</div></details>
+<details class="q"><summary>4. Ai cấp phép cho công việc được thực hiện và kiểm soát ngân sách của sáng kiến?<br>A. Project Manager · B. Sponsor · C. Domain SME · D. Regulator</summary><div class="a"><span class="ans">B</span> Sponsor (§2.4.9, VI tr.30). PM quản lý việc chuyển giao trong khuôn khổ đã được cấp phép.</div></details>
+<details class="q"><summary>5. Kiểm toán viên nội bộ yêu cầu mọi giao dịch trên 500 triệu phải được ghi log. Kiểm toán viên đóng vai trò stakeholder nào?</summary><div class="a"><span class="ans">Regulator</span> Auditor là vai trò thay thế của Regulator: định nghĩa và giám sát tuân thủ tiêu chuẩn (§2.4.8).</div></details>
+
+<p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.3–2.4 (tr.28–30). Nội dung được diễn giải và tóm tắt để học, không chép nguyên văn. Ví dụ và câu hỏi do AI biên soạn.</p>

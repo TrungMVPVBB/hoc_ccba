@@ -1,0 +1,70 @@
+<div data-lx="W02-D4" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#1f9a5a)">
+  <h2>Thực hành · Phân loại 20 yêu cầu</h2>
+  <div>Buổi 4: phân loại 20 phát biểu theo §2.3, đánh dấu cái nào thực ra là design (§2.5), và lập stakeholder list + matrix cho cùng tình huống (§10.43). Đáp án để tự chấm nằm ở buổi Chủ nhật.</div>
+  <div class="chips"><span>LAB 120'</span><span>§2.3 · §2.4 · §2.5 · §10.43</span><span>Không xem đáp án trước</span></div>
+  <div class="timeline" aria-label="Phân bổ thời gian">
+    <span style="flex:15;background:#6b7785">Brief 15'</span><span style="flex:50;background:#1f9a5a">Phân loại 50'</span><span style="flex:40;background:#3a6fd8">Stakeholder map 40'</span><span style="flex:15;background:#e08a1e">Tự kiểm</span>
+  </div>
+</section>
+
+<h2><span class="sec-no" style="--sc:#1f9a5a">1</span>Tình huống: “Giao đồ ăn nội bộ” của chuỗi nhà hàng Sen Vàng</h2>
+<p>Chuỗi 25 nhà hàng Sen Vàng muốn tự làm app đặt và giao món thay vì phụ thuộc vào ứng dụng giao đồ ăn bên ngoài (đang thu 25% phí mỗi đơn). Đơn đặt hiện ghi tay hoặc qua điện thoại, dữ liệu khách hàng để trong Excel ở từng nhà hàng. Sponsor là Giám đốc vận hành. Ngân hàng đối tác cung cấp cổng thanh toán. Sở Công Thương yêu cầu hóa đơn điện tử cho mọi đơn.</p>
+<p class="small">Tình huống do AI biên soạn cho bài tập.</p>
+
+<h2><span class="sec-no" style="--sc:#1f9a5a">2</span>Phần A · Phân loại 20 phát biểu</h2>
+<p>Với mỗi dòng, ghi: <b>B</b> (business) · <b>S</b> (stakeholder) · <b>F</b> (functional) · <b>NF</b> (non-functional) · <b>T</b> (transition) · <b>D</b> (thực ra là design). Viết 1 lý do ngắn.</p>
+<div class="tbl"><table>
+  <tr><th>#</th><th>Phát biểu</th><th>Loại</th><th>Lý do</th></tr>
+  <tr><td>1</td><td>Giảm chi phí hoa hồng cho ứng dụng bên ngoài từ 25% xuống dưới 8% doanh thu giao hàng trong 12 tháng.</td><td></td><td></td></tr>
+  <tr><td>2</td><td>Khách hàng có thể lưu nhiều địa chỉ giao hàng và chọn địa chỉ mặc định.</td><td></td><td></td></tr>
+  <tr><td>3</td><td>Bếp trưởng cần biết món nào sắp hết nguyên liệu trước giờ cao điểm.</td><td></td><td></td></tr>
+  <tr><td>4</td><td>Trang thanh toán phản hồi trong ≤ 3 giây cho 95% giao dịch.</td><td></td><td></td></tr>
+  <tr><td>5</td><td>Chuyển toàn bộ danh sách khách hàng từ 25 file Excel vào cơ sở dữ liệu mới, loại bỏ trùng lặp.</td><td></td><td></td></tr>
+  <tr><td>6</td><td>Màn hình chủ app có banner khuyến mãi ở trên, lưới 2 cột món bán chạy bên dưới.</td><td></td><td></td></tr>
+  <tr><td>7</td><td>Tăng tỷ lệ khách quay lại đặt lần 2 trong 30 ngày lên 40%.</td><td></td><td></td></tr>
+  <tr><td>8</td><td>Hệ thống tự xuất hóa đơn điện tử cho mỗi đơn đã thanh toán.</td><td></td><td></td></tr>
+  <tr><td>9</td><td>Đào tạo 150 nhân viên thu ngân sử dụng màn hình nhận đơn mới trước ngày khai trương.</td><td></td><td></td></tr>
+  <tr><td>10</td><td>Shipper cần thấy đơn tiếp theo ngay khi giao xong đơn hiện tại.</td><td></td><td></td></tr>
+  <tr><td>11</td><td>Dữ liệu thẻ thanh toán không được lưu trên máy chủ của Sen Vàng.</td><td></td><td></td></tr>
+  <tr><td>12</td><td>Sơ đồ quy trình BPMN từ lúc nhận đơn đến lúc giao xong.</td><td></td><td></td></tr>
+  <tr><td>13</td><td>Trong 1 tháng đầu, vẫn nhận đơn qua điện thoại song song với app.</td><td></td><td></td></tr>
+  <tr><td>14</td><td>Khách hàng nhận thông báo khi đơn chuyển sang trạng thái “Đang giao”.</td><td></td><td></td></tr>
+  <tr><td>15</td><td>Quản lý nhà hàng cần so sánh doanh thu giao hàng giữa các chi nhánh mỗi tuần.</td><td></td><td></td></tr>
+  <tr><td>16</td><td>App hỗ trợ tiếng Việt và tiếng Anh.</td><td></td><td></td></tr>
+  <tr><td>17</td><td>Prototype bấm được (clickable) của luồng đặt món 4 bước.</td><td></td><td></td></tr>
+  <tr><td>18</td><td>Hệ thống tính phí giao hàng theo khoảng cách: 15.000đ cho 3 km đầu, 5.000đ mỗi km tiếp theo.</td><td></td><td></td></tr>
+  <tr><td>19</td><td>App hoạt động 99,5% thời gian trong khung 10:00–22:00.</td><td></td><td></td></tr>
+  <tr><td>20</td><td>Nâng điểm hài lòng khách hàng (CSAT) với dịch vụ giao hàng từ 3,6 lên 4,3/5.</td><td></td><td></td></tr>
+</table></div>
+<div class="note warn"><b>Bẫy cần để ý</b>Có câu nghe như business requirement nhưng thực ra là của một nhóm stakeholder; có câu nghe như functional nhưng là điều kiện chất lượng; và có 3 câu không phải requirement mà là design.</div>
+
+<h2><span class="sec-no" style="--sc:#3a6fd8">3</span>Phần B · Stakeholder list và matrix</h2>
+<ol>
+  <li>Lập danh sách ít nhất <b>10 stakeholder</b> cho tình huống, gắn mỗi người với 1 trong 11 vai trò của §2.4.</li>
+  <li>Đặt họ lên ma trận <b>influence × impact</b> (4 ô) và ghi cách gắn kết cho mỗi ô.</li>
+  <li>Lập RACI cho 1 hoạt động: “Phê duyệt danh sách yêu cầu phiên bản 1”. Nhớ: A chỉ một người.</li>
+</ol>
+<div class="tbl"><table>
+  <tr><th>Stakeholder</th><th>Vai trò §2.4</th><th>Influence</th><th>Impact</th><th>Cách gắn kết</th></tr>
+  <tr><td>vd: Giám đốc vận hành</td><td>Sponsor</td><td>Cao</td><td>Cao</td><td>Làm việc chặt chẽ, họp hằng tuần</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">4</span>Rubric tự chấm</h2>
+<div class="tbl"><table>
+  <tr><th>Tiêu chí</th><th>Đạt khi</th><th>Điểm</th></tr>
+  <tr><td>Phân loại đúng</td><td>≥ 16/20 khớp đáp án (xem buổi Chủ nhật)</td><td>/4</td></tr>
+  <tr><td>Lý do</td><td>Mỗi lý do dẫn đúng định nghĩa §2.3 hoặc §2.5</td><td>/2</td></tr>
+  <tr><td>Stakeholder list</td><td>≥ 10 người, có cả bên ngoài (supplier, regulator, customer)</td><td>/2</td></tr>
+  <tr><td>Matrix + RACI</td><td>Cả 4 ô có người và cách gắn kết; RACI có đúng 1 A</td><td>/2</td></tr>
+</table></div>
+
+<section class="sum">
+  <h2>🧭 Tổng kết buổi học</h2>
+  <ol>
+    <li><span>Một bộ yêu cầu thật luôn lẫn đủ 4 loại và cả design: phân loại giúp biết cái nào cần hỏi “tại sao”, cái nào cần đo, cái nào chỉ tạm thời.</span></li>
+    <li><span>Stakeholder list đầy đủ (kể cả bên ngoài) là cách chống bỏ sót requirement.</span></li>
+  </ol>
+</section>
+<p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.3–2.5 (tr.28–32), §10.43 (tr.290–294). Tình huống và rubric do AI biên soạn.</p>

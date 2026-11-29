@@ -1,0 +1,46 @@
+<div data-lx="W02-D3" hidden></div>
+<section class="banner" style="background:linear-gradient(135deg,#0f2a44,#e08a1e)">
+  <h2>Luyện đề tuần 2 · §2.3–2.5 và §10.43</h2>
+  <div>Buổi 3: quiz 20 câu trong 25 phút. Nội dung tuần này rất hay ra đề dạng “đây là loại yêu cầu nào” và “ai là stakeholder nào”, nên ôn bảng dưới trước khi làm.</div>
+  <div class="chips"><span>Quiz 20 câu / 25'</span><span>Phạm vi: §2.3, 2.4, 2.5, 10.43 + tuần 1</span><span>Mục tiêu ≥ 70%</span></div>
+  <div class="timeline" aria-label="Phân bổ thời gian">
+    <span style="flex:25;background:#e08a1e">Quiz 25'</span><span style="flex:50;background:#3a6fd8">Chấm &amp; giải thích 50'</span><span style="flex:30;background:#13998a">Đọc lại BABOK 30'</span><span style="flex:15;background:#6b7785">Error log</span>
+  </div>
+</section>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">1</span>Bảng ôn 5 phút</h2>
+<div class="tbl"><table>
+  <tr><th>Dấu hiệu trong câu</th><th>Thường là</th></tr>
+  <tr><td>goal, objective, outcome, tăng/giảm x% cho tổ chức</td><td><b>Business requirement</b></td></tr>
+  <tr><td>“nhân viên X cần…”, nhu cầu của một nhóm stakeholder</td><td><b>Stakeholder requirement</b></td></tr>
+  <tr><td>“hệ thống phải cho phép / tính / lưu / gửi…”</td><td><b>Functional</b></td></tr>
+  <tr><td>thời gian phản hồi, bảo mật, khả dụng 99.9%, dễ dùng, đa ngôn ngữ</td><td><b>Non-functional</b></td></tr>
+  <tr><td>migration, conversion, training, chạy song song, cutover</td><td><b>Transition</b></td></tr>
+  <tr><td>mock-up, wireframe, sketch, prototype, process model</td><td><b>Design</b></td></tr>
+  <tr><td>cấp ngân sách, phê duyệt phạm vi sáng kiến</td><td><b>Sponsor</b></td></tr>
+  <tr><td>áp đặt tiêu chuẩn, kiểm toán, pháp luật</td><td><b>Regulator</b></td></tr>
+  <tr><td>RACI: chỉ một người, ra quyết định</td><td><b>Accountable</b></td></tr>
+</table></div>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">2</span>3 câu mẫu có lời giải</h2>
+<p class="small">Câu hỏi do AI biên soạn, không phải đề IIBA.</p>
+<details class="q"><summary>Mẫu 1. Một công ty bảo hiểm thay hệ thống quản lý hợp đồng. Yêu cầu: “Tất cả 1,2 triệu hợp đồng đang hiệu lực phải được chuyển sang hệ thống mới trước ngày cutover, kèm báo cáo đối soát số lượng.” Đây là loại yêu cầu nào?<br>A. Business · B. Stakeholder · C. Non-functional · D. Transition</summary><div class="a"><span class="ans">D</span> Data conversion chỉ cần trong lúc chuyển đổi, sau cutover không còn cần (§2.3, VI tr.28). Bẫy: C vì có “phải trước ngày…” nghe như điều kiện chất lượng.</div></details>
+<details class="q"><summary>Mẫu 2. BA làm stakeholder map. Trưởng phòng pháp chế có quyền chặn go-live nếu không tuân thủ, nhưng công việc hằng ngày của họ gần như không đổi. BA nên xử lý nhóm này thế nào?<br>A. Làm việc chặt chẽ hằng tuần · B. Đảm bảo họ luôn hài lòng, tham vấn ý kiến · C. Chỉ thông báo qua email chung · D. Không cần đưa vào danh sách</summary><div class="a"><span class="ans">B</span> Ảnh hưởng cao, tác động thấp → keep satisfied: tham vấn và thu hút sự quan tâm (Hình 10.43.1, VI tr.291).</div></details>
+<details class="q"><summary>Mẫu 3. Sponsor gửi BA một prototype màn hình và nói “làm đúng như thế này”. BA nên làm gì TRƯỚC?<br>A. Chuyển ngay cho dev · B. Hỏi tại sao các thành phần của prototype cần thiết để hiểu need phía sau · C. Từ chối vì sponsor không phải BA · D. Viết test case từ prototype</summary><div class="a"><span class="ans">B</span> Prototype là design. §2.5: BA luôn hỏi “Tại sao?” để chuyển đề xuất của stakeholder thành requirement/design gắn với giá trị (VI tr.31).</div></details>
+
+<h2><span class="sec-no" style="--sc:#e08a1e">3</span>Làm quiz và error log</h2>
+<ol>
+  <li>Bấm <b>“Mở phòng thi cho buổi này”</b>, chọn quiz 20 câu, 25 phút.</li>
+  <li>Với mỗi câu sai, ghi: câu · mình chọn / đúng · loại lỗi (K, R, T, J như tuần 1) · § BABOK · câu then chốt.</li>
+  <li>So sánh với tuần 1: loại lỗi nào giảm, loại nào tăng?</li>
+</ol>
+
+<section class="sum">
+  <h2>🧭 Tổng kết buổi học</h2>
+  <ol>
+    <li><span>Phân loại yêu cầu bằng “dấu hiệu” trong câu, nhưng luôn kiểm lại bằng định nghĩa §2.3.</span></li>
+    <li><span>Stakeholder matrix: quyết định cách gắn kết theo influence × impact.</span></li>
+    <li><span>Gặp giải pháp có sẵn (prototype, “làm như thế này”) → hỏi “Tại sao?” trước.</span></li>
+  </ol>
+</section>
+<p class="src">Nguồn: BABOK® Guide v3, bản tiếng Việt, §2.3–2.5 (tr.28–32), §10.43 (tr.290–294). Câu hỏi mẫu do AI biên soạn, không phải đề IIBA.</p>
