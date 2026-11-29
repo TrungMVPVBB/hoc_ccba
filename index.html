@@ -627,16 +627,117 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 
 </style>
 
+<style id="ui-v2">
+/* ===== UI v2: left sidebar, bright view headers, prominent headings, plan-first lessons ===== */
+:root{--side-w:232px;--hdr-1:#0f2a44;--hdr-2:#2b4c7e}
+body{background:#f2f5fa}
+.appbar{position:fixed;top:0;bottom:0;left:0;width:var(--side-w);box-shadow:none;border-right:1px solid #0b2036;background:linear-gradient(180deg,#0f2a44 0%,#14365a 100%);overflow-y:auto}
+.appbar .inner{flex-direction:column;align-items:stretch;gap:6px;height:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 14px 16px;max-width:none;margin:0}
+.logo{padding:4px 6px 18px;gap:11px}
+.logo .lm{width:40px;height:40px;border-radius:11px;font-size:11.5px;box-shadow:0 4px 12px rgba(217,102,31,.45)}
+.logo b{font-size:17px;display:grid;line-height:1.15}
+.logo b small{font-size:11.5px;font-weight:500;color:var(--on-navy-muted)}
+.tabs{flex-direction:column;gap:3px;overflow:visible;flex:none}
+.navlab{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7f97b2;padding:14px 12px 6px}
+.navlab:first-child{padding-top:2px}
+.tabs a{font-size:15px;padding:11px 12px;border-radius:10px;gap:12px}
+.tabs a svg{width:19px;height:19px}
+.tabs a[aria-current="page"]{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(217,102,31,.35)}
+.tabs a[aria-current="page"] svg{stroke:#fff}
+.sync{margin-top:auto;background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;white-space:normal;line-height:1.35}
+body:not(:has(#appbar[hidden])){padding-left:var(--side-w)}
+body::before{display:none}
+.actionbar{left:var(--side-w)}
+body:has(#appbar[hidden]) .actionbar{left:0}
+/* view headers */
+.vhero{background:transparent;color:var(--ink);padding:22px 28px 0}
+@media (min-width:821px){.wrap{padding-left:28px;padding-right:28px}.vhero .inner.wrap{padding:26px 30px 28px}}
+.vhero .inner{background:linear-gradient(120deg,var(--hdr-1),var(--hdr-2));color:#fff;border-radius:18px;padding:24px 28px 26px;box-shadow:0 10px 28px rgba(15,42,68,.18);position:relative;overflow:hidden;max-width:1060px}
+.vhero .inner::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.vhero .eyebrow{color:rgba(255,255,255,.78)}
+.vhero h1{font-size:clamp(26px,3.6vw,36px)}
+.vhero p{color:rgba(255,255,255,.85);font-size:15.5px}
+#v-today{--hdr-1:#0f2a44;--hdr-2:#2f62c9}
+#v-schedule{--hdr-1:#0b5e57;--hdr-2:#18a593}
+#v-roadmap{--hdr-1:#4a2a8a;--hdr-2:#8656c9}
+#v-progress{--hdr-1:#145c36;--hdr-2:#2f9a5c}
+.vbody{padding-top:22px}
+/* headings stand out */
+.sec-h h2,.cal-head h2,.panel > h2,.mdetail .panel h2{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}
+.sec-h h2::before,.cal-head h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--accent);flex:none}
+.lcard h3,.detail h3{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2)}
+.next .body h3{font-size:21px;font-weight:800}
+.gate h3{font-size:19px;font-weight:800}
+/* start-date card */
+.startc{background:var(--page);border:2px solid var(--accent);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.startc .l{padding:20px 22px;display:grid;gap:12px;align-content:start}
+.startc .l h2{font-size:20px;font-weight:800}
+.startc .opts2{display:flex;flex-wrap:wrap;gap:8px}
+.startc .opts2 button{border:1.5px solid var(--line);background:var(--page);border-radius:12px;padding:9px 14px;text-align:left;display:grid;gap:1px;font-size:13px;color:var(--muted)}
+.startc .opts2 button b{font-size:14.5px;color:var(--ink)}
+.startc .opts2 button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.startc .opts2 button[aria-pressed="true"] b{color:#a24510}
+.startc .pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.startc .pick input{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.startc .r{background:linear-gradient(160deg,#fff4ea,#eef4ff);padding:20px 22px;display:grid;gap:10px;align-content:start;border-left:1px solid var(--line-soft)}
+.mile{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center}
+.mile i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:#fff;box-shadow:0 1px 3px rgba(15,42,68,.12)}
+.mile span{font-size:12.5px;color:var(--muted);display:block}
+.mile b{font-size:15.5px;font-variant-numeric:tabular-nums}
+/* lesson plan first */
+.plan2{background:var(--page);border:2px solid var(--c,var(--link));border-radius:16px;overflow:hidden}
+.plan2 .ph{background:color-mix(in srgb,var(--c,var(--link)) 10%,var(--page));padding:14px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.plan2 .ph h2{font-size:19px;font-weight:800}
+.plan2 .pb{padding:14px 18px 18px;display:grid;gap:14px}
+.ptl{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px}
+.ptl i{display:block;background:var(--sc)}
+.psteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.psteps li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--sc) 7%,var(--page));border-left:5px solid var(--sc)}
+.psteps .tm{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--muted);padding-top:2px}
+.psteps b{font-size:15.5px;display:block;line-height:1.35}
+.psteps .ds{font-size:13.5px;color:var(--muted);line-height:1.45}
+.psteps .mn{font-family:var(--f-mono);font-size:12px;font-weight:700;color:#fff;background:var(--sc);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.psteps .chips{margin-top:5px}
+.pgoal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.pgoal > div{border-radius:12px;padding:10px 12px;background:var(--ground);font-size:13.5px;line-height:1.45;display:grid;gap:4px;align-content:start}
+.pgoal > div > b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2)}
+.pgoal ul{margin:0;padding-left:18px}
+#lsBodyT{display:none!important}
+.plan-more{background:var(--page);border:1px solid var(--line);border-radius:12px}
+.plan-more > summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--link)}
+.plan-more .lcontent{border:0;border-top:1px solid var(--line-soft);border-radius:0 0 12px 12px}
+.lx-title{font-size:15px;color:var(--navy-2);margin-top:6px}
+.lhero .meta{font-size:15px}
+@media (max-width:980px){.startc{grid-template-columns:minmax(0,1fr)}.startc .r{border-left:0;border-top:1px solid var(--line-soft)}}
+/* phones & small tablets: sidebar becomes a bottom tab bar */
+@media (max-width:820px){
+  .appbar{top:auto;bottom:0;right:0;width:auto;height:auto;border-right:0;border-top:1px solid #0b2036;overflow:visible;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .appbar .inner{flex-direction:row;height:auto;padding:6px 6px}
+  .logo,.sync,.navlab{display:none}
+  .tabs{flex-direction:row;flex:1;gap:2px;justify-content:space-between}
+  .tabs a{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:11.5px;border-radius:10px;justify-content:center}
+  .tabs a svg{display:block!important;width:20px;height:20px}
+  body:not(:has(#appbar[hidden])){padding-left:0;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .actionbar{left:0;bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  body:has(#appbar[hidden]) .actionbar{bottom:0}
+  .vhero{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .vhero{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
+  .vhero .inner.wrap{border-radius:16px;padding:18px 18px 20px}
+  .psteps li{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:9px 10px}
+  .psteps .tm{font-size:11px}
+}
+</style>
 
 <header class="appbar" id="appbar">
-  <div class="inner wrap" style="max-width:1092px;margin:0 auto">
-    <a class="logo" href="#today"><span class="lm">CCBA</span><b>Học CCBA</b></a>
-    <nav class="tabs" aria-label="Mục chính">
-      <a href="#today" data-tab="today"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>Hôm nay</a>
-      <a href="#schedule" data-tab="schedule"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg>Lịch học</a>
-      <a href="#roadmap" data-tab="roadmap"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5l4-2 5 2 4-2v11l-4 2-5-2-4 2z"/><path d="M5.5 1.5v11M10.5 3.5v11"/></svg>Lộ trình</a>
-      <a href="#exam" data-tab="exam"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg>Phòng thi</a>
-      <a href="#progress" data-tab="progress"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 14.5h13M3.5 12V8M7 12V4.5M10.5 12V7M14 12V2.5"/></svg>Tiến độ</a>
+  <div class="inner">
+    <a class="logo" href="#today"><span class="lm">CCBA</span><b>Học CCBA<small>cùng BABOK v3</small></b></a>
+    <nav class="tabs" aria-label="Mục chính"><span class="navlab">Học tập</span>
+      <a href="#today" data-tab="today"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><span>Hôm nay</span></a>
+      <a href="#schedule" data-tab="schedule"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="13" height="12" rx="2"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg><span>Lịch học</span></a>
+      <a href="#roadmap" data-tab="roadmap"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5l4-2 5 2 4-2v11l-4 2-5-2-4 2z"/><path d="M5.5 1.5v11M10.5 3.5v11"/></svg><span>Lộ trình</span></a>
+      <span class="navlab">Luyện thi</span>
+      <a href="#exam" data-tab="exam"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg><span>Phòng thi</span></a>
+      <a href="#progress" data-tab="progress"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 14.5h13M3.5 12V8M7 12V4.5M10.5 12V7M14 12V2.5"/></svg><span>Tiến độ</span></a>
     </nav>
     <span class="sync" id="sync" title="Nơi lưu tiến độ"><i></i><span id="syncText">Lưu trên trình duyệt này</span></span>
   </div>
@@ -646,6 +747,7 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 <section id="v-today" class="view" hidden>
   <div class="vhero"><div class="inner wrap"><div class="eyebrow" id="tdDate"></div><h1 id="tdTitle"></h1><p id="tdSub"></p></div></div>
   <div class="vbody wrap"><div class="inner">
+    <div id="tdStart"></div>
     <div id="tdGate"></div>
     <div id="tdOverdue"></div>
     <div class="today-grid">
@@ -659,7 +761,7 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 
 <!-- ================= SCHEDULE ================= -->
 <section id="v-schedule" class="view" hidden>
-  <div class="vhero"><div class="inner wrap"><div class="eyebrow">Lịch học · Thứ 2, 3, 5, 6, Chủ nhật · 21:00–23:00</div><h1>Lịch học của bạn</h1><p>Bận một ngày thì đánh dấu nghỉ: buổi đó và mọi buổi sau tự lùi sang khung học kế tiếp, vẫn đúng thứ tự lộ trình. Muốn học bù vào Thứ 4 hay Thứ 7 thì thêm ngày học bù.</p></div></div>
+  <div class="vhero"><div class="inner wrap"><div class="eyebrow">Lịch học · Thứ 2, 3, 5, 6, Chủ nhật · 21:00–23:00</div><h1>Lịch học của bạn</h1><p>Bận thì đánh dấu nghỉ, các buổi sau tự lùi. Muốn học thêm thì thêm ngày học bù.</p></div></div>
   <div class="vbody wrap"><div class="inner">
     <div class="cal-head"><h2 id="calTitle"></h2><div class="row"><div class="legend2" id="calLegend"></div><div class="monthnav"><button type="button" id="calPrev" aria-label="Tháng trước">‹</button><button type="button" id="calToday" style="width:auto;padding:0 12px;font-size:13px;font-weight:600">Hôm nay</button><button type="button" id="calNext" aria-label="Tháng sau">›</button></div></div></div>
     <div class="sched-grid">
@@ -672,9 +774,9 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
           <div class="row"><input type="date" id="offIn" aria-label="Thêm ngày nghỉ" style="flex:1;min-width:0;font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px"><button class="btn-ghost" type="button" id="offAdd">Thêm ngày nghỉ</button></div>
           <div class="field"><span>Ngày học bù</span><div class="chiplist" id="mkList"></div></div>
           <div class="row"><input type="date" id="mkIn" aria-label="Thêm ngày học bù" style="flex:1;min-width:0;font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px"><button class="btn-ghost" type="button" id="mkAdd">Thêm ngày học bù</button></div>
-          <div class="field"><span>Ngày bắt đầu (Thứ 2 tuần 1)</span><input type="date" id="startIn"></div>
+          <div class="field"><span>Ngày bắt đầu học</span><input type="date" id="startIn"></div>
           <p class="small" style="margin:0" id="endInfo"></p>
-          <p class="small" style="margin:0">Google Calendar vẫn nhắc theo lịch cố định hằng tuần. Ngày học bù chưa có nhắc trên Calendar.</p>
+          <p class="small" style="margin:0">Ngày học bù chưa có nhắc trên Google Calendar.</p>
         </div>
       </aside>
     </div>
@@ -683,7 +785,7 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 
 <!-- ================= ROADMAP ================= -->
 <section id="v-roadmap" class="view" hidden>
-  <div class="vhero"><div class="inner wrap"><div class="eyebrow" id="rmEyebrow">Lộ trình 12 tháng · 52 tuần · 260 buổi</div><h1>Lộ trình bám theo BABOK v3</h1><p>Mỗi tháng là một chương BABOK, màu theo Knowledge Area. Chọn tháng để xem các tuần, chọn tuần để xem từng buổi học.</p></div></div>
+  <div class="vhero"><div class="inner wrap"><div class="eyebrow" id="rmEyebrow">Lộ trình 12 tháng · 52 tuần · 260 buổi</div><h1>Lộ trình bám theo BABOK v3</h1><p>Mỗi tháng một chương BABOK. Chọn tháng, rồi chọn tuần để xem từng buổi.</p></div></div>
   <div class="vbody wrap"><div class="inner">
     <div class="months" id="rmMonths"></div>
     <div class="mdetail" id="rmDetail"></div>
@@ -696,11 +798,12 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
   <div class="vbody wrap"><div class="inner">
     <div class="lgrid">
       <div style="display:grid;gap:14px;min-width:0">
-        <div class="lcard" id="lsObj"></div>
+        <section class="plan2" id="lsPlan"></section>
+        <div class="lcard" id="lsObj" hidden></div>
         <div class="lx-title" id="lsLecT" hidden>📘 Bài giảng</div>
         <article class="lx" id="lsLec" hidden></article>
         <div class="lx-title" id="lsBodyT" hidden>🗓 Kế hoạch buổi học</div>
-        <article class="lcontent" id="lsBody"></article>
+        <details class="plan-more" id="lsMore"><summary>📋 Hướng dẫn chi tiết từng bước</summary><article class="lcontent" id="lsBody"></article></details>
         <div class="lnav" id="lsNav"></div>
       </div>
       <aside class="side" id="lsSide"></aside>
@@ -710,12 +813,12 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 
 <!-- ================= PROGRESS ================= -->
 <section id="v-progress" class="view" hidden>
-  <div class="vhero"><div class="inner wrap"><div class="eyebrow">Tiến độ</div><h1>Bạn đã đi được bao xa</h1><p>Buổi học đã hoàn thành, giờ học theo tháng và kết quả các bài thi trong phòng thi.</p></div></div>
+  <div class="vhero"><div class="inner wrap"><div class="eyebrow">Tiến độ</div><h1>Bạn đã đi được bao xa</h1><p>Buổi đã học, giờ học và điểm thi.</p></div></div>
   <div class="vbody wrap"><div class="inner">
     <div class="kpis" id="pgTiles"></div>
     <section class="panel sec" id="bkPanel" style="border:1.5px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--page) 60%)">
       <div class="sec-h"><h2>💾 Sao lưu tiến độ</h2><span id="bkInfo"></span></div>
-      <p class="small" style="margin:0">Tiến độ được lưu ngay trong trình duyệt này. Để không mất dữ liệu khi đổi máy, đổi trình duyệt hoặc xoá lịch sử duyệt web, hãy tải file sao lưu mỗi tuần (ví dụ tối Chủ nhật) và lưu vào Google Drive. Trên máy khác, mở trang này rồi bấm “Khôi phục từ file”.</p>
+      <p class="small" style="margin:0">Tiến độ chỉ lưu trong trình duyệt này. Mỗi tối Chủ nhật tải file sao lưu và cất vào Google Drive. Sang máy khác thì bấm “Khôi phục từ file”.</p>
       <div class="row"><button type="button" class="btn-primary" id="bkSave">Tải file sao lưu</button><button type="button" class="btn-ghost" id="bkLoad">Khôi phục từ file</button><input type="file" id="bkFile" accept=".json,application/json" hidden><span class="small" id="bkMsg" role="status"></span></div>
     </section>
     <div class="two">
@@ -735,7 +838,7 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
       <div>
         <div class="eyebrow">AI BA Instructor · IIBA CCBA® practice</div>
         <h1>Phòng thi thử <em>CCBA</em></h1>
-        <p class="lede">Luyện trong giao diện mô phỏng màn hình thi máy tính của IIBA: mỗi câu một trang, bấm Answer để lưu, gắn cờ, sửa đáp án và kết thúc bằng End Test.</p>
+        <p class="lede">Giống máy thi IIBA: mỗi câu một trang, bấm Answer để lưu, gắn cờ, End Test để nộp.</p>
       </div>
       <div class="stats" id="heroStats"></div>
       <div class="bp">
@@ -1322,9 +1425,9 @@ window.addEventListener("hashchange",route);
 /* ---- shared bits ---- */
 function sessCard(s,big){
   const w=CUR.weeks[s.wk-1],d=SCHED[s.id],stt=statusOf(s.id);
-  const codes=w.codes.slice(0,8).map(c=>`<span class="bchip">§${esc(c)}</span>`).join("");
+  const codes=w.codes.slice(0,6).map(c=>`<span class="bchip">§${esc(c)}</span>`).join("");
   return `<div class="next" style="--c:${tc(s.type)}"><div class="band"><div><b>${s.id}</b> · ${TYPE_LABEL[s.type]||s.type}</div><span>${d?WD[parse(d).getDay()]+" "+vnDate(d):""} · ${s.type==="MOCK"?"3 giờ liền":s.min===120?"21:00–23:00":"21:00–22:00"} · ${s.min} phút</span></div>
-  <div class="body"><span class="small">Tuần ${s.wk} · Tháng ${s.mo} · ${esc(CUR.months[s.mo-1].title)}</span><h3>${esc(w.title)}</h3><div>${esc(s.objs[0])}</div>${codes?`<div class="chips">${codes}</div>`:""}
+  <div class="body"><span class="small">Tuần ${s.wk} · Tháng ${s.mo}</span><h3>${esc(w.title)}</h3><div>${esc(s.objs[0])}</div>${codes?`<div class="chips">${codes}</div>`:""}
   <div class="row"><a class="btn-primary" href="${lessonHash(s.id)}">Mở bài học</a>${stt==="done"?`<button class="btn-ghost" type="button" data-undone="${s.id}">Bỏ đánh dấu</button>`:`<button class="btn-done" type="button" data-done="${s.id}">✓ Đã học xong</button><button class="btn-ghost" type="button" data-move="${s.id}">Dời buổi này</button>`}</div>
   <div class="confirm" id="mv-${s.id}" hidden><span>Dời <b>${s.id}</b> khỏi ngày ${d?vnDate(d):""}? Buổi này và mọi buổi sau lùi sang khung học kế tiếp.</span><div class="row"><button class="btn-primary" type="button" data-move-yes="${s.id}">Dời lịch</button><button class="btn-ghost" type="button" data-move-no="${s.id}">Giữ nguyên</button></div></div></div></div>`;
 }
@@ -1337,17 +1440,70 @@ function bindActs(root){
 }
 function tile(v,l,m){return `<div class="tile"><b>${v}</b><span>${l}</span>${m==null?"":`<div class="meter"><i style="width:${Math.min(100,m)}%"></i></div>`}</div>`}
 
+
+/* ---- start date: choose when to begin, preview milestones ---- */
+function schedFrom(start){const out={},slots=new Set(CUR.slots),off=new Set(P.daysOff),mk=new Set(P.makeups);let d=parse(start),i=0,g=0;while(i<SESS.length&&g<3000){const s=ymd(d);if(!off.has(s)&&(slots.has(d.getDay())||mk.has(s))){out[SESS[i].id]=s;i++}d=addDays(d,1);g++}return out}
+function startOptions(){
+  const now=new Date(),t=todayS(),slots=new Set(CUR.slots),opts=[];
+  let d=parse(t);if(now.getHours()>=21||!slots.has(d.getDay()))d=addDays(d,1);
+  while(!slots.has(d.getDay()))d=addDays(d,1);
+  opts.push(["Sớm nhất",ymd(d)]);
+  let m=addDays(parse(t),1);while(m.getDay()!==1)m=addDays(m,1);
+  if(ymd(m)!==opts[0][1])opts.push(["Thứ 2 tới",ymd(m)]);
+  const m2=addDays(m,7);opts.push(["Thứ 2 tuần sau nữa",ymd(m2)]);
+  return opts;
+}
+function renderStart(){
+  const el=$("tdStart");if(!el)return;
+  const started=doneCount()>0&&todayS()>=P.start;if(started){el.innerHTML="";return}
+  const first=SCHED[SESS[0].id],mock=SESS.find(s=>s.type==="MOCK"),weeks=Math.round((parse(END)-parse(first))/864e5/7);
+  const opts=startOptions().map(([l,v])=>`<button type="button" data-start="${v}" aria-pressed="${P.start===v}"><b>${WD[parse(v).getDay()]} ${vnDate(v).slice(0,5)}</b>${l}</button>`).join("");
+  el.innerHTML=`<div class="startc"><div class="l"><span class="eyebrow" style="color:var(--accent)">Bước 1 · Chọn ngày bắt đầu</span><h2>Khi nào bạn bắt đầu học?</h2><div class="opts2">${opts}</div><label class="pick">Hoặc chọn ngày khác <input type="date" id="tdStartIn" value="${P.start}"></label></div>
+  <div class="r"><div class="mile"><i>🚀</i><div><span>Buổi đầu tiên</span><b>${WD[parse(first).getDay()]} ${vnDate(first)} · 21:00</b></div></div>
+  ${mock?`<div class="mile"><i>📝</i><div><span>Thi thử đầu tiên (${mock.id})</span><b>${vnDate(SCHED[mock.id])}</b></div></div>`:""}
+  <div class="mile"><i>🏁</i><div><span>Học xong lộ trình</span><b>${vnDate(END)}</b></div></div>
+  <div class="mile"><i>⏱</i><div><span>Tổng thời gian</span><b>${SESS.length} buổi · khoảng ${weeks} tuần</b></div></div></div></div>`;
+  el.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{P.start=b.dataset.start;savePlan()});
+  $("tdStartIn").onchange=e=>{if(e.target.value){P.start=e.target.value;savePlan()}};
+}
+
+/* ---- lesson plan: steps parsed from the session text, shown first and short ---- */
+const STEP_C=["#3a6fd8","#13998a","#e08a1e","#8656c9","#d3486a","#5f8a1f"];
+function shortTxt(s){s=s.replace(/`[^`]*`/g,"").replace(/\b(?:study-planner|learning-[a-z-]+|ccba-[a-z-]+|babok-[a-z-]+|ba-[a-z]+-[a-z-]+)\s*:?\s*/g,"").replace(/\([^)]*(?:_|skill|lesson_id|exam_type|learning-|babok-|ccba-|ba-)[^)]*\)/g,"").replace(/\*+/g,"").replace(/\(\s*(?:,[^)]*)?\)/g,"").replace(/\s+([,.;:])/g,"$1").replace(/^[\s—–:,.\-]+/,"").replace(/\s{2,}/g," ").trim();if(s.length>120)s=s.slice(0,120).replace(/\s+\S*$/,"")+"…";return s}
+function planSteps(body){const out=[];(body||"").split("\n").forEach(l=>{const m=l.match(/^\d+\.\s+\*\*(.+?)\s*\((\d+)['’]\)\*\*\s*(.*)$/);if(m){out.push({t:m[1].trim(),min:+m[2],d:shortTxt(m[3]),refs:[]});return}const r=l.match(/^\s+-\s+\*\*§([\d.]+)/);if(r&&out.length)out[out.length-1].refs.push(r[1])});return out}
+function planStepsInline(body){
+  const txt=(body||"").replace(/^\*\*[^*]+\*\*\s*[—–-]\s*/,"").split(/Chủ đề tham chiếu/)[0].replace(/\n/g," ");
+  const out=[];txt.split(/\s(?=\d+\.\s)/).forEach(pc=>{if(!/^\d+\.\s/.test(pc))return;(t0=>(t0.match(/\d+['’]/g)||[]).length>1?t0.split(/\s\+\s/):[t0])(pc.replace(/^\d+\.\s+/,"")).forEach(sp=>{
+    const mm=[...sp.matchAll(/(\d+)['’]/g)],min=mm.length?+mm[mm.length-1][1]:0;
+    let t=sp.replace(/\s*\(\d+['’]\)/g,"").replace(/\/\d+['’]/,"").replace(/,\s*\d+['’]\)/,")").replace(/\.\s*$/,"");t=shortTxt(t);if(t.length>95)t=t.slice(0,95).replace(/\s+\S*$/,"")+"…";
+    if(t)out.push({t:t.charAt(0).toUpperCase()+t.slice(1),min,d:"",refs:[]})})});
+  return out}
+function mockSteps(s){const m=(s.body||"").match(/(\d+)\s*câu\/(\d+)\s*phút/),q=m?+m[1]:(CUR.weeks[s.wk-1].quiz[0]||130),ex=m?+m[2]:Math.min(180,s.min);
+  const out=[{t:`Thi thử ${q} câu trong phòng thi`,min:ex,d:"Phòng yên tĩnh, không tài liệu, bấm giờ như thi thật.",refs:[]}];
+  if(s.min-ex>0)out.push({t:"Phân tích câu sai",min:s.min-ex,d:"Mở lại § BABOK cho từng câu sai, ghi nguyên nhân.",refs:[]});return out}
+function renderPlan(s){
+  let steps=planSteps(s.body);if(!steps.length)steps=s.type==="MOCK"?mockSteps(s):planStepsInline(s.body);const c=tc(s.type),mock=s.type==="MOCK";let t=21*60;
+  const hm=x=>`${pad(Math.floor(x/60)%24)}:${pad(x%60)}`;
+  const tot=steps.reduce((a,x)=>a+x.min,0)||1;
+  $("lsPlan").style.setProperty("--c",c);
+  $("lsPlan").innerHTML=`<div class="ph"><h2>🗓 Kế hoạch buổi học</h2><span class="tpill" style="--c:${c}">${s.min} phút${mock?"":" · "+hm(t)+"–"+hm(t+s.min)}</span></div><div class="pb">
+  ${steps.length?`<div class="ptl">${steps.map((x,i)=>`<i style="--sc:${STEP_C[i%6]};flex:${x.min}"></i>`).join("")}</div>
+  <ol class="psteps">${steps.map((x,i)=>{const a=t;t+=x.min;return `<li style="--sc:${STEP_C[i%6]}"><span class="tm">${mock?"Bước "+(i+1):hm(a)}</span><div><b>${esc(x.t)}</b>${x.d?`<div class="ds">${esc(x.d)}</div>`:""}${x.refs.length?`<div class="chips">${x.refs.map(r=>`<span class="bchip">§${esc(r)}</span>`).join("")}</div>`:""}</div><span class="mn">${x.min?x.min+"'":"nếu cần"}</span></li>`}).join("")}</ol>`:""}
+  <div class="pgoal"><div><b>🎯 Mục tiêu</b><ul>${s.objs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div><div><b>✅ Hoàn thành khi</b><span>${esc(s.crit)}</span></div><div><b>📦 Sản phẩm</b><span>${esc(s.out)}</span></div></div></div>`;
+  $("lsMore").open=!steps.length;
+}
+
 /* ---- TODAY ---- */
 function renderToday(){
   const t=todayS(),now=new Date(),n=nextSession(),dc=doneCount();
   $("tdDate").textContent=`${WD[now.getDay()]}, ${vnDate(t)}`;
   const todays=BYDATE[t]?BYID[BYDATE[t]]:null;
-  if(t<P.start){const days=Math.round((parse(P.start)-parse(t))/864e5);$("tdTitle").textContent=`Còn ${days} ngày nữa là vào tuần 1`;$("tdSub").textContent=`Buổi đầu tiên: ${WD[parse(P.start).getDay()]} ${vnDate(P.start)}, 21:00. Trước đó hãy hoàn tất Placement Test và Eligibility Audit.`}
+  if(t<P.start){const days=Math.round((parse(P.start)-parse(t))/864e5);$("tdTitle").textContent=`Còn ${days} ngày nữa là bắt đầu`;$("tdSub").textContent=`Buổi đầu: ${WD[parse(SCHED[SESS[0].id]).getDay()]} ${vnDate(SCHED[SESS[0].id])} · 21:00`}
   else if(todays&&st(todays.id)!=="done"){$("tdTitle").textContent=`Tối nay 21:00: ${todays.id} · ${TYPE_LABEL[todays.type]}`;$("tdSub").textContent=CUR.weeks[todays.wk-1].title}
   else if(todays){$("tdTitle").textContent="Hôm nay bạn đã học xong";$("tdSub").textContent=n?`Buổi tiếp theo: ${vnShort(SCHED[n.id])}, ${n.id}.`:""}
   else{$("tdTitle").textContent="Hôm nay không có buổi học";$("tdSub").textContent=n?`Buổi tiếp theo: ${WD[parse(SCHED[n.id]).getDay()]} ${vnDate(SCHED[n.id])}, ${n.id} · ${TYPE_LABEL[n.type]}.`:"Bạn đã đi hết lộ trình."}
   const placed=getHist().some(r=>r.attempt&&r.attempt.mode==="placement");
-  $("tdGate").innerHTML=placed?"":`<div class="gate"><span class="eyebrow" style="color:var(--accent)">Gate G0 · trước tuần 1</span><h3>Làm Placement Test 30 câu trong phòng thi</h3><span class="small">Kết quả dùng để cá nhân hóa lộ trình. Gắn cờ những câu bạn đoán, rồi dán mã kết quả vào thread học.</span><div class="row"><button class="btn-primary" type="button" id="goPlacement">Vào làm Placement Test</button></div></div>`;
+  $("tdGate").innerHTML=placed?"":`<div class="gate"><span class="eyebrow" style="color:var(--accent)">Bước 2 · Trước buổi đầu</span><h3>Làm Placement Test (30 câu, 45 phút)</h3><span class="small">Để Claude chỉnh lộ trình theo điểm mạnh, yếu của bạn.</span><div class="row"><button class="btn-primary" type="button" id="goPlacement">Vào làm Placement Test</button></div></div>`;
   if(!placed)$("goPlacement").onclick=()=>{selected="placement";location.hash="exam"};
   const late=SESS.filter(s=>statusOf(s.id)==="late");
   $("tdOverdue").innerHTML=late.length?`<div class="overdue"><b>${late.length} buổi đã qua ngày mà chưa đánh dấu</b>${late.slice(0,4).map(s=>`<div class="row"><span><span class="bchip">${s.id}</span> ${vnShort(SCHED[s.id])} · ${TYPE_LABEL[s.type]}</span><span class="row"><button class="btn-done" type="button" data-done="${s.id}" style="padding:7px 12px">Đã học</button><button class="btn-ghost" type="button" data-move-yes="${s.id}">Dời lịch</button></span></div>`).join("")}<span class="small">“Dời lịch” đánh dấu ngày đó là ngày nghỉ, buổi này và các buổi sau lùi lại theo thứ tự.</span></div>`:"";
@@ -1358,6 +1514,7 @@ function renderToday(){
   $("tdWeek").innerHTML=CUR.weeks[wk-1].sessions.map(s=>{const id=s.id,stt=statusOf(id),d=SCHED[id];return `<a class="ws${stt==="done"?" is-done":""}" style="--c:${tc(s.type)}" href="${lessonHash(id)}"><span class="dt">${d?vnShort(d):""}</span><span class="id">D${s.d}</span><span class="ty">${TYPE_LABEL[s.type]}</span><span class="small tx2">${esc(s.objs[0]).slice(0,70)}</span>${stt==="done"?'<span class="ok"></span>':stt==="late"?'<span class="spill late" style="justify-self:start">Quá hạn</span>':""}</a>`}).join("");
   const up=SESS.filter(s=>st(s.id)!=="done"&&SCHED[s.id]>=t).slice(1,7);
   $("tdUp").innerHTML=up.map(s=>`<a class="uprow" href="${lessonHash(s.id)}"><span class="dt">${vnShort(SCHED[s.id])}</span><span class="id">${s.id}</span><span class="tx">${esc(CUR.weeks[s.wk-1].title)}</span><span class="tpill" style="--c:${tc(s.type)}">${TYPE_LABEL[s.type]}</span></a>`).join("")||`<div class="uprow"><span class="small">Không còn buổi nào.</span></div>`;
+  renderStart();
   bindActs($("v-today"));
 }
 
@@ -1458,21 +1615,20 @@ function renderLesson(){
   $("lsHero").style.setProperty("--c",tc(s.type));
   $("lsHeroIn").innerHTML=`<nav class="crumbs"><a href="#roadmap">Lộ trình</a><span>›</span><span>Tháng ${s.mo}</span><span>›</span><span>Tuần ${s.wk}</span><span>›</span><span>D${s.d}</span></nav>
   <div class="row"><span class="tpill" style="--c:rgba(255,255,255,.22)">${s.id} · ${TYPE_LABEL[s.type]}</span><span class="spill ${stt}">${SLABEL[stt]}</span></div>
-  <h1>${esc(w.title)}</h1><div class="meta"><span>📅 ${d?WD[parse(d).getDay()]+" "+vnDate(d):"–"}</span><span>⏰ ${s.type==="MOCK"?"3 giờ liền (khung riêng)":s.min===120?"21:00–23:00":"21:00–22:00"}</span><span>⏱ ${s.min} phút</span><span>${esc(m.title)}</span></div>
+  <h1>${esc(w.title)}</h1><div class="meta"><span>📅 ${d?WD[parse(d).getDay()]+" "+vnDate(d):"–"}</span><span>⏰ ${s.type==="MOCK"?"3 giờ liền (khung riêng)":s.min===120?"21:00–23:00":"21:00–22:00"}</span><span>⏱ ${s.min} phút</span></div>
   <div class="acts">${stt==="done"?`<button class="btn-ghost" type="button" data-undone="${s.id}">Bỏ đánh dấu đã học</button>`:`<button class="btn-done" type="button" data-done="${s.id}">✓ Đã học xong</button><button class="btn-ghost" type="button" data-move="${s.id}">Dời buổi này</button>`}${s.type==="PRACTICE"||s.type==="MOCK"?`<button class="btn-ghost" type="button" id="lsExam">Mở phòng thi cho buổi này</button>`:""}</div>
   <div class="confirm" id="mv-${s.id}" hidden style="color:var(--ink)"><span>Dời <b>${s.id}</b> khỏi ngày ${d?vnDate(d):""}? Buổi này và mọi buổi sau lùi sang khung học kế tiếp.</span><div class="row"><button class="btn-primary" type="button" data-move-yes="${s.id}">Dời lịch</button><button class="btn-ghost" type="button" data-move-no="${s.id}" style="color:var(--ink);border-color:var(--line)">Giữ nguyên</button></div></div>`;
   bindActs($("lsHeroIn"));
   if($("lsExam"))$("lsExam").onclick=()=>{const q=w.quiz[0];selected=s.type==="MOCK"?(q>=130?"full130":"half65"):q<=10?"quiz10":q<=20?"quiz20":"quiz30";location.hash="exam"};
   $("lsObj").innerHTML=`<h3>Mục tiêu buổi học</h3><ul>${s.objs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
-  $("lsBody").innerHTML=md(s.body,rec.ck);loadLecture(s.id);
+  renderPlan(s);$("lsBody").innerHTML=md(s.body,rec.ck);loadLecture(s.id);
   const total=$("lsBody").querySelectorAll("input[data-ck]").length;
   const ckInfo=()=>{const n=(P.sessions[s.id]||{}).ck||[];return total?`<span class="ckcount">${n.length}/${total} element đã đọc</span>`:""};
   if(total)$("lsBody").insertAdjacentHTML("afterbegin",`<p id="ckc">${ckInfo()}</p>`);
   $("lsBody").querySelectorAll("input[data-ck]").forEach(cb=>cb.onchange=()=>{const r=P.sessions[s.id]||{};const set=new Set(r.ck||[]);const k=+cb.dataset.ck;if(cb.checked)set.add(k);else set.delete(k);r.ck=[...set].sort((a,b)=>a-b);P.sessions[s.id]=r;P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");$("ckc").innerHTML=ckInfo()});
   const i=SESS.indexOf(s),pv=SESS[i-1],nx=SESS[i+1];
   $("lsNav").innerHTML=`${pv?`<a class="btn-ghost" href="${lessonHash(pv.id)}">← ${pv.id}</a>`:"<span></span>"}${nx?`<a class="btn-ghost" href="${lessonHash(nx.id)}">${nx.id} →</a>`:""}`;
-  $("lsSide").innerHTML=`<div class="lcard"><h3>Sản phẩm cần có</h3><div>${esc(s.out)}</div><h3 style="margin-top:6px">Hoàn thành khi</h3><div>${esc(s.crit)}</div></div>
-  ${w.codes.length?`<div class="lcard"><h3>BABOK của tuần</h3><ul>${w.refs.filter(r=>!r.startsWith("Chủ đề")).map(r=>`<li>${esc(r.replace(/\*/g,""))}</li>`).join("")}</ul></div>`:""}
+  $("lsSide").innerHTML=`${w.codes.length?`<div class="lcard"><h3>BABOK của tuần</h3><ul>${w.refs.filter(r=>!r.startsWith("Chủ đề")).map(r=>`<li>${esc(r.replace(/\*/g,""))}</li>`).join("")}</ul></div>`:""}
   <div class="lcard"><h3>Ghi chép của bạn</h3><label class="field"><span>Phút học thực tế</span><input type="number" id="lsMin" min="0" max="600" value="${rec.m||""}" placeholder="${s.min}"></label><label class="field"><span>Ghi chú</span><textarea id="lsNote" rows="4" placeholder="Điều cần nhớ, câu hỏi cho buổi sau">${esc(rec.n||"")}</textarea></label><span class="small" id="lsSaved"></span></div>
   <details class="lcard"><summary style="cursor:pointer;font-weight:700">Thuật ngữ BABOK của tuần</summary><table class="gl">${w.gloss.map(([e,v])=>`<tr><td>${esc(e)}</td><td>${esc(v||"")}</td></tr>`).join("")}</table></details>`;
   const saveRec=()=>{const r=P.sessions[s.id]||{};const mv=$("lsMin").value;if(mv)r.m=+mv;else delete r.m;r.n=$("lsNote").value;P.sessions[s.id]=r;P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");$("lsSaved").textContent="Đã lưu ghi chép."};
