@@ -627,6 +627,69 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 
 </style>
 
+
+<style id="ui-tutor">
+/* ===== AI tutor: chat + lab workspace (Claude answers on the page) ===== */
+.tutor{background:var(--page);border:2px solid #6a3fa8;border-radius:16px;overflow:hidden;display:grid}
+.tutor .th{background:linear-gradient(120deg,#4a2a8a,#7b4fc4);color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tutor .th h2{font-size:19px;font-weight:800;color:#fff}
+.tutor .th .small{color:rgba(255,255,255,.85)}
+.ttabs{display:flex;gap:4px;padding:8px 10px 0;background:#f4effb;border-bottom:1px solid #e2d8f3;overflow-x:auto}
+.ttabs button{border:0;background:transparent;padding:9px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:14px;color:#5b4a7a;white-space:nowrap}
+.ttabs button[aria-selected="true"]{background:var(--page);color:#4a2a8a;box-shadow:0 -2px 0 #7b4fc4 inset}
+.tpane{padding:14px 18px 18px;display:grid;gap:12px;min-width:0}
+.chatlog{display:grid;gap:10px;max-height:460px;overflow-y:auto;padding-right:4px}
+.msg{max-width:92%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.msg p{margin:4px 0}.msg ul,.msg ol{margin:4px 0;padding-left:20px}
+.msg.me{justify-self:end;background:#3a6fd8;color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.ai{justify-self:start;background:#f4effb;border:1px solid #e2d8f3;border-bottom-left-radius:4px}
+.msg.sh{justify-self:start;background:#e8f6f3;border:1px solid #c4e8e1;border-bottom-left-radius:4px}
+.msg .who{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6a3fa8;margin-bottom:2px}
+.msg.sh .who{color:#0d6e63}
+.msg.err{background:var(--late-bg);border:1px solid #efc3c3;color:var(--late)}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{border:1px solid #d6c8ee;background:#faf7fe;color:#4a2a8a;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.quick button:hover{border-color:#7b4fc4}
+.ask{display:flex;gap:8px;align-items:flex-end}
+.ask textarea{flex:1;min-width:0;font:inherit;font-size:14.5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:46px;max-height:200px;background:var(--page);color:var(--ink)}
+.ask textarea:focus{outline:2px solid #7b4fc4;outline-offset:1px;border-color:transparent}
+.btn-ai{background:#6a3fa8;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;white-space:nowrap}
+.btn-ai[disabled]{opacity:.5;cursor:not-allowed}
+.btn-stop{background:var(--page);border:1.5px solid var(--late);color:var(--late);border-radius:12px;padding:10px 14px;font-weight:700}
+.tnote{font-size:12.5px;color:var(--muted)}
+.brief{display:grid;gap:10px;font-size:14.5px;line-height:1.6}
+.brief h3{font-size:16px;font-weight:800;color:var(--navy-2)}
+.brief .ctx{background:var(--ground);border-radius:12px;padding:12px 14px}
+.brief ol{margin:0;padding-left:22px}
+.mats{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.mats table{border-collapse:collapse;width:100%;font-size:13.5px}
+.mats th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;white-space:nowrap}
+.mats td{padding:7px 9px;border-top:1px solid var(--line-soft);vertical-align:top}
+.mats tr:nth-child(even) td{background:var(--ground)}
+.shlist{display:flex;flex-wrap:wrap;gap:8px}
+.shlist button{border:1.5px solid #c4e8e1;background:#f2fbf9;border-radius:12px;padding:8px 12px;text-align:left;display:grid;gap:1px;font-size:12.5px;color:var(--muted);max-width:260px}
+.shlist button b{font-size:14px;color:#0d6e63}
+.shlist button[aria-pressed="true"]{border-color:#13998a;background:#d9f3ee}
+.work textarea{width:100%;box-sizing:border-box;min-height:320px;font-family:var(--f-mono);font-size:13px;line-height:1.55;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--page);color:var(--ink);resize:vertical}
+.grade{display:grid;gap:12px}
+.gscore{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#fff4ea,#f4effb);border-radius:14px;padding:14px 16px}
+.gscore b{font-family:var(--f-display);font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.gscore .st{display:grid;gap:4px}
+.crit{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13.5px}
+.crit .tr{height:10px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.crit .tr i{display:block;height:100%;background:#6a3fa8}
+.crit .v{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.crit small{grid-column:1/-1;color:var(--muted);margin-top:-4px}
+.finds{display:grid;gap:8px}
+.find{border-left:5px solid var(--sv);background:color-mix(in srgb,var(--sv) 8%,var(--page));border-radius:0 10px 10px 0;padding:9px 12px;font-size:14px;line-height:1.5}
+.find .sv{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--sv)}
+.ghist{display:flex;flex-wrap:wrap;gap:6px}
+.ghist button{border:1px solid var(--line);background:var(--page);border-radius:999px;padding:4px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.ghist button[aria-pressed="true"]{border-color:#6a3fa8;background:#f4effb;font-weight:700}
+.toff{padding:16px 18px;display:grid;gap:8px;font-size:14px}
+@media (max-width:820px){.crit{grid-template-columns:minmax(0,1fr) 56px}.crit .tr{grid-column:1/-1;grid-row:2}.chatlog{max-height:60vh}.work textarea{min-height:240px}}
+</style>
+
 <style id="ui-v2">
 /* ===== UI v2: left sidebar, bright view headers, prominent headings, plan-first lessons ===== */
 :root{--side-w:232px;--hdr-1:#0f2a44;--hdr-2:#2b4c7e}
@@ -799,6 +862,7 @@ body:has(#appbar[hidden]) .actionbar{left:0}
     <div class="lgrid">
       <div style="display:grid;gap:14px;min-width:0">
         <section class="plan2" id="lsPlan"></section>
+        <section class="tutor" id="lsTutor" hidden></section>
         <div class="lcard" id="lsObj" hidden></div>
         <div class="lx-title" id="lsLecT" hidden>📘 Bài giảng</div>
         <article class="lx" id="lsLec" hidden></article>
@@ -818,7 +882,7 @@ body:has(#appbar[hidden]) .actionbar{left:0}
     <div class="kpis" id="pgTiles"></div>
     <section class="panel sec" id="bkPanel" style="border:1.5px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--page) 60%)">
       <div class="sec-h"><h2>💾 Sao lưu tiến độ</h2><span id="bkInfo"></span></div>
-      <p class="small" style="margin:0">Tiến độ chỉ lưu trong trình duyệt này. Mỗi tối Chủ nhật tải file sao lưu và cất vào Google Drive. Sang máy khác thì bấm “Khôi phục từ file”.</p>
+      <p class="small" style="margin:0">Mở trong Claude, tiến độ tự lưu vào tài khoản của bạn. Có file sao lưu từ trang GitHub? Bấm “Khôi phục từ file” để nhập vào.</p>
       <div class="row"><button type="button" class="btn-primary" id="bkSave">Tải file sao lưu</button><button type="button" class="btn-ghost" id="bkLoad">Khôi phục từ file</button><input type="file" id="bkFile" accept=".json,application/json" hidden><span class="small" id="bkMsg" role="status"></span></div>
     </section>
     <div class="two">
@@ -1394,6 +1458,20 @@ function md(src,checks){
   closeTo(-1);return h;
 }
 
+
+/* ---- strip internal tool names, file paths and rule codes from learner-facing text ---- */
+const INTERNAL=/(?:study-planner|learning-[a-z-]+|ccba-exam-[a-z-]+|babok-knowledge-instructor|ba-[a-z]+-[a-z-]+|skills\/|knowledge-base\/|learning-analytics\/|curriculum\/|exam-simulator\/|\.md\b|exam_type|lesson_id|teach_lesson|session_close|weekly_report|next_week|ka_drill|retry_wrong|timed_quiz|intent )/;
+function cleanText(b){
+  return String(b||"")
+    .replace(/\s*\(`[^`]*`[^()]*\)/g,m=>INTERNAL.test(m)?"":m)
+    .replace(/`([^`]*)`/g,(m,c)=>INTERNAL.test(c)?"":m)
+    .replace(/\s*\(([^()]*)\)/g,(m,c)=>INTERNAL.test(c)?"":m)
+    .replace(/\s*\(R\d+\)/g,"")
+    .replace(/(Teaching\/Practice Mode)\s*→\s*chấm 100 điểm/,"chấm 100 điểm")
+    .replace(/\s+—\s*:/g," —").replace(/—\s*\./g,".").replace(/\(\s*\)/g,"").replace(/ {2,}/g," ")
+    .replace(/ghi vào\s*\./g,"ghi lại vào sổ lỗi.").replace(/chạy checklist\s*;/,"tự kiểm theo checklist;")
+    .replace(/\s+([,.;])/g,"$1");
+}
 /* ---- routing ---- */
 const TABS=["today","schedule","roadmap","exam","progress"];
 let curView="today",calMonth=null,calSel=null,rmMonth=null,rmOpen=null,lessonId=null;
@@ -1482,7 +1560,7 @@ function mockSteps(s){const m=(s.body||"").match(/(\d+)\s*câu\/(\d+)\s*phút/),
   const out=[{t:`Thi thử ${q} câu trong phòng thi`,min:ex,d:"Phòng yên tĩnh, không tài liệu, bấm giờ như thi thật.",refs:[]}];
   if(s.min-ex>0)out.push({t:"Phân tích câu sai",min:s.min-ex,d:"Mở lại § BABOK cho từng câu sai, ghi nguyên nhân.",refs:[]});return out}
 function renderPlan(s){
-  let steps=planSteps(s.body);if(!steps.length)steps=s.type==="MOCK"?mockSteps(s):planStepsInline(s.body);const c=tc(s.type),mock=s.type==="MOCK";let t=21*60;
+  const cb=cleanText(s.body);let steps=planSteps(cb);if(!steps.length)steps=s.type==="MOCK"?mockSteps(s):planStepsInline(cb);const c=tc(s.type),mock=s.type==="MOCK";let t=21*60;
   const hm=x=>`${pad(Math.floor(x/60)%24)}:${pad(x%60)}`;
   const tot=steps.reduce((a,x)=>a+x.min,0)||1;
   $("lsPlan").style.setProperty("--c",c);
@@ -1621,7 +1699,7 @@ function renderLesson(){
   bindActs($("lsHeroIn"));
   if($("lsExam"))$("lsExam").onclick=()=>{const q=w.quiz[0];selected=s.type==="MOCK"?(q>=130?"full130":"half65"):q<=10?"quiz10":q<=20?"quiz20":"quiz30";location.hash="exam"};
   $("lsObj").innerHTML=`<h3>Mục tiêu buổi học</h3><ul>${s.objs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
-  renderPlan(s);$("lsBody").innerHTML=md(s.body,rec.ck);loadLecture(s.id);
+  renderPlan(s);$("lsBody").innerHTML=md(cleanText(s.body),rec.ck);renderTutor(s);loadLecture(s.id);
   const total=$("lsBody").querySelectorAll("input[data-ck]").length;
   const ckInfo=()=>{const n=(P.sessions[s.id]||{}).ck||[];return total?`<span class="ckcount">${n.length}/${total} element đã đọc</span>`:""};
   if(total)$("lsBody").insertAdjacentHTML("afterbegin",`<p id="ckc">${ckInfo()}</p>`);
@@ -1633,6 +1711,252 @@ function renderLesson(){
   <details class="lcard"><summary style="cursor:pointer;font-weight:700">Thuật ngữ BABOK của tuần</summary><table class="gl">${w.gloss.map(([e,v])=>`<tr><td>${esc(e)}</td><td>${esc(v||"")}</td></tr>`).join("")}</table></details>`;
   const saveRec=()=>{const r=P.sessions[s.id]||{};const mv=$("lsMin").value;if(mv)r.m=+mv;else delete r.m;r.n=$("lsNote").value;P.sessions[s.id]=r;P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");$("lsSaved").textContent="Đã lưu ghi chép."};
   $("lsMin").onchange=saveRec;$("lsNote").oninput=()=>{clearTimeout(noteTimer);$("lsSaved").textContent="";noteTimer=setTimeout(saveRec,800)};
+}
+
+/* ---- AI TUTOR: Claude answers right on the page, on the viewer's own Claude plan ----
+   Theory sessions: Q&A grounded in the lesson. Lab sessions: brief + stakeholder role-play
+   + work area + grading /100 with revisions. Work is kept per week (D4 and D5 share it). */
+const ARTIFACT_URL="https://claude.ai/artifact/8VA2eUvRXMie9qzo4NeW8Y";
+const CASES={
+"CASE-01":"Doughlicious Pastry Delivery. A pastry business added delivery (orders > $150, within 50 miles) in 07/2016. Revenue fell about $22,000 (07/2016–01/2017); satisfaction fell 4.7 → 4.2/5. Survey: late delivery 38%, no delivery 31%, wrong invoice 27%. Manual delivery process on printed paper. Proposal: buy a SaaS Delivery Tracking System; NPV > $50,000 over 10 years. Use for business case structure, root cause, current state, financial analysis.",
+"CASE-02":"HR Leave Management Portal. 800-employee company; leave approved by email + Excel. Stakeholders: HR Director (sponsor, wants 50% less processing time), Line Managers (fear extra work), Payroll (needs accurate month-end data), IT (wants to reuse the existing HRIS platform), Union (cares about transparent rules). Deliberate gap: leave policies differ by branch and are not documented. Conflict: managers want bulk approval, HR wants per-request approval with a reason.",
+"CASE-03":"Clinic Appointment Booking App. Chain of 12 clinics; patients book by phone; no-show rate 22%. Stakeholders: COO, Chief Doctor, receptionists, elderly patients, IT, SMS vendor. Constraint: personal health data. Gap: rules for rebooking when a doctor is suddenly absent.",
+"CASE-04":"Digital Bank eKYC Onboarding. Bank wants 100% online account opening with eKYC within 3 months. Compliance worries about e-identification regulations; OCR/face-match vendor lacks a security certification; Marketing already announced the launch date. Key NFRs: processing time < 5 minutes, false-accept rate, uptime.",
+"CASE-05":"Warehouse Batch Paperwork Automation. Factory workers fill many duplicate paper forms per batch; the plant misses monthly output targets and pays overtime. An old scanner solution is only partly used. Use for solution evaluation: measure performance, solution vs enterprise limitations, recommendations.",
+"CASE-06":"Insurance Claims Self-service. Self-service portal for insurance claims. 140 requirements over 3 releases. In the middle of release 2, Legal requires an extra digital-signature verification step: a change request that needs impact analysis, RTM update and approval.",
+"CASE-07":"University Course Registration Replacement. A university replaces a 15-year-old course registration system. Options: COTS (license $120k + $18k/year), in-house build ($160k + $9k/year), SaaS ($0 + $40k/year). New architecture constraint: must integrate with the existing SSO, which rules out one option.",
+"CASE-08":"Food Delivery Partner API. A food delivery platform opens an API for partner restaurants: receive orders, update status, cancel orders. Problems: timeouts, duplicate orders, wrong status order. Use for interface analysis, sequence diagrams, state models, API requirements."};
+const DOC_RUBRIC=[["Structure and completeness",15],["Clarity of content",15],["Business logic",20],["Requirement quality",20],["Consistency",10],["Traceability",10],["Language and presentation",10]];
+const TUTOR_RULES=`Bạn là gia sư luyện thi IIBA CCBA, dạy trực tiếp trên website học của Trung: một BA đang đi làm, tiếng Anh trung cấp, học 10 giờ mỗi tuần.
+Quy tắc:
+- Trả lời bằng tiếng Việt. Giữ nguyên thuật ngữ BA tiếng Anh đúng như BABOK Guide v3 (elicitation, stakeholder, traceability...). Khi trích nội dung bài học thì trích bằng tiếng Anh.
+- Chỉ dựa trên BABOK Guide v3 và nội dung buổi học bên dưới. Ghi số mục § khi trích. Không bịa số trang. Không chắc thì nói rõ.
+- Ngắn gọn, khoảng 180 từ trở xuống trừ khi Trung muốn dài hơn. Viết đoạn ngắn hoặc gạch đầu dòng bắt đầu bằng "- ". Không dùng tiêu đề #, không dùng bảng.
+- Khi đang hỏi kiểm tra: hỏi từng câu một, chờ Trung trả lời, chấm đúng/sai, giải thích ngắn vì sao, rồi hỏi câu tiếp.
+- Câu hỏi trắc nghiệm viết bằng tiếng Anh như đề thi thật, giải thích bằng tiếng Việt.
+- Không nhắc tới công cụ, file hay hệ thống nội bộ.`;
+let SAMPLE=null,tutorReady=false,TUID=null,tCtl=null,tBusy=false;
+const TW={},tSaveT={},tSaving={};
+const tState={key:null,tab:null,sh:null,gi:null};
+async function initTutor(){
+  try{if(window.claude&&window.claude.use)SAMPLE=await window.claude.use("sample")}catch(e){SAMPLE=null}
+  tutorReady=true;if(curView==="lesson"&&lessonId&&BYID[lessonId])renderTutor(BYID[lessonId]);
+}
+function isLab(s){const w=CUR.weeks[s.wk-1];return (s.type==="LAB"||s.type==="LAB+REVIEW")&&!!(w.lab&&w.lab.trim())}
+function tKey(s){return isLab(s)?"lab-W"+pad(s.wk):"s-"+s.id}
+function htmlText(h){const d=document.createElement("div");d.innerHTML=h;d.querySelectorAll("script,style,svg,.quiz").forEach(x=>x.remove());return d.textContent.replace(/\s+/g," ").trim()}
+function caseOf(s){const w=CUR.weeks[s.wk-1];const m=((w.lab||"")+" "+(s.body||"")).match(/CASE-0\d/);return m?m[0]:null}
+function lessonCtx(s){
+  const w=CUR.weeks[s.wk-1],m=CUR.months[s.mo-1],lec=LEC[s.id]?htmlText(LEC[s.id]).slice(0,16000):"";
+  return `BUỔI HỌC ${s.id} (${TYPE_LABEL[s.type]||s.type}, ${s.min} phút). Tuần ${s.wk}: ${w.title}. Tháng ${s.mo}: ${m.title}.
+Mục BABOK của tuần: ${w.refs.map(r=>r.replace(/\*/g,"")).join("; ")}
+Mục tiêu buổi: ${s.objs.join("; ")}
+Kế hoạch buổi: ${cleanText(s.body).replace(/\*\*/g,"").slice(0,2500)}
+Hoàn thành khi: ${s.crit}
+${lec?"\nNỘI DUNG BÀI GIẢNG (tiếng Anh, theo BABOK Guide v3):\n"+lec:""}`;
+}
+function errText(e){const c=e&&e.code;return {not_granted:"Bạn chưa cho phép trang này dùng Claude. Mở menu Permissions của trang để bật lại.",sampling_disabled:"Tài khoản này chưa dùng được Claude trên trang.",rate_limited:e&&e.reason==="usage_limit"?"Bạn đã chạm giới hạn sử dụng Claude. Thử lại sau nhé.":"Hỏi hơi nhanh quá. Đợi một chút rồi gửi lại.",session_expired:"Phiên đăng nhập Claude đã hết. Đăng nhập lại rồi thử.",prompt_too_large:"Nội dung gửi đi quá dài. Rút gọn bài làm hoặc câu hỏi.",refused:"Claude không trả lời câu này. Thử hỏi theo cách khác.",invalid_json:"Kết quả trả về bị lỗi định dạng. Bấm thử lại.",cancelled:"Đã dừng."}[c]||"Không kết nối được Claude. Thử lại sau ít phút."}
+/* ---- persistence: browser copy + private doc in the viewer's Claude account ---- */
+async function tRef(key){
+  if(!cloud.db)return null;
+  if(!TUID){try{const u=await window.claude.use("user");TUID=u&&await u.id()}catch(e){}}
+  return TUID?cloud.db.doc(`data/users/${TUID}/${key}`):null;
+}
+function blankWork(){return {chat:[],sh:{},brief:null,draft:"",grades:[],updatedAt:0}}
+async function loadWork(key){
+  if(TW[key])return TW[key];
+  const w=Object.assign(blankWork(),store.get("ccba-tutor-"+key,{}));TW[key]=w;
+  try{const ref=await tRef(key);if(ref){const sn=await ref.get();if(sn.exists){const r=sn.data();if((r.updatedAt||0)>(w.updatedAt||0))Object.assign(w,JSON.parse(JSON.stringify(r)))}}}catch(e){}
+  return w;
+}
+function saveWork(key){
+  const w=TW[key];if(!w)return;w.updatedAt=Date.now();
+  w.chat=w.chat.slice(-30);Object.keys(w.sh).forEach(k=>w.sh[k]=w.sh[k].slice(-30));w.grades=w.grades.slice(-8);
+  store.set("ccba-tutor-"+key,w);
+  clearTimeout(tSaveT[key]);tSaveT[key]=setTimeout(()=>flushWork(key),900);
+}
+async function flushWork(key){
+  if(tSaving[key]){tSaveT[key]=setTimeout(()=>flushWork(key),900);return}
+  const ref=await tRef(key);if(!ref)return;tSaving[key]=true;setSync("saving");
+  try{await ref.set(JSON.parse(JSON.stringify(TW[key])));setSync("cloud")}catch(e){setSync("error")}
+  tSaving[key]=false;
+}
+/* ---- shell ---- */
+function renderTutor(s,force){
+  const el=$("lsTutor");if(!el)return;el.hidden=false;
+  const key=tKey(s),lab=isLab(s);
+  if(!force&&tState.key===key&&el.dataset.ready===String(tutorReady)&&(tBusy||el.contains(document.activeElement)))return;
+  el.dataset.ready=String(tutorReady);
+  if(tState.key!==key){tState.key=key;tState.tab=lab?"brief":"ask";tState.sh=null;tState.gi=null}
+  const head=`<div class="th"><h2>🤖 Học cùng Claude</h2><span class="small">${lab?"Đề bài, hỏi stakeholder, làm bài và chấm điểm ngay tại đây":"Hỏi bất cứ điều gì về buổi học này"}</span></div>`;
+  if(!tutorReady){el.innerHTML=head+`<div class="toff">Đang kết nối Claude…</div>`;return}
+  if(!SAMPLE){el.innerHTML=head+`<div class="toff"><b>Gia sư Claude chỉ chạy khi mở trang trong Claude.</b><span class="small">Mở bản học trong Claude để hỏi đáp, đóng vai stakeholder và chấm bài:</span><a class="btn-ai" style="justify-self:start;text-decoration:none" href="${ARTIFACT_URL}" target="_blank" rel="noopener">Mở trong Claude</a></div>`;return}
+  const tabs=lab?[["brief","📄 Đề bài"],["sh","🗣 Hỏi stakeholder"],["work","✍️ Bài làm"],["grade","🏅 Chấm điểm"],["ask","💬 Hỏi gia sư"]]:null;
+  el.innerHTML=head+(tabs?`<div class="ttabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-tt="${k}" aria-selected="${tState.tab===k}">${l}</button>`).join("")}</div>`:"")+`<div class="tpane" id="tPane"><span class="tnote">Đang mở…</span></div>`;
+  el.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{if(tBusy)return;tState.tab=b.dataset.tt;renderTutor(s,true)});
+  loadWork(key).then(w=>{if(tState.key!==key||lessonId!==s.id)return;renderPane(s,w)});
+}
+function renderPane(s,w){
+  const t=tState.tab;
+  if(t==="ask")return paneAsk(s,w);
+  if(t==="brief")return paneBrief(s,w);
+  if(t==="sh")return paneSh(s,w);
+  if(t==="work")return paneWork(s,w);
+  if(t==="grade")return paneGrade(s,w);
+}
+function bubbles(list,who){return list.map(m=>m.role==="user"?`<div class="msg me">${esc(m.content)}</div>`:`<div class="msg ${who==="sh"?"sh":"ai"}"><span class="who">${who==="sh"?esc(tState.sh||"Stakeholder"):"Claude"}</span>${md(m.content)}</div>`).join("")}
+/* generic chat pane: list = the array to append to, build(list) = input turns */
+function chatPane(s,w,list,who,quick,placeholder,build,intro){
+  const P2=$("tPane");
+  P2.innerHTML=`${intro||""}<div class="chatlog" id="tLog">${list.length?bubbles(list,who):`<div class="msg ${who==="sh"?"sh":"ai"}"><span class="who">${who==="sh"?esc(tState.sh):"Claude"}</span>${who==="sh"?"Chào bạn, bạn cần hỏi gì về dự án?":"Chào Trung! Hỏi mình bất cứ điều gì về buổi học này, hoặc bấm một gợi ý bên dưới."}</div>`}</div>
+  ${quick&&quick.length?`<div class="quick">${quick.map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`:""}
+  <div class="ask"><textarea id="tIn" rows="2" placeholder="${esc(placeholder)}"></textarea><button type="button" class="btn-ai" id="tSend">Gửi</button></div>
+  <div class="row" style="justify-content:space-between"><span class="tnote" id="tStatus">Enter để gửi, Shift+Enter xuống dòng.</span>${list.length?`<button type="button" class="btn-link" id="tClear">Xoá cuộc trò chuyện</button>`:""}</div>`;
+  const log=$("tLog");log.scrollTop=log.scrollHeight;
+  const send=async text=>{
+    text=(text||"").trim();if(!text||tBusy)return;
+    list.push({role:"user",content:text});saveWork(tState.key);
+    log.insertAdjacentHTML("beforeend",`<div class="msg me">${esc(text)}</div><div class="msg ${who==="sh"?"sh":"ai"}" id="tPend"><span class="who">${who==="sh"?esc(tState.sh):"Claude"}</span><span class="tnote">Đang suy nghĩ…</span></div>`);
+    const pend=$("tPend");log.scrollTop=log.scrollHeight;$("tIn").value="";
+    tBusy=true;tCtl=new AbortController();const btn=$("tSend");btn.textContent="Dừng";btn.className="btn-stop";btn.onclick=()=>tCtl.abort();
+    try{
+      const r=await SAMPLE(build(list),{cache:false,signal:tCtl.signal,modelTier:who==="sh"?"quick":"default",onText:({text})=>{pend.innerHTML=`<span class="who">${who==="sh"?esc(tState.sh):"Claude"}</span>`+md(text);log.scrollTop=log.scrollHeight}});
+      list.push({role:"assistant",content:r.text});pend.removeAttribute("id");saveWork(tState.key);
+    }catch(e){
+      if(e&&e.text){list.push({role:"assistant",content:e.text});pend.removeAttribute("id")}
+      else{list.pop();pend.className="msg err";pend.removeAttribute("id");pend.textContent=errText(e);saveWork(tState.key)}
+    }
+    tBusy=false;btn.textContent="Gửi";btn.className="btn-ai";btn.onclick=()=>send($("tIn").value);
+  };
+  $("tSend").onclick=()=>send($("tIn").value);
+  $("tIn").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send($("tIn").value)}};
+  P2.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
+  if($("tClear"))$("tClear").onclick=()=>{list.length=0;saveWork(tState.key);renderPane(s,w)};
+}
+function trimTurns(list,n){const t=list.slice(-n);while(t.length&&t[0].role!=="user")t.shift();return t}
+function paneAsk(s,w){
+  const Q={LEARN:["Giải thích lại phần này dễ hiểu hơn","Cho ví dụ từ dự án thực tế","Hỏi tôi 3 câu kiểm tra","Phần nào dễ nhầm khi đi thi?"],PRACTICE:["Mẹo làm câu tình huống CCBA","Cho tôi 3 câu luyện thêm về tuần này","Giải thích một câu tôi làm sai"],MOCK:["Chiến thuật làm bài 130 câu","Cách phân tích câu sai sau khi thi"],LAB:["Gợi ý cách bắt đầu bài này","Bài làm tốt cần có những gì?"],"LAB+REVIEW":["Ôn nhanh 5 câu Purpose + Outputs","Gợi ý cách hoàn thiện bài"]}[s.type]||["Tóm tắt buổi này trong 5 ý"];
+  chatPane(s,w,w.chat,"ai",Q,"Hỏi gia sư về buổi học (tiếng Việt hoặc tiếng Anh)…",list=>{
+    let extra="";if(isLab(s)&&w.brief)extra="\n\nĐỀ BÀI THỰC HÀNH TRUNG ĐANG LÀM:\n"+briefText(w.brief)+(w.draft?"\n\nBẢN NHÁP HIỆN TẠI CỦA TRUNG:\n"+w.draft.slice(0,8000):"")+"\nKhông làm hộ bài; chỉ gợi ý, hỏi gợi mở và chỉ ra chỗ cần sửa.";
+    return [{role:"user",content:TUTOR_RULES+"\n\n"+lessonCtx(s)+extra},...trimTurns(list,16)];
+  });
+}
+/* ---- lab: brief ---- */
+function briefText(b){if(!b)return "";const m=b.materials;return `${b.title}\nContext: ${b.context}\nTask:\n${(b.task||[]).map((t,i)=>`${i+1}. ${t}`).join("\n")}${m&&m.rows?`\n${m.caption||"Materials"}:\n${(m.columns||[]).join(" | ")}\n${m.rows.map(r=>r.join(" | ")).join("\n")}`:""}\nAnswer format: ${b.format||""}\nRubric: ${(b.rubric||[]).map(r=>r.criterion+" "+r.max).join("; ")}`}
+function paneBrief(s,w){
+  const P2=$("tPane"),wk=CUR.weeks[s.wk-1],cs=caseOf(s);
+  if(!w.brief){
+    P2.innerHTML=`<div class="brief"><h3>Bài thực hành tuần ${s.wk}${wk.doc?": "+esc(wk.doc):""}</h3><div class="ctx">${esc(cleanText(wk.lab))}</div><span class="small"><b>Sản phẩm:</b> ${esc(wk.deliv)} · <b>Đạt khi:</b> ${esc(wk.crit)}</span>
+    <span class="tnote">Claude sẽ soạn đề đầy đủ bằng tiếng Anh: bối cảnh${cs?" "+cs:""}, dữ liệu đầu vào, các stakeholder để bạn phỏng vấn và thang chấm 100 điểm. Đề được lưu lại, lần sau mở ra vẫn như cũ.</span>
+    <div class="row"><button type="button" class="btn-ai" id="tGen">Soạn đề bài</button><span class="tnote" id="tStatus"></span></div></div>`;
+    $("tGen").onclick=()=>genBrief(s,w);return;
+  }
+  const b=w.brief,m=b.materials;
+  P2.innerHTML=`<div class="brief"><h3>${esc(b.title)}</h3><div class="ctx">${esc(b.context)}</div>
+  <div><b>Your task</b><ol>${(b.task||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+  ${m&&m.rows&&m.rows.length?`<div><b>${esc(m.caption||"Materials")}</b></div><div class="mats"><table><thead><tr>${(m.columns||[]).map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${m.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+  ${b.format?`<div class="ctx"><b>Answer format:</b> ${esc(b.format)}</div>`:""}
+  <div class="crit-list" style="display:grid;gap:4px"><b>Thang chấm (100)</b>${(b.rubric||[]).map(r=>`<span class="small">${esc(r.criterion)}: ${r.max}</span>`).join("")}</div>
+  <div class="row"><button type="button" class="btn-ai" id="tGoSh">Hỏi stakeholder</button><button type="button" class="btn-ghost" id="tGoWork">Bắt đầu làm bài</button><button type="button" class="btn-link" id="tRegen">Soạn đề khác</button></div><span class="tnote" id="tStatus"></span></div>`;
+  $("tGoSh").onclick=()=>{tState.tab="sh";renderTutor(s,true)};$("tGoWork").onclick=()=>{tState.tab="work";renderTutor(s,true)};
+  $("tRegen").onclick=()=>{if(w.draft&&!$("tRegen").dataset.sure){$("tRegen").dataset.sure=1;$("tRegen").textContent="Bấm lần nữa để thay đề (bài làm hiện tại vẫn giữ)";return}genBrief(s,w)};
+}
+async function genBrief(s,w){
+  if(tBusy)return;const wk=CUR.weeks[s.wk-1],cs=caseOf(s),st=$("tStatus");
+  const rub=wk.doc?DOC_RUBRIC.map(([c,m])=>`{"criterion":"${c}","max":${m}}`).join(","):null;
+  const prompt=`You are preparing a hands-on practice assignment for an IIBA CCBA learner (a working BA, intermediate English). Write all assignment content in clear, simple English.
+Make the materials realistic and self-contained, so the learner can do the task on this page without any other file. If the task names a number of items (for example 25 requirements), include exactly that many rows in "materials". If the task asks the learner to find gaps or errors, build those gaps into the materials but never say which items they are, and never include answers or a model solution.
+CASE: ${cs&&CASES[cs]?cs+": "+CASES[cs]:"No fixed case. Create a short, realistic scenario that fits the task."}
+WEEK ${s.wk} TOPIC: ${wk.title}. BABOK sections: ${wk.refs.map(r=>r.replace(/\*/g,"")).join("; ")}
+TASK: ${cleanText(wk.lab)}
+${wk.doc?"DOCUMENT TYPE: "+wk.doc+"\n":""}DELIVERABLE: ${wk.deliv}
+SUCCESS CRITERIA: ${wk.crit}
+Reply with only one JSON object:
+{"title":string,"context":string (120-220 words),"task":[string] (3-6 numbered steps),"materials":{"caption":string,"columns":[string],"rows":[[string]]} or null,"stakeholders":[{"name":string (a first name),"role":string,"knows":string (2-5 sentences: what this person knows, their concerns, and facts not in the context that the learner can only learn by asking)}] (2-4 people),"format":string (how to lay out the answer as plain text, e.g. a markdown table with given columns),"rubric":[{"criterion":string,"max":number}] (sums to 100)${rub?` and must be exactly [${rub}]`:""}}`;
+  tBusy=true;st.textContent="Claude đang soạn đề… (thường 30–90 giây)";$("tGen")&&($("tGen").disabled=true);
+  try{
+    const b=await SAMPLE.json(prompt,{modelTier:"default",cache:false});
+    if(!b||!b.title||!b.context)throw {code:"invalid_json"};
+    if(!Array.isArray(b.rubric)||!b.rubric.length)b.rubric=DOC_RUBRIC.map(([c,m])=>({criterion:c,max:m}));
+    w.brief=b;w.sh={};saveWork(tState.key);tBusy=false;renderPane(s,w);
+  }catch(e){tBusy=false;if($("tGen"))$("tGen").disabled=false;if(st)st.textContent=errText(e)}
+}
+/* ---- lab: stakeholder role-play ---- */
+function paneSh(s,w){
+  const P2=$("tPane");
+  if(!w.brief){P2.innerHTML=`<span class="tnote">Soạn đề bài trước, đề sẽ có danh sách stakeholder để bạn phỏng vấn.</span><button type="button" class="btn-ai" style="justify-self:start" id="tGoB">Mở Đề bài</button>`;$("tGoB").onclick=()=>{tState.tab="brief";renderTutor(s,true)};return}
+  const shs=w.brief.stakeholders||[];if(!tState.sh&&shs.length)tState.sh=shs[0].name;
+  const cur=shs.find(x=>x.name===tState.sh)||shs[0];if(!cur){P2.innerHTML=`<span class="tnote">Đề này không có stakeholder.</span>`;return}
+  w.sh[cur.name]=w.sh[cur.name]||[];
+  const intro=`<div class="shlist">${shs.map(x=>`<button type="button" data-shn="${esc(x.name)}" aria-pressed="${x.name===cur.name}"><b>${esc(x.name)}</b>${esc(x.role)}</button>`).join("")}</div><span class="tnote">Hỏi như một buổi elicitation thật. Stakeholder chỉ kể những gì họ biết, câu hỏi mơ hồ sẽ bị hỏi lại.</span>`;
+  chatPane(s,w,w.sh[cur.name],"sh",["Anh/chị có thể mô tả quy trình hiện tại không?","Điều gì làm anh/chị lo nhất?"],`Hỏi ${cur.name}…`,list=>{
+    const others=shs.filter(x=>x!==cur).map(x=>x.name+" ("+x.role+")").join(", ");
+    return [{role:"user",content:`You are role-playing ${cur.name}, ${cur.role}, in a business analysis practice case. A business analyst (the learner) is interviewing you.
+Stay in character. Reply in Vietnamese, keeping business and BA terms in English, in 1-5 sentences, like a real, busy stakeholder.
+Share only what your character knows (private notes below). Give details only when the question asks for them clearly; if a question is vague or leading, ask what they mean. You may have opinions and concerns that conflict with other stakeholders (${others||"none"}).
+Never write the deliverable for the learner, never grade, never mention that you are an AI or that this is an exercise.
+CASE CONTEXT: ${w.brief.context}
+YOUR PRIVATE NOTES: ${cur.knows}`},...trimTurns(list,20)];
+  },intro);
+  $("tPane").querySelectorAll("[data-shn]").forEach(b=>b.onclick=()=>{if(tBusy)return;tState.sh=b.dataset.shn;renderPane(s,w)});
+}
+/* ---- lab: work area ---- */
+function paneWork(s,w){
+  const P2=$("tPane"),b=w.brief;
+  P2.innerHTML=`<div class="work" style="display:grid;gap:10px">${b?`<span class="tnote"><b>Định dạng:</b> ${esc(b.format||"Viết tự do, dùng bảng markdown nếu cần.")}</span>`:`<span class="tnote">Chưa có đề bài. Bạn vẫn có thể viết nháp, nhưng nên soạn đề trước khi chấm.</span>`}
+  <textarea id="tDraft" aria-label="Bài làm" placeholder="Viết bài làm ở đây. Có thể dán bảng từ Excel/Word.">${esc(w.draft||"")}</textarea>
+  <div class="row" style="justify-content:space-between"><span class="tnote" id="tSaved">${w.draft?"Đã lưu bản nháp.":"Tự lưu khi bạn gõ."}</span><span class="row"><button type="button" class="btn-ghost" id="tTemplate"${b&&b.materials&&!w.draft?"":" hidden"}>Chèn khung bảng</button><button type="button" class="btn-ai" id="tToGrade">Nộp để chấm</button></span></div></div>`;
+  let tm=null;$("tDraft").oninput=e=>{w.draft=e.target.value;$("tSaved").textContent="Đang lưu…";clearTimeout(tm);tm=setTimeout(()=>{saveWork(tState.key);$("tSaved").textContent="Đã lưu bản nháp."},700)};
+  if($("tTemplate"))$("tTemplate").onclick=()=>{const f=(b.format||"").match(/\|[^\n]+\|/);const head=f?f[0]:"| ID | ... |";const n=head.split("|").length-2;w.draft=head+"\n|"+" --- |".repeat(n)+"\n";$("tDraft").value=w.draft;saveWork(tState.key);$("tTemplate").hidden=true};
+  $("tToGrade").onclick=()=>{saveWork(tState.key);tState.tab="grade";renderTutor(s,true)};
+}
+/* ---- lab: grading /100 with revisions ---- */
+const SEV={Critical:"#b23a3a",Major:"#d9661f",Moderate:"#8a5a00",Minor:"#5a6676",Suggestion:"#13998a"};
+function paneGrade(s,w){
+  const P2=$("tPane"),gs=w.grades;if(tState.gi==null||tState.gi>=gs.length)tState.gi=gs.length-1;
+  const g=gs[tState.gi];
+  const can=!!(w.draft&&w.draft.trim().length>40);
+  P2.innerHTML=`<div class="grade">
+  <div class="row" style="justify-content:space-between"><span class="tnote">${gs.length?`Đã chấm ${gs.length} lần.`:"Chưa chấm lần nào."} Chấm theo thang 100 của đề, có trích § BABOK.</span><button type="button" class="btn-ai" id="tGrade"${can?"":" disabled"}>${gs.length?"Chấm lại bản đã sửa":"Chấm bài"}</button></div>
+  ${can?"":`<span class="tnote">Viết bài ở tab Bài làm trước (ít nhất vài dòng).</span>`}
+  <span class="tnote" id="tStatus"></span>
+  ${gs.length>1?`<div class="ghist">${gs.map((x,i)=>`<button type="button" data-gi="${i}" aria-pressed="${i===tState.gi}">Lần ${i+1}: ${x.score}/100</button>`).join("")}</div>`:""}
+  ${g?gradeView(g):""}</div>`;
+  P2.querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{tState.gi=+b.dataset.gi;renderPane(s,w)});
+  $("tGrade").onclick=()=>gradeWork(s,w);
+}
+function gradeView(g){
+  const st={ACCEPTED:["done","Đạt"],ACCEPTED_WITH_CHANGES:["today","Đạt, cần sửa"],NOT_ACCEPTED:["late","Chưa đạt"]}[g.status]||["todo",g.status||""];
+  return `<div class="gscore"><b>${g.score}<span style="font-size:18px;color:var(--muted)">/100</span></b><div class="st"><span class="spill ${st[0]}" style="justify-self:start">${esc(st[1])}</span><span class="small">${esc(g.rating||"")} · ${esc(g.at||"")}</span></div></div>
+  ${(g.fixed||[]).length?`<div><b>✅ Đã sửa so với lần trước</b><ul style="margin:4px 0;padding-left:20px">${g.fixed.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  <div style="display:grid;gap:10px">${(g.criteria||[]).map(c=>`<div class="crit"><span>${esc(c.name)}</span><span class="tr"><i style="width:${Math.max(0,Math.min(100,c.score*100/(c.max||1)))}%"></i></span><span class="v">${c.score}/${c.max}</span>${c.comment?`<small>${esc(c.comment)}</small>`:""}</div>`).join("")}</div>
+  ${(g.findings||[]).length?`<div class="finds"><b>Cần sửa</b>${g.findings.map(f=>`<div class="find" style="--sv:${SEV[f.severity]||"#5a6676"}"><span class="sv">${esc(f.severity||"")}</span>${f.where?` · <b>${esc(f.where)}</b>`:""}<div>${esc(f.issue||"")}</div>${f.fix?`<div><b>Cách sửa:</b> ${esc(f.fix)}</div>`:""}${f.babok?`<span class="cite bchip">${esc(f.babok)}</span>`:""}</div>`).join("")}</div>`:""}
+  ${(g.strengths||[]).length?`<div><b>👍 Làm tốt</b><ul style="margin:4px 0;padding-left:20px">${g.strengths.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  ${(g.next||[]).length?`<div><b>➡️ Bước sửa tiếp theo</b><ol style="margin:4px 0;padding-left:20px">${g.next.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}`;
+}
+async function gradeWork(s,w){
+  if(tBusy)return;const st=$("tStatus"),wk=CUR.weeks[s.wk-1],prev=w.grades[w.grades.length-1];
+  const rub=(w.brief&&w.brief.rubric)||DOC_RUBRIC.map(([c,m])=>({criterion:c,max:m}));
+  const prompt=`Bạn là senior BA reviewer chấm bài thực hành luyện thi IIBA CCBA. Chấm chính xác, có bằng chứng từ bài làm, công bằng như người chấm thật.
+Thang điểm (tổng 100): ${rub.map(r=>r.criterion+" "+r.max).join("; ")}.
+Mức độ lỗi: Critical (sai nghiệp vụ hoặc mâu thuẫn trực tiếp, trừ 6-10), Major (thiếu hoặc sai phần quan trọng, trừ 3-5), Moderate (thiếu đầy đủ hoặc khó hiểu, trừ 1-2), Minor (trình bày, trừ 0.5), Suggestion (0). Không trừ một tiêu chí xuống dưới 0.
+Trạng thái: có Critical thì NOT_ACCEPTED; nếu không, >=80 và không có Major thì ACCEPTED; >=70 thì ACCEPTED_WITH_CHANGES; còn lại NOT_ACCEPTED. Xếp loại: 90-100 Excellent, 80-89 Good, 70-79 Acceptable with improvements, 60-69 Needs major revision, dưới 60 Not acceptable.
+Đối chiếu với BABOK Guide v3 (ví dụ §5.1 Trace Requirements, §7.2.4.1 Characteristics of Requirements and Designs Quality) và ghi § trong trường "babok".
+Viết mọi nhận xét bằng tiếng Việt, giữ thuật ngữ tiếng Anh. Không viết lại bài hộ học viên; chỉ ra chỗ sai và cách sửa.
+ĐỀ BÀI:
+${w.brief?briefText(w.brief):cleanText(wk.lab)+"\nSản phẩm: "+wk.deliv}
+TIÊU CHÍ ĐẠT CỦA TUẦN: ${wk.crit}
+${prev?"LẦN CHẤM TRƯỚC: "+prev.score+"/100. Các lỗi đã nêu: "+(prev.findings||[]).map(f=>f.severity+": "+f.issue).join(" | ")+"\nHãy ghi trong \"fixed\" những lỗi cũ đã được sửa.\n":""}BÀI LÀM CỦA HỌC VIÊN:
+${w.draft.slice(0,60000)}
+Chỉ trả về một đối tượng JSON:
+{"score":number,"rating":string,"status":"ACCEPTED"|"ACCEPTED_WITH_CHANGES"|"NOT_ACCEPTED","criteria":[{"name":string,"max":number,"score":number,"comment":string}],"findings":[{"severity":"Critical"|"Major"|"Moderate"|"Minor"|"Suggestion","where":string,"issue":string,"fix":string,"babok":string}] (tối đa 8, nặng nhất trước),"strengths":[string] (tối đa 3),"next":[string] (tối đa 3 bước sửa cụ thể),"fixed":[string]}`;
+  tBusy=true;$("tGrade").disabled=true;st.textContent="Claude đang chấm… (thường 1–2 phút)";
+  try{
+    const g=await SAMPLE.json(prompt,{modelTier:"complex",cache:false});
+    if(!g||typeof g.score!=="number")throw {code:"invalid_json"};
+    g.score=Math.round(Math.max(0,Math.min(100,g.score)));g.at=new Date().toLocaleString("vi-VN");
+    w.grades.push(g);tState.gi=w.grades.length-1;saveWork(tState.key);tBusy=false;renderPane(s,w);
+  }catch(e){tBusy=false;$("tGrade").disabled=false;st.textContent=errText(e)}
 }
 
 /* ---- PROGRESS ---- */
@@ -1655,10 +1979,10 @@ function renderProgress(){renderBackup();
   $("pgKa").innerHTML=kaAgg(h);
 }
 
+let DL=null;
 /* ---- local save + backup file (standalone site) ---- */
 const LS_BK="ccba-last-backup";
-function setSync(s){const el=$("sync");el.className="sync "+s;$("syncText").textContent={cloud:"Đã lưu trên máy này",saving:"Đang lưu…",error:"Chưa lưu được",local:"Lưu trên trình duyệt này"}[s]}
-function queueSave(k){setSync("cloud");renderBackup()}
+function setSync(s){const el=$("sync");el.className="sync "+s;$("syncText").textContent={cloud:"Đã lưu vào tài khoản Claude",saving:"Đang lưu…",error:"Chưa lưu được, sẽ thử lại",local:"Lưu trên trình duyệt này"}[s]}
 function backupAge(){const t=store.get(LS_BK,0);return t?Math.floor((Date.now()-t)/864e5):null}
 function renderBackup(){
   const el=$("bkInfo");if(!el)return;const d=backupAge(),has=(P.updatedAt||0)>0||H.length>0;
@@ -1666,9 +1990,11 @@ function renderBackup(){
 }
 function doBackup(){
   const data={app:"ccba-hub",v:1,exportedAt:new Date().toISOString(),plan:P,history:H,current:store.get(LS_CUR,null)};
-  const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=u;a.download="ccba-tien-do-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
-  store.set(LS_BK,Date.now());renderBackup();
+  const name="ccba-tien-do-"+new Date().toISOString().slice(0,10)+".json",txt=JSON.stringify(data);
+  const done=()=>{store.set(LS_BK,Date.now());renderBackup()};
+  if(DL){DL.save({filename:name,data:new Blob([txt],{type:"application/json"})}).then(r=>{if(!r||r==="saved"||r.status==="saved"||r.outcome==="saved")done()}).catch(e=>{$("bkMsg").textContent="Chưa lưu được file ("+(e&&e.code||"lỗi")+").";$("bkMsg").style.color="var(--late)"});return}
+  const blob=new Blob([txt],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);done();
 }
 function doRestore(file){
   const msg=$("bkMsg");const rd=new FileReader();
@@ -1676,7 +2002,7 @@ function doRestore(file){
     P=Object.assign(defaultPlan(),d.plan);store.set(LS_PLAN,P);
     const key=r=>r.attempt?r.attempt.id:r.date+r.title,seen=new Set(H.map(key));
     H=[...H,...(d.history||[]).filter(r=>!seen.has(key(r)))].sort((x,y)=>((x.attempt||{}).startedAt||0)-((y.attempt||{}).startedAt||0));store.set(LS_HIST,H);
-    store.set(LS_BK,Date.now());computeSchedule();renderCurrent();msg.textContent="Đã khôi phục tiến độ từ file.";msg.style.color="var(--done)";
+    P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");queueSave("hist");store.set(LS_BK,Date.now());computeSchedule();renderCurrent();msg.textContent="Đã khôi phục tiến độ từ file.";msg.style.color="var(--done)";
   }catch(e){msg.textContent="File không đúng định dạng sao lưu của trang này.";msg.style.color="var(--late)"}};
   rd.readAsText(file);
 }
@@ -1685,6 +2011,45 @@ function initBackup(){
   $("bkLoad").onclick=()=>$("bkFile").click();
   $("bkFile").onchange=e=>{const f=e.target.files[0];if(f)doRestore(f);e.target.value=""};
   renderBackup();
+}
+
+/* ---- cloud sync: per-viewer private docs, localStorage as offline copy ---- */
+const cloud={db:null,refs:{},busy:{},again:{},timer:{}};
+function slimHist(h){return h.slice(-20).map(r=>({date:r.date,title:r.title,correct:r.correct,total:r.total,pct:r.pct,used:r.used,attempt:r.attempt&&{id:r.attempt.id,mode:r.attempt.mode,title:r.attempt.title,minutes:r.attempt.minutes,startedAt:r.attempt.startedAt,endedAt:r.attempt.endedAt,timeout:r.attempt.timeout,qids:r.attempt.qids,answers:r.attempt.answers,flags:r.attempt.flags,ended:true}}))}
+function queueSave(k){renderBackup();if(!cloud.db){setSync("local");return}clearTimeout(cloud.timer[k]);setSync("saving");cloud.timer[k]=setTimeout(()=>flush(k),700)}
+async function flush(k){
+  if(cloud.busy[k]){cloud.again[k]=true;return}
+  cloud.busy[k]=true;
+  try{await cloud.refs[k].set(k==="plan"?JSON.parse(JSON.stringify(P)):{history:slimHist(H),updatedAt:Date.now()});setSync("cloud")}
+  catch(e){setSync("error");if(e&&e.code==="unavailable")setTimeout(()=>queueSave(k),4000)}
+  cloud.busy[k]=false;if(cloud.again[k]){cloud.again[k]=false;flush(k)}
+}
+async function initCloud(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    const uid=user&&await user.id();if(!db||!uid)return;
+    cloud.db=db;cloud.refs.plan=db.doc(`data/users/${uid}/plan`);cloud.refs.hist=db.doc(`data/users/${uid}/exams`);
+    let firstP=true,firstH=true;const tmo=setTimeout(()=>{if(firstP)setSync("error")},10000);
+    cloud.refs.plan.onSnapshot(s=>{
+      if(s.metadata.hasPendingWrites)return;
+      if(s.exists){const r=s.data();if((r.updatedAt||0)>(P.updatedAt||0)){P=Object.assign(defaultPlan(),JSON.parse(JSON.stringify(r)));store.set(LS_PLAN,P);computeSchedule();if(!$("exam").hidden)return;renderCurrent()}}
+      else if(firstP&&!s.metadata.fromCache&&(P.updatedAt||0)>0)queueSave("plan");
+      if(!s.metadata.fromCache){if(firstP){clearTimeout(tmo);setSync("cloud")}firstP=false}
+    },()=>setSync("error"));
+    cloud.refs.hist.onSnapshot(s=>{
+      if(s.metadata.hasPendingWrites||s.metadata.fromCache)return;
+      const remote=s.exists?(s.data().history||[]):[];
+      const key=r=>r.attempt?r.attempt.id:r.date+r.title;const seen=new Set(remote.map(key));
+      const extra=H.filter(r=>!seen.has(key(r)));
+      const merged=[...remote.map(r=>JSON.parse(JSON.stringify(r))),...extra].sort((a,b)=>((a.attempt||{}).startedAt||0)-((b.attempt||{}).startedAt||0));
+      const changed=merged.length!==H.length||remote.length!==merged.length;
+      H=merged;store.set(LS_HIST,H);
+      if(extra.length&&firstH)queueSave("hist");
+      firstH=false;
+      if(changed&&$("exam").hidden){if(curView==="exam"&&!$("lobby").hidden)renderLobby();else renderCurrent()}
+    },()=>setSync("error"));
+  }catch(e){setSync("local")}
 }
 
 /* ---- boot ---- */
@@ -1701,7 +2066,8 @@ async function bootHub(){
   if(cur&&!cur.ended&&Date.now()>=cur.deadline){A=cur;finish(true);return}
   route();
 }
-bootHub();initBackup();
+bootHub();initBackup();initCloud();initTutor();
+(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use("downloads")}catch(e){}})();
 
 })();
 </script>
