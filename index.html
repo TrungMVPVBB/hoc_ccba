@@ -628,6 +628,45 @@ a.btn-primary,a.btn-ghost,a.btn-plain{text-decoration:none;display:inline-block}
 </style>
 
 
+<style id="ui-run">
+.run{border-radius:16px;overflow:hidden;border:2px solid var(--c,var(--link));background:var(--page)}
+.run .rb{padding:16px 18px;display:grid;gap:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--link)) 14%,var(--page)),var(--page) 70%)}
+.run .rh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.run h2{font-size:19px;font-weight:800;margin:0}
+.run .clock{font:800 40px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--c,var(--link));letter-spacing:.5px}
+.run .clock.paused{color:var(--muted)}
+.run .rbar{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.run .rbar i{display:block;height:100%;width:0;background:var(--c,var(--link));border-radius:99px;transition:width .6s}
+.run .rbar i.over{background:var(--late)}
+.run .now{font-size:14px}
+.run .now b{color:var(--ink)}
+.btn-start{background:var(--c,var(--link));color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--c,var(--link)) 35%,transparent)}
+.btn-start:hover{filter:brightness(1.07)}
+.btn-end{background:var(--late);color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:800;cursor:pointer}
+.run .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.run .sum div{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.run .sum b{font-size:20px;font-weight:800}
+.run .sum span{font-size:12.5px;color:var(--muted)}
+.run .warn{font-size:13.5px;color:var(--late)}
+.psteps li.now{box-shadow:0 0 0 2.5px var(--sc);background:color-mix(in srgb,var(--sc) 16%,var(--page))}
+.psteps li.now .tm::after{content:" ▶";color:var(--sc)}
+.psteps li.past{opacity:.55}
+.runchip{position:fixed;top:12px;right:14px;z-index:60;display:flex;align-items:center;gap:8px;background:#1d2b44;color:#fff;padding:8px 14px;border-radius:99px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.runchip b{font-family:ui-monospace,Menlo,monospace}
+.runchip .dot{width:9px;height:9px;border-radius:50%;background:#9aa3b2}
+.runchip .dot.on{background:#3ddc84;animation:rpulse 1.4s infinite}
+@keyframes rpulse{50%{opacity:.35}}
+.wkbars{display:flex;gap:8px;align-items:flex-end;height:150px;padding-top:18px}
+.wkbars .wb{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:4px;height:100%;text-align:center;font-size:12px;color:var(--muted)}
+.wkbars .wb .col{display:flex;align-items:flex-end;justify-content:center}
+.wkbars .wb .col i{display:block;width:70%;max-width:42px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#f08a3c,#e0567a)}
+.wkbars .wb.cur .col i{background:linear-gradient(180deg,#3d8bfd,#7b5cff)}
+.wkbars .wb b{color:var(--ink);font-size:12.5px}
+table.rlog{width:100%;border-collapse:collapse;font-size:14px}
+table.rlog th,table.rlog td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line-soft)}
+table.rlog th{font-size:12.5px;color:var(--muted);font-weight:700}
+@media (max-width:820px){.runchip{top:auto;bottom:74px;right:12px}.run .clock{font-size:34px}table.rlog .hm{display:none}}
+</style>
 <style id="ui-tutor">
 /* ===== AI tutor: chat + lab workspace (Claude answers on the page) ===== */
 .tutor{background:var(--page);border:2px solid #6a3fa8;border-radius:16px;overflow:hidden;display:grid}
@@ -801,6 +840,7 @@ body:has(#appbar[hidden]) .actionbar{left:0}
 }
 </style>
 
+<a class="runchip" id="runChip" hidden></a>
 <header class="appbar" id="appbar">
   <div class="inner">
     <a class="logo" href="#today"><span class="lm">CCBA</span><b>Học CCBA<small>cùng BABOK v3</small></b></a>
@@ -871,6 +911,7 @@ body:has(#appbar[hidden]) .actionbar{left:0}
   <div class="vbody wrap"><div class="inner">
     <div class="lgrid">
       <div style="display:grid;gap:14px;min-width:0">
+        <section class="run" id="lsRun"></section>
         <section class="plan2" id="lsPlan"></section>
         <section class="tutor" id="lsTutor" hidden></section>
         <div class="lcard" id="lsObj" hidden></div>
@@ -890,6 +931,7 @@ body:has(#appbar[hidden]) .actionbar{left:0}
   <div class="vhero"><div class="inner wrap"><div class="eyebrow">Tiến độ</div><h1>Bạn đã đi được bao xa</h1><p>Buổi đã học, giờ học và điểm thi.</p></div></div>
   <div class="vbody wrap"><div class="inner">
     <div class="kpis" id="pgTiles"></div>
+    <section class="panel sec" id="pgLogP"><div class="sec-h"><h2>⏱ Giờ học thực tế</h2><span class="small" id="pgLogInfo"></span></div><div id="pgLog"></div></section>
     <section class="panel sec" id="bkPanel" style="border:1.5px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--page) 60%)">
       <div class="sec-h"><h2>💾 Sao lưu tiến độ</h2><span id="bkInfo"></span></div>
       <p class="small" style="margin:0">Mở trong Claude, tiến độ tự lưu vào tài khoản của bạn. Có file sao lưu từ trang GitHub? Bấm “Khôi phục từ file” để nhập vào.</p>
@@ -1434,7 +1476,7 @@ function computeSchedule(){
 const st=id=>(P.sessions[id]||{}).s||"todo";
 function statusOf(id){const s=st(id);if(s==="done")return "done";const d=SCHED[id];if(!d)return "todo";const t=todayS();return d<t?"late":d===t?"today":"todo"}
 const SLABEL={done:"Đã học",late:"Quá hạn",today:"Hôm nay",todo:"Chưa học"};
-function setDone(id,on){const cur=P.sessions[id]||{};if(on){cur.s="done";cur.at=todayS();if(!cur.m)cur.m=BYID[id].min}else{delete cur.s;delete cur.at}P.sessions[id]=cur;savePlan()}
+function setDone(id,on){if(P.run&&P.run.id===id)delete P.run;const cur=P.sessions[id]||{};if(on){cur.s="done";cur.at=todayS();if(!cur.m)cur.m=BYID[id].min}else{delete cur.s;delete cur.at}P.sessions[id]=cur;savePlan()}
 function moveSession(id){const d=SCHED[id];if(!d)return;if(P.makeups.includes(d))P.makeups=P.makeups.filter(x=>x!==d);else if(!P.daysOff.includes(d))P.daysOff=[...P.daysOff,d].sort();savePlan()}
 function lessonHash(id){return "#lesson-"+id.toLowerCase()}
 function nextSession(){const t=todayS();return SESS.find(s=>st(s.id)!=="done"&&SCHED[s.id]>=t)||null}
@@ -1507,6 +1549,7 @@ function renderCurrent(){
   else if(curView==="roadmap")renderRoadmap();
   else if(curView==="lesson")renderLesson();
   else if(curView==="progress")renderProgress();
+  renderRun();
 }
 window.addEventListener("hashchange",route);
 
@@ -1516,11 +1559,12 @@ function sessCard(s,big){
   const codes=w.codes.slice(0,6).map(c=>`<span class="bchip">§${esc(c)}</span>`).join("");
   return `<div class="next" style="--c:${tc(s.type)}"><div class="band"><div><b>${s.id}</b> · ${TYPE_LABEL[s.type]||s.type}</div><span>${d?WD[parse(d).getDay()]+" "+vnDate(d):""} · ${s.type==="MOCK"?"3 giờ liền":s.min===120?"21:00–23:00":"21:00–22:00"} · ${s.min} phút</span></div>
   <div class="body"><span class="small">Tuần ${s.wk} · Tháng ${s.mo}</span><h3>${esc(w.title)}</h3><div>${esc(s.objs[0])}</div>${codes?`<div class="chips">${codes}</div>`:""}
-  <div class="row"><a class="btn-primary" href="${lessonHash(s.id)}">Mở bài học</a>${stt==="done"?`<button class="btn-ghost" type="button" data-undone="${s.id}">Bỏ đánh dấu</button>`:`<button class="btn-done" type="button" data-done="${s.id}">✓ Đã học xong</button><button class="btn-ghost" type="button" data-move="${s.id}">Dời buổi này</button>`}</div>
+  <div class="row"><a class="btn-primary" href="${lessonHash(s.id)}">Mở bài học</a>${stt==="done"?`<button class="btn-ghost" type="button" data-undone="${s.id}">Bỏ đánh dấu</button>`:`<button class="btn-done" type="button" data-go="${s.id}">${P.run&&P.run.id===s.id?"⏱ Đang học, mở tiếp":"▶ Bắt đầu học"}</button><button class="btn-ghost" type="button" data-move="${s.id}">Dời buổi này</button>`}</div>
   <div class="confirm" id="mv-${s.id}" hidden><span>Dời <b>${s.id}</b> khỏi ngày ${d?vnDate(d):""}? Buổi này và mọi buổi sau lùi sang khung học kế tiếp.</span><div class="row"><button class="btn-primary" type="button" data-move-yes="${s.id}">Dời lịch</button><button class="btn-ghost" type="button" data-move-no="${s.id}">Giữ nguyên</button></div></div></div></div>`;
 }
 function bindActs(root){
   root.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>setDone(b.dataset.done,true));
+  root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const id=b.dataset.go;if(!(P.run&&P.run.id===id))startStudy(id);location.hash=lessonHash(id)});
   root.querySelectorAll("[data-undone]").forEach(b=>b.onclick=()=>setDone(b.dataset.undone,false));
   root.querySelectorAll("[data-move]").forEach(b=>b.onclick=()=>{const c=$("mv-"+b.dataset.move);if(c)c.hidden=false});
   root.querySelectorAll("[data-move-no]").forEach(b=>b.onclick=()=>{$("mv-"+b.dataset.moveNo).hidden=true});
@@ -1576,7 +1620,7 @@ function renderPlan(s){
   $("lsPlan").style.setProperty("--c",c);
   $("lsPlan").innerHTML=`<div class="ph"><h2>🗓 Kế hoạch buổi học</h2><span class="tpill" style="--c:${c}">${s.min} phút${mock?"":" · "+hm(t)+"–"+hm(t+s.min)}</span></div><div class="pb">
   ${steps.length?`<div class="ptl">${steps.map((x,i)=>`<i style="--sc:${STEP_C[i%6]};flex:${x.min}"></i>`).join("")}</div>
-  <ol class="psteps">${steps.map((x,i)=>{const a=t;t+=x.min;return `<li style="--sc:${STEP_C[i%6]}"><span class="tm">${mock?"Bước "+(i+1):hm(a)}</span><div><b>${esc(x.t)}</b>${x.d?`<div class="ds">${esc(x.d)}</div>`:""}${x.refs.length?`<div class="chips">${x.refs.map(r=>`<span class="bchip">§${esc(r)}</span>`).join("")}</div>`:""}</div><span class="mn">${x.min?x.min+"'":"nếu cần"}</span></li>`}).join("")}</ol>`:""}
+  <ol class="psteps">${steps.map((x,i)=>{const a=t;t+=x.min;return `<li style="--sc:${STEP_C[i%6]}" data-m="${x.min}" data-t="${esc(x.t)}"><span class="tm">${mock?"Bước "+(i+1):hm(a)}</span><div><b>${esc(x.t)}</b>${x.d?`<div class="ds">${esc(x.d)}</div>`:""}${x.refs.length?`<div class="chips">${x.refs.map(r=>`<span class="bchip">§${esc(r)}</span>`).join("")}</div>`:""}</div><span class="mn">${x.min?x.min+"'":"nếu cần"}</span></li>`}).join("")}</ol>`:""}
   <div class="pgoal"><div><b>🎯 Mục tiêu</b><ul>${s.objs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div><div><b>✅ Hoàn thành khi</b><span>${esc(s.crit)}</span></div><div><b>📦 Sản phẩm</b><span>${esc(s.out)}</span></div></div></div>`;
   $("lsMore").open=!steps.length;
 }
@@ -1682,7 +1726,7 @@ function showLecture(id){
 function bindQuiz(root){
   root.querySelectorAll(".quiz").forEach(qz=>{
     const qs=[...qz.querySelectorAll(".qq")],sc=qz.querySelector(".qscore");
-    const upd=()=>{if(!sc)return;const d=qs.filter(q=>q.classList.contains("done")),c=d.filter(q=>q.dataset.right==="1").length;sc.textContent=d.length?`Score: ${c}/${d.length} answered (${qs.length} questions)`:`${qs.length} questions`};
+    const upd=()=>{if(!sc)return;const d=qs.filter(q=>q.classList.contains("done")),c=d.filter(q=>q.dataset.right==="1").length;sc.textContent=d.length?`Score: ${c}/${d.length} answered (${qs.length} questions)`:`${qs.length} questions`;if(d.length&&lessonId&&BYID[lessonId]&&root.id==="lsLec"){const r=P.sessions[lessonId]||{};r.qz={c,d:d.length,n:qs.length};P.sessions[lessonId]=r;P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan")}};
     qs.forEach(q=>{
       const lis=[...q.querySelectorAll(".qo li")],ans=(q.dataset.a||"A").charCodeAt(0)-65;
       const finish=pick=>{if(q.classList.contains("done"))return;q.classList.add("done");lis[ans]&&lis[ans].classList.add("ok");if(pick!=null&&pick!==ans)lis[pick].classList.add("bad");q.dataset.right=pick===ans?"1":"0";upd()};
@@ -1704,12 +1748,12 @@ function renderLesson(){
   $("lsHeroIn").innerHTML=`<nav class="crumbs"><a href="#roadmap">Lộ trình</a><span>›</span><span>Tháng ${s.mo}</span><span>›</span><span>Tuần ${s.wk}</span><span>›</span><span>D${s.d}</span></nav>
   <div class="row"><span class="tpill" style="--c:rgba(255,255,255,.22)">${s.id} · ${TYPE_LABEL[s.type]}</span><span class="spill ${stt}">${SLABEL[stt]}</span></div>
   <h1>${esc(w.title)}</h1><div class="meta"><span>📅 ${d?WD[parse(d).getDay()]+" "+vnDate(d):"–"}</span><span>⏰ ${s.type==="MOCK"?"3 giờ liền (khung riêng)":s.min===120?"21:00–23:00":"21:00–22:00"}</span><span>⏱ ${s.min} phút</span></div>
-  <div class="acts">${stt==="done"?`<button class="btn-ghost" type="button" data-undone="${s.id}">Bỏ đánh dấu đã học</button>`:`<button class="btn-done" type="button" data-done="${s.id}">✓ Đã học xong</button><button class="btn-ghost" type="button" data-move="${s.id}">Dời buổi này</button>`}${s.type==="PRACTICE"||s.type==="MOCK"?`<button class="btn-ghost" type="button" id="lsExam">Mở phòng thi cho buổi này</button>`:""}</div>
+  <div class="acts">${stt==="done"?"":`<button class="btn-ghost" type="button" data-move="${s.id}">Dời buổi này</button>`}${s.type==="PRACTICE"||s.type==="MOCK"?`<button class="btn-ghost" type="button" id="lsExam">Mở phòng thi cho buổi này</button>`:""}</div>
   <div class="confirm" id="mv-${s.id}" hidden style="color:var(--ink)"><span>Dời <b>${s.id}</b> khỏi ngày ${d?vnDate(d):""}? Buổi này và mọi buổi sau lùi sang khung học kế tiếp.</span><div class="row"><button class="btn-primary" type="button" data-move-yes="${s.id}">Dời lịch</button><button class="btn-ghost" type="button" data-move-no="${s.id}" style="color:var(--ink);border-color:var(--line)">Giữ nguyên</button></div></div>`;
   bindActs($("lsHeroIn"));
   if($("lsExam"))$("lsExam").onclick=()=>{const q=w.quiz[0];selected=s.type==="MOCK"?(q>=130?"full130":"half65"):q<=10?"quiz10":q<=20?"quiz20":"quiz30";location.hash="exam"};
   $("lsObj").innerHTML=`<h3>Mục tiêu buổi học</h3><ul>${s.objs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
-  renderPlan(s);$("lsBody").innerHTML=md(cleanText(s.body),rec.ck);renderTutor(s);loadLecture(s.id);
+  renderPlan(s);renderRun();$("lsBody").innerHTML=md(cleanText(s.body),rec.ck);renderTutor(s);loadLecture(s.id);
   const total=$("lsBody").querySelectorAll("input[data-ck]").length;
   const ckInfo=()=>{const n=(P.sessions[s.id]||{}).ck||[];return total?`<span class="ckcount">${n.length}/${total} element đã đọc</span>`:""};
   if(total)$("lsBody").insertAdjacentHTML("afterbegin",`<p id="ckc">${ckInfo()}</p>`);
@@ -1721,6 +1765,91 @@ function renderLesson(){
   <details class="lcard"><summary style="cursor:pointer;font-weight:700">Thuật ngữ BABOK của tuần</summary><table class="gl">${w.gloss.map(([e,v])=>`<tr><td>${esc(e)}</td><td>${esc(v||"")}</td></tr>`).join("")}</table></details>`;
   const saveRec=()=>{const r=P.sessions[s.id]||{};const mv=$("lsMin").value;if(mv)r.m=+mv;else delete r.m;r.n=$("lsNote").value;P.sessions[s.id]=r;P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");$("lsSaved").textContent="Đã lưu ghi chép."};
   $("lsMin").onchange=saveRec;$("lsNote").oninput=()=>{clearTimeout(noteTimer);$("lsSaved").textContent="";noteTimer=setTimeout(saveRec,800)};
+}
+
+
+/* ---- study timer: "Bắt đầu học" / "Kết thúc buổi học" ----
+   P.run = the one running session {id, first, t0 (null while paused), acc}. Ending adds a log entry
+   {a,b,ms} to P.sessions[id].log, sets minutes from the logs, marks the session done and keeps the quiz score. */
+const RUN_MAX=6*3600e3;
+function runMs(){const r=P.run;if(!r)return 0;return Math.min(RUN_MAX,(r.acc||0)+(r.t0?Date.now()-r.t0:0))}
+function fmtHMS(ms){const s=Math.max(0,Math.floor(ms/1000));return (s>=3600?Math.floor(s/3600)+":":"")+pad(Math.floor(s/60)%60)+":"+pad(s%60)}
+function fmtMin(m){m=Math.round(m);return m>=60?Math.floor(m/60)+"h"+(m%60?pad(m%60):""):m+" phút"}
+const hhmm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())};
+const ymdT=t=>ymd(new Date(t));
+function persistRun(){P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");renderRun();runTick()}
+function logRun(r,ms){const now=Date.now(),rec=P.sessions[r.id]||{};
+  rec.log=(rec.log||[]).concat([{a:r.first,b:now,ms:Math.round(ms)}]).slice(-12);
+  rec.m=Math.max(1,Math.round(rec.log.reduce((x,l)=>x+l.ms,0)/60000));P.sessions[r.id]=rec;return rec}
+function startStudy(id){
+  if(P.run&&P.run.id!==id){const o=P.run;logRun(o,runMs());delete P.run;tState.runNote=`Đã dừng giờ của ${o.id} và lưu lại.`}
+  if(P.run)P.run.t0=P.run.t0||Date.now();else P.run={id,first:Date.now(),t0:Date.now(),acc:0};
+  persistRun();
+}
+function pauseStudy(){const r=P.run;if(!r)return;if(r.t0){r.acc=(r.acc||0)+Date.now()-r.t0;r.t0=null}else r.t0=Date.now();persistRun()}
+function quizNow(id){if(lessonId!==id)return null;const qs=[...$("lsLec").querySelectorAll(".qq")];if(!qs.length)return null;const d=qs.filter(q=>q.classList.contains("done"));return {c:d.filter(q=>q.dataset.right==="1").length,d:d.length,n:qs.length}}
+function endStudy(){
+  const r=P.run;if(!r)return;const s=BYID[r.id],rec=logRun(r,runMs());
+  rec.s="done";rec.at=ymdT(r.first);const q=quizNow(r.id);if(q&&q.d&&(!rec.qz||q.d>=rec.qz.d))rec.qz=q;rec.ended=Date.now();
+  delete P.run;tState.endAsk=false;P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");
+  if(lessonId===s.id){const sp=$("lsHeroIn").querySelector(".spill");if(sp){sp.className="spill done";sp.textContent=SLABEL.done}const mv=$("lsHeroIn").querySelector("[data-move]");if(mv)mv.remove();if($("lsMin"))$("lsMin").value=rec.m}
+  renderRun();runTick();
+}
+function workInfo(s){if(!isLab(s))return null;const w=TW[tKey(s)];if(!w)return {t:"Chưa mở bài làm"};const g=(w.grades||[])[w.grades.length-1];
+  if(g)return {t:`${g.score}/100`,l:"điểm chấm gần nhất"};if(w.file&&w.file.name)return {t:"Đã nộp tệp",l:w.file.name};if((w.draft||"").trim().length>40)return {t:"Đã viết bài",l:"chưa chấm điểm"};return {t:"Chưa nộp",l:"tab ✍️ Bài làm"}}
+function planNow(ms){const lis=[...document.querySelectorAll("#lsPlan .psteps li")];let a=0,cur=null;const e=ms/60000;
+  lis.forEach(li=>{const m=+li.dataset.m||0,b=a+m;li.classList.toggle("past",ms>0&&m>0&&b<=e);const on=ms>0&&m>0&&a<=e&&e<b;li.classList.toggle("now",on);if(on)cur=li.dataset.t;a=b});return cur}
+function renderRun(){
+  const chip=$("runChip"),r=P.run;
+  chip.hidden=!r||(curView==="lesson"&&lessonId===r.id);
+  if(r){chip.href=lessonHash(r.id);chip.innerHTML=`<i class="dot ${r.t0?"on":""}"></i>${r.id}<b data-rt>${fmtHMS(runMs())}</b>`}
+  const el=$("lsRun");if(curView!=="lesson"||!lessonId||!BYID[lessonId])return;
+  const s=BYID[lessonId],rec=P.sessions[s.id]||{},mine=r&&r.id===s.id,done=st(s.id)==="done";
+  el.style.setProperty("--c",tc(s.type));const note=tState.runNote?`<div class="small">${esc(tState.runNote)}</div>`:"";tState.runNote="";
+  if(mine){
+    el.innerHTML=`<div class="rb"><div class="rh"><h2>${r.t0?"⏱ Đang học":"⏸ Đang tạm dừng"}</h2><span class="small">Bắt đầu lúc ${hhmm(r.first)} · kế hoạch ${s.min} phút</span></div>
+    <div class="rh"><span class="clock ${r.t0?"":"paused"}" data-rt>${fmtHMS(runMs())}</span><span class="row"><button class="btn-ghost" type="button" id="rnPause">${r.t0?"⏸ Tạm dừng":"▶ Học tiếp"}</button><button class="btn-end" type="button" id="rnEnd">■ Kết thúc buổi học</button></span></div>
+    <div class="rbar"><i data-rbar></i></div><div class="now" data-rnow></div>
+    <div class="confirm" id="rnAsk" ${tState.endAsk?"":"hidden"}><span>Kết thúc <b>${s.id}</b> và lưu <b data-rmin></b>? Buổi này sẽ được đánh dấu đã học.</span><div class="row"><button class="btn-primary" type="button" id="rnYes">Kết thúc và lưu</button><button class="btn-ghost" type="button" id="rnNo">Học tiếp</button></div></div>${note}</div>`;
+    $("rnPause").onclick=pauseStudy;$("rnEnd").onclick=()=>{tState.endAsk=true;$("rnAsk").hidden=false;runTick()};$("rnNo").onclick=()=>{tState.endAsk=false;$("rnAsk").hidden=true};$("rnYes").onclick=endStudy;
+  }else if(done){
+    const lg=(rec.log||[])[rec.log?rec.log.length-1:0],m=+rec.m||s.min,q=rec.qz,wi=workInfo(s),fresh=rec.ended&&Date.now()-rec.ended<5*60e3;
+    const cells=[[fmtMin(m),`thực tế / kế hoạch ${s.min} phút`],lg?[`${hhmm(lg.a)}–${hhmm(lg.b)}`,`${vnDate(ymdT(lg.a))}${rec.log.length>1?" · "+rec.log.length+" lần học":""}`]:[rec.at?vnDate(rec.at):"–","ngày đánh dấu (không bấm giờ)"]];
+    if(q)cells.push([`${q.c}/${q.d}`,`quiz đúng${q.d<q.n?` · ${q.n-q.d} câu chưa làm`:""}`]);
+    if(wi)cells.push([wi.t,wi.l||"bài làm"]);
+    el.innerHTML=`<div class="rb"><div class="rh"><h2>${fresh?"🎉 Xong buổi học!":"✅ Đã học xong"}</h2><span class="row"><button class="btn-ghost" type="button" id="rnMore">▶ Học thêm</button><button class="btn-ghost" type="button" data-undone="${s.id}">Bỏ đánh dấu</button></span></div>
+    <div class="sum">${cells.map(([b,l])=>`<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("")}</div>${note}</div>`;
+    $("rnMore").onclick=()=>startStudy(s.id);bindActs(el);
+  }else{
+    const other=r&&r.id!==s.id;
+    el.innerHTML=`<div class="rb"><div class="rh"><div><h2>Sẵn sàng học ${s.id}?</h2><span class="small">Kế hoạch ${s.min} phút. Đồng hồ chạy theo từng bước bên dưới.</span></div><span class="row"><button class="btn-start" type="button" id="rnStart">▶ Bắt đầu học</button></span></div>
+    ${other?`<div class="warn">Đang bấm giờ cho ${r.id}. Bắt đầu buổi này sẽ dừng ${r.id} và lưu giờ đã học.</div>`:""}
+    <div class="small">Học rồi mà không bấm giờ? <button class="btn-link" type="button" data-done="${s.id}" style="background:none;border:0;padding:0;color:var(--link);text-decoration:underline;cursor:pointer;font:inherit">Đánh dấu đã học</button></div>${note}</div>`;
+    $("rnStart").onclick=()=>startStudy(s.id);bindActs(el);
+  }
+  runTick();
+}
+function runTick(){
+  const r=P.run,ms=runMs(),onLs=curView==="lesson"&&r&&lessonId===r.id;
+  document.querySelectorAll("[data-rt]").forEach(x=>x.textContent=fmtHMS(ms));
+  if(!$("lsRun")||curView!=="lesson")return;
+  const cur=planNow(onLs?ms:0);if(!onLs)return;const s=BYID[r.id],pct=ms*100/(s.min*60000);
+  const bar=document.querySelector("[data-rbar]");if(bar){bar.style.width=Math.min(100,pct)+"%";bar.classList.toggle("over",pct>100)}
+  const nw=document.querySelector("[data-rnow]");if(nw)nw.innerHTML=pct>100?`<span class="warn">Đã quá ${fmtMin((ms-s.min*60000)/60000)} so với kế hoạch.</span>`:cur?`Bước hiện tại: <b>${esc(cur)}</b>`:"";
+  const rm=document.querySelector("[data-rmin]");if(rm)rm.textContent=fmtMin(Math.max(1,ms/60000));
+}
+setInterval(()=>{if(P&&P.run&&P.run.t0)runTick()},1000);
+function renderLog(){
+  const logs=[];SESS.forEach(s=>((P.sessions[s.id]||{}).log||[]).forEach(l=>logs.push(Object.assign({id:s.id,qz:(P.sessions[s.id]||{}).qz,plan:s.min},l))));
+  logs.sort((x,y)=>y.a-x.a);const tot=logs.reduce((a,l)=>a+l.ms,0)/60000;
+  $("pgLogInfo").textContent=logs.length?`${fmtMin(tot)} bấm giờ · ${logs.length} lần`:"";
+  if(!logs.length){$("pgLog").innerHTML=`<div class="empty"><b>Chưa có giờ học nào được bấm</b><span class="small">Mở một buổi học, bấm “▶ Bắt đầu học” và “■ Kết thúc buổi học” khi xong.</span></div>`;return}
+  const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime()};
+  const now=mon(Date.now()),wk=[];for(let i=7;i>=0;i--)wk.push({t:now-i*7*864e5,m:0});
+  logs.forEach(l=>{const w=wk.find(x=>x.t===mon(l.a));if(w)w.m+=l.ms/60000});
+  const mx=Math.max(60,...wk.map(w=>w.m));
+  $("pgLog").innerHTML=`<div class="wkbars" role="img" aria-label="Giờ học thực tế 8 tuần gần nhất">${wk.map((w,i)=>{const d=new Date(w.t);return `<div class="wb${i===7?" cur":""}"><b>${w.m?(w.m/60).toFixed(1)+"h":""}</b><div class="col"><i style="height:${w.m*100/mx}%"></i></div><span>${i===7?"Tuần này":pad(d.getDate())+"/"+pad(d.getMonth()+1)}</span></div>`}).join("")}</div>
+  <table class="rlog"><thead><tr><th>Ngày</th><th>Buổi</th><th class="hm">Giờ học</th><th>Thực tế</th><th>Quiz</th></tr></thead><tbody>${logs.slice(0,10).map(l=>`<tr><td>${vnShort(ymdT(l.a))}</td><td><a href="${lessonHash(l.id)}">${l.id}</a></td><td class="hm">${hhmm(l.a)}–${hhmm(l.b)}</td><td>${fmtMin(l.ms/60000)} <span class="small">/ ${l.plan}'</span></td><td>${l.qz?l.qz.c+"/"+l.qz.d:"–"}</td></tr>`).join("")}</tbody></table>`;
 }
 
 /* ---- AI TUTOR: Claude answers right on the page, on the viewer's own Claude plan ----
@@ -2075,7 +2204,7 @@ Chỉ trả về một đối tượng JSON:
 }
 
 /* ---- PROGRESS ---- */
-function renderProgress(){renderBackup();
+function renderProgress(){renderBackup();renderLog();
   const dc=doneCount(),late=SESS.filter(s=>statusOf(s.id)==="late").length,h=getHist();
   const best=h.length?Math.max(...h.map(r=>r.pct)):null;
   $("pgTiles").innerHTML=[[`${dc}/${SESS.length}`,"buổi đã học",dc*100/SESS.length],[`${(doneMinutes()/60).toFixed(1)}h`,"giờ đã học / 520h",doneMinutes()/312],[late,"buổi quá hạn",null],[best==null?"–":best+"%",`điểm thi tốt nhất · ${h.length} lần thi`,best]].map(([v,l,m])=>`<div class="kpi"><b>${v}</b><span>${l}</span>${m==null?"":`<div class="meter"><i style="width:${Math.min(100,m)}%"></i></div>`}</div>`).join("");
