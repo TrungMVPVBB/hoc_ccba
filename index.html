@@ -1451,6 +1451,11 @@ const WD_S=["CN","T2","T3","T4","T5","T6","T7"];
 let CUR=null, SESS=[], BYID={}, SCHED={}, BYDATE={}, END=null;
 function defaultPlan(){return {start:"2026-12-07",daysOff:[],makeups:[],sessions:{},updatedAt:0}}
 let P=Object.assign(defaultPlan(),store.get(LS_PLAN,{}));
+/* one-time move of the start date to Mon 07/12/2026 (requested 30/11): overrides a start saved
+   earlier in this browser or in the cloud copy; later picks on the Today tab still win */
+const START_REV=1,START_FIX="2026-12-07";
+function fixStart(){if((P.startRev||0)>=START_REV)return false;P.startRev=START_REV;if(P.start<START_FIX){P.start=START_FIX;P.daysOff=(P.daysOff||[]).filter(x=>x>=START_FIX);P.makeups=(P.makeups||[]).filter(x=>x>=START_FIX)}return true}
+if(fixStart()){P.updatedAt=Date.now();store.set(LS_PLAN,P)}
 let H=store.get(LS_HIST,[]);
 function getHist(){return H}
 function setHist(h){H=h;store.set(LS_HIST,h);queueSave("hist")}
@@ -2243,7 +2248,7 @@ function doBackup(){
 function doRestore(file){
   const msg=$("bkMsg");const rd=new FileReader();
   rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=="ccba-hub"||!d.plan)throw 0;
-    P=Object.assign(defaultPlan(),d.plan);store.set(LS_PLAN,P);
+    P=Object.assign(defaultPlan(),d.plan);fixStart();store.set(LS_PLAN,P);
     const key=r=>r.attempt?r.attempt.id:r.date+r.title,seen=new Set(H.map(key));
     H=[...H,...(d.history||[]).filter(r=>!seen.has(key(r)))].sort((x,y)=>((x.attempt||{}).startedAt||0)-((y.attempt||{}).startedAt||0));store.set(LS_HIST,H);
     P.updatedAt=Date.now();store.set(LS_PLAN,P);queueSave("plan");queueSave("hist");store.set(LS_BK,Date.now());computeSchedule();renderCurrent();msg.textContent="Đã khôi phục tiến độ từ file.";msg.style.color="var(--done)";
@@ -2277,7 +2282,7 @@ async function initCloud(){
     let firstP=true,firstH=true;const tmo=setTimeout(()=>{if(firstP)setSync("error")},10000);
     cloud.refs.plan.onSnapshot(s=>{
       if(s.metadata.hasPendingWrites)return;
-      if(s.exists){const r=s.data();if((r.updatedAt||0)>(P.updatedAt||0)){P=Object.assign(defaultPlan(),JSON.parse(JSON.stringify(r)));store.set(LS_PLAN,P);computeSchedule();if(!$("exam").hidden)return;renderCurrent()}}
+      if(s.exists){const r=s.data();if((r.updatedAt||0)>(P.updatedAt||0)){P=Object.assign(defaultPlan(),JSON.parse(JSON.stringify(r)));if(fixStart()){P.updatedAt=Date.now();queueSave("plan")}store.set(LS_PLAN,P);computeSchedule();if(!$("exam").hidden)return;renderCurrent()}}
       else if(firstP&&!s.metadata.fromCache&&(P.updatedAt||0)>0)queueSave("plan");
       if(!s.metadata.fromCache){if(firstP){clearTimeout(tmo);setSync("cloud")}firstP=false}
     },()=>setSync("error"));
